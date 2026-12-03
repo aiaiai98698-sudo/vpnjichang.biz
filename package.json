@@ -1,0 +1,30 @@
+{
+  "name": "vpnjichang.biz",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npx pagefind --site dist",
+    "preview": "astro preview",
+    "data:validate": "node scripts/qa-suite.mjs data",
+    "content:audit": "node scripts/qa-suite.mjs content",
+    "seo:audit": "node scripts/qa-suite.mjs seo",
+    "links:audit": "node scripts/qa-suite.mjs links",
+    "audit:links": "node scripts/audit-site-content-links.mjs",
+    "audit:prelaunch": "node scripts/audit-prelaunch-seo.mjs",
+    "search:test": "node scripts/qa-suite.mjs search",
+    "tools:test": "node scripts/qa-suite.mjs tools",
+    "responsive:test": "node scripts/qa-suite.mjs responsive",
+    "build:test": "npm run build && npm run data:validate && npm run content:audit && npm run seo:audit && npm run links:audit && npm run search:test && npm run tools:test && npm run responsive:test"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.18",
+    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/vue": "^5.1.5",
+    "@types/node": "^25.5.0",
+    "astro": "^5.18.1",
+    "pagefind": "^1.4.0",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.32"
+  }
+}

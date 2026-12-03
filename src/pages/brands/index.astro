@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandDirectory from '../../components/BrandDirectory.vue';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as BrandsPillar } from '../../content/pillars/brands.md';
+import { brands, conflicts } from '../../utils/data';
+import { SITE_URL } from '../../utils/seo';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌数据库', url: '/brands/' }
+];
+
+const toc = [
+  { id: 'db-philosophy', label: '一、品牌数据库设计哲学与核心答案' },
+  { id: 'data-dictionary', label: '二、数据库字段词典与六维证据状态体系' },
+  { id: 'commercial-14', label: '三、14 家商业重点展示名单的排序核查' },
+  { id: 'gsy-audit', label: '四、第一主推品牌光速云的双源合并审计' },
+  { id: 'client-split', label: '五、客户端兼容阵营分化：第三方 vs 专属端' },
+  { id: 'conflicts-audit', label: '六、七个存在资料冲突与修正记录的品牌拆解' },
+  { id: 'historical-archives', label: '七、四个历史归档品牌的隔离治理逻辑' },
+  { id: 'budget-cluster', label: '八、极限平价同质化集群分析（5.6 元档）' },
+  { id: 'mid-tier-cluster', label: '九、18 元至 27 元主流专线入门梯队对比' },
+  { id: 'protocol-region-stats', label: '十、协议栈与地区节点分布的全局统计特征' },
+  { id: 'workbench-guide', label: '十一、如何使用筛选工作台高效定位目标品牌' },
+  { id: 'db-maintenance', label: '十二、数据更新机制、独立性声明与纠错反馈' }
+];
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'VPN机场品牌数据库 (33家)',
+  numberOfItems: brands.length,
+  itemListElement: brands.map((b, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: b.name,
+    url: `${SITE_URL}/brands/${b.slug}/`
+  }))
+};
+---
+
+<BaseLayout
+  title="机场品牌数据库（33家完整档案、状态筛选与数据审计）| VPN机场"
+  description="收录33个机场品牌完整档案，支持按商业展示、资料冲突、历史档案、第三方订阅兼容性、协议与线路筛选，分离商业顺序与数据状态。"
+  breadcrumbs={breadcrumbs}
+  schemas={[itemListSchema]}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · AIRPORT BRAND DIRECTORY · {brands.length} ENTITIES</span>
+      <h1>机场品牌数据库与筛选工作台</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">数据库规范说明</div>
+        <p style="margin:0;">
+          本数据库共收录 <strong>{brands.length}</strong> 个品牌档案（含 14 个商业重点展示品牌、7 个标注资料冲突品牌及 4 个 <code>Historical</code> 历史归档品牌）。商业展示顺序与独立评测状态严格分离；当前已记录 <a href="/disclosure/">{conflicts.length} 项来源冲突与审计说明</a>。
+        </p>
+      </div>
+
+      <BrandDirectory client:load />
+
+      <PillarProse title="33家机场品牌数据库深度审计与选型指南" toc={toc}>
+        <BrandsPillar />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。宇宙云、灵动云、浪网、边缘节点为历史档案，不默认当前在售。</p>
+    </div>
+  </section>
+</BaseLayout>

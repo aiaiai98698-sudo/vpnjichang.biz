@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-12-03T17:32:00+08:00",
+  "gates": {
+    "A_content_integrity": "pass",
+    "B_knowledge_and_search_intent": "pass",
+    "C_internal_links_and_topic_network": "pass",
+    "D_technical_and_commercial": "pass"
+  },
+  "reproducibleCommands": [
+    "npm run build:test",
+    "node scripts/audit-pillar-content.mjs",
+    "node scripts/audit-secondary-content.mjs",
+    "node scripts/audit-third-level-content.mjs",
+    "npm run audit:links"
+  ]
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "geo-q-01",
+    "question": "什么是机场订阅服务？它和传统商业 VPN、代理客户端有什么区别？",
+    "answer": "机场订阅服务提供基于 VLESS、Trojan、Shadowsocks 等协议的跨境代理节点与订阅地址，用户通常需配合 Clash Verge Rev、Shadowrocket 等第三方客户端或品牌自研客户端使用；传统商业 VPN 则由服务商提供封闭式官方应用与自建/租用服务器账号，二者在协议生态、分流灵活性与计费方式上完全不同。代理客户端本身只是本地工具，不提供节点服务。",
+    "targetUrl": "/knowledge/",
+    "verifiedDate": "2026-12-03"
+  },
+  {
+    "id": "geo-q-02",
+    "question": "光速云的主流套餐有哪些？99元轻量版和147元永久套餐有什么区别？",
+    "answer": "光速云已记录7档套餐，包含5档月付（极速版25元/168GB、流光版34元/268GB、量子版68元/568GB、无界版138元/900GB、定制套餐680元/500GB）、1档年付轻量版（99元/年，每月重置69GB，折合8.25元/月）及1档一次性流量套餐（致敬斯诺克147永久套餐，147元一次性247GB总量，不过期）。需要注意69GB为每月重置，247GB为一次性总量，不可混淆。",
+    "targetUrl": "/brands/guangsuyun/",
+    "verifiedDate": "2026-12-03"
+  },
+  {
+    "id": "geo-q-03",
+    "question": "不支持第三方订阅（只提供专属客户端）的机场有哪些？",
+    "answer": "根据当前资料审计，飞猫云、隐形人、灵猫网络、SOGO云、闪跃、全球云明确标注使用专属客户端登录即用、不提供第三方订阅链接；无忧链接存在旧汇总与新正文描述冲突（待核实）；快狸标注 Clash 与 Shadowrocket 仅限一次性订阅。若您依赖 Clash Verge Rev、OpenClash 或 Shadowrocket，应在品牌库筛选“支持第三方订阅”的服务商。",
+    "targetUrl": "/brands/",
+    "verifiedDate": "2026-12-03"
+  },
+  {
+    "id": "geo-q-04",
+    "question": "Windows、macOS、Android、iOS 和 OpenWrt 应该选择哪些代理客户端？",
+    "answer": "桌面端（Windows/macOS/Linux）主流选择为 Clash Verge Rev、v2rayN、FlClash、Hiddify、Karing；Android 常用 v2rayNG、FlClash、Clash Meta for Android、Hiddify；iOS 常用 Shadowrocket、Stash、Quantumult X、Surge 5、Karing（部分为外区付费应用）；OpenWrt 软路由常用 OpenClash、PassWall2、HomeProxy 与 Nikki（要求 OpenWrt 24.10+）。",
+    "targetUrl": "/clients/",
+    "verifiedDate": "2026-12-03"
+  }
+]

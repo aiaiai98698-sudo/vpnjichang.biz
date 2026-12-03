@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as OnetimePillar } from '../../content/secondary/onetime-traffic.md';
+import { brands, plans } from '../../utils/data';
+
+const brandMap = new Map(brands.map((b) => [b.slug, b]));
+const onetimePlans = plans
+  .filter((p) => {
+    const b = brandMap.get(p.brandSlug);
+    return b && b.status !== 'Historical' && p.isOnetime;
+  })
+  .sort((a, b) => (a.costPerGB ?? 99) - (b.costPerGB ?? 99));
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' },
+  { name: '一次性不过期流量包专题', url: '/pricing/onetime-traffic/' }
+];
+
+const toc = [
+  { id: 'onetime-principles', label: '一、一次性不过期流量包的核心结论与经济学本质' },
+  { id: 'onetime-matrix', label: '二、全库在档一次性不限时流量包横向对比与真实单价' },
+  { id: 'onetime-audience', label: '三、谁该买不限时流量包？谁绝对不该买？' }
+];
+---
+
+<BaseLayout
+  title="不限时流量机场推荐 — 一次性不过期流量包单GB成本与备用方案专题 | VPN机场"
+  description="横向对比光速云致敬斯诺克147（¥147/247GB）、二猫云（¥99/100GB）、唯兔云、一翻云与星岛梦等在档不限时流量包，拆解单GB成本与双活备用策略。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · ONE-TIME NO-EXPIRY TRAFFIC</span>
+      <h1>一次性不过期（不限时）流量包专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          一次性不限时流量包的单 GB 成本（¥0.59–¥1.46/GB）高于月付/年付周期套餐，它的核心价值在于<strong>消除月度清零浪费</strong>与<strong>充当主力机场的零损耗备用冗余</strong>。百元档位中，<strong>光速云致敬斯诺克 147 永久套餐（¥147 一次性 247GB，单 GB ¥0.595）</strong>兼顾了较低单价与 Clash 第三方订阅支持。
+        </p>
+      </div>
+
+      <h2>全库在档一次性不限时流量包对比（按单 GB 成本升序，共 {onetimePlans.length} 档）</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>一次性付款</th>
+              <th>总流量</th>
+              <th>单GB成本</th>
+              <th>客户端模式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {onetimePlans.map((p) => {
+              const b = brandMap.get(p.brandSlug);
+              return (
+                <tr>
+                  <td><strong><a href={`/brands/${p.brandSlug}/`}>{p.brandName}</a></strong></td>
+                  <td>{p.planName}</td>
+                  <td class="mono">¥{p.priceCNY}</td>
+                  <td class="mono">{p.trafficRaw}</td>
+                  <td class="mono">{p.costPerGB ? `¥${p.costPerGB}` : '—'}</td>
+                  <td>{b?.clientMode === 'Both' ? '支持第三方订阅' : b?.clientMode === 'Proprietary Only' ? '仅专属客户端' : b?.clientMode}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <PillarProse title="一次性不过期流量包单价剖析与备用双活策略" toc={toc} marker="topic">
+        <OnetimePillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="不限时按量套餐延伸实测与盈亏分析"
+        items={[
+          { href: '/pricing/guangsuyun-147-onetime-analysis/', badge: 'L3 精算', title: '光速云致敬斯诺克 147 永久套餐（247GB）适用人群与单价测算', desc: '折合约 ¥0.595/GB 的高性价比永久不限时包适用边界。' },
+          { href: '/pricing/monthly-vs-onetime-breakeven/', badge: 'L3 模型', title: '低频用户买月付还是买 100GB 不限时包的年度盈亏平衡点', desc: '按月均流量曲线精准计算包月与按量的年度盈亏转折点。' },
+          { href: '/recommend/multi-airport-fallback-rules/', badge: 'L3 双活', title: '多机场订阅聚合与故障自动切换策略组编写指南', desc: '把不限时包配置为防断网容灾备胎的完整 Clash 规则模板。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/pricing/">套餐价格比较</a> · <a href="/pricing/annual-budget/">百元内年付专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

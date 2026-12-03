@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L315Content } from '../../content/articles/system-time-sync-timeout.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '教程与诊断', url: '/guides/' },
+  { name: '订阅导入失败与断流排查专题', url: '/guides/subscription-errors/' },
+  { name: '系统时间偏差导致全节点超时', url: '/guides/system-time-sync-timeout/' }
+];
+
+const toc = [
+  { id: 'l3-15-core', label: '一、系统时间偏差超过60秒导致全节点超时核心结论' },
+  { id: 'l3-15-principles', label: '二、为什么时间差几十秒就能让加密协议彻底瘫痪？' },
+  { id: 'l3-15-root-causes', label: '三、五种最容易悄悄把系统时间搞乱的隐蔽场景' },
+  { id: 'l3-15-fixes', label: '四、全平台一键修复与 OpenWrt 防死锁规范' },
+  { id: 'l3-15-verify', label: '五、5秒快速验证本地 UTC 时间是否准确' },
+  { id: 'l3-15-faq', label: '六、系统时间与节点超时排查常见问答(FAQ)' },
+  { id: 'l3-15-checklist', label: '七、系统时间防故障最终三步核对清单' }
+];
+---
+
+<BaseLayout
+  title="系统时间偏差超过 60 秒导致全节点超时的原理与修复指南 | VPN机场"
+  description="彻底解释为什么电脑、手机或OpenWrt软路由系统时间偏差超过60-90秒会导致VMess、Trojan、VLESS-Reality节点全红超时与HTTPS订阅证书报错，并提供全平台一键校时修复方案。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 TROUBLESHOOTING · L3-15 · CLOCK SYNC</span>
+      <h1>系统时间偏差超过 60 秒导致全节点超时的原理与修复</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          VMess 协议要求客户端与服务端 UTC 时间误差不超过 <strong>90 秒</strong>，而 Trojan、VLESS-Reality 与 HTTPS 订阅拉取则严格依赖系统时钟校验 TLS 证书有效期。双系统 8 小时时差、主板 CMOS 电池掉电或无 RTC 电池的 OpenWrt 断电重启，都会导致全节点静默超时。<strong>开启系统自动 NTP 校时并在软路由将国内 NTP 域名加入直连绕过</strong>，即可一秒恢复。
+        </p>
+      </div>
+
+      <PillarProse title="系统时钟偏差与代理握手超时诊断手册" toc={toc} marker="article">
+        <L315Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/guides/subscription-errors/">订阅导入与断流排查专题</a> · <a href="/guides/">教程与诊断中心</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

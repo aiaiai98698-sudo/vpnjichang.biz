@@ -1,0 +1,51 @@
+:root {
+  /* Light Editorial Surfaces */
+  --bg-paper: #F8FAFC;
+  --bg-mist: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --border-light: #E2E8F0;
+  --border-subtle: #CBD5E1;
+
+  /* Ink */
+  --ink-navy: #0B1528;
+  --ink-slate: #334155;
+  --ink-muted: #64748B;
+
+  /* Brand Accents */
+  --accent-blue: #1D63ED;
+  --accent-blue-hover: #154EC2;
+  --accent-blue-soft: rgba(29, 99, 237, 0.08);
+  --accent-orange: #EA580C;
+  --accent-orange-hover: #C2410C;
+  --accent-orange-soft: rgba(234, 88, 12, 0.09);
+
+  /* Dark Network Observatory Surfaces */
+  --obs-bg: #0B1528;
+  --obs-surface: #111F38;
+  --obs-card: #162744;
+  --obs-border: rgba(148, 163, 184, 0.18);
+  --obs-ink: #F8FAFC;
+  --obs-muted: #94A3B8;
+
+  /* System Status Language */
+  --status-ok: #10B981;
+  --status-ok-bg: rgba(16, 185, 129, 0.12);
+  --status-warn: #F59E0B;
+  --status-warn-bg: rgba(245, 158, 11, 0.12);
+  --status-err: #EF4444;
+  --status-err-bg: rgba(239, 68, 68, 0.12);
+  --status-neutral: #64748B;
+  --status-neutral-bg: rgba(100, 116, 139, 0.12);
+
+  /* Typography */
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --container-max: 1240px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(11, 21, 40, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 21, 40, 0.08);
+}

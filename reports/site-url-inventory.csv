@@ -1,0 +1,92 @@
+pageId,actualUrl,canonicalUrl,pageType,parentPillar,parentTopic,indexPolicy,crawlDepth,inboundAll,inboundContent,outboundAll,outboundContent,title,h1
+P-001,/404.html,https://vpnjichang.biz/404.html,error-404,/,,noindex,UNREACHABLE,0,0,50,35,404 页面未找到 | VPN机场,页面未找到
+P-002,/ai-streaming/chatgpt-claude-gemini/,https://vpnjichang.biz/ai-streaming/chatgpt-claude-gemini/,topic-hub,/ai-streaming/,/ai-streaming/,"index,follow",2,7,6,58,41,ChatGPT/Claude/Gemini专用机场推荐与防风控节点配置专题 | VPN机场,ChatGPT / Claude / Gemini AI 专用节点与防风控专题
+P-003,/ai-streaming/cursor-cli-tun-proxy/,https://vpnjichang.biz/ai-streaming/cursor-cli-tun-proxy/,longtail-article,/ai-streaming/,/ai-streaming/chatgpt-claude-gemini/,"index,follow",2,4,4,62,44,Cursor IDE 与终端 CLI 走日本/新加坡/美国固定节点的 TUN 分流设置 | VPN机场,Cursor IDE 与终端 CLI 走日本/新加坡/美国固定节点的 TUN 分流设置
+P-004,/ai-streaming/,https://vpnjichang.biz/ai-streaming/,pillar,/,,"index,follow",1,278,186,71,56,AI 与流媒体解锁专题（ChatGPT / Claude / Gemini / Netflix 深度指南）| VPN机场,AI 工具与流媒体解锁专题
+P-005,/brands/bianyuan/,https://vpnjichang.biz/brands/bianyuan/,brand-profile,/brands/,/brands/,"index,follow",2,3,3,58,41,边缘节点 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,边缘节点 品牌档案与套餐解析
+P-006,/brands/dalaoyun/,https://vpnjichang.biz/brands/dalaoyun/,brand-profile,/brands/,/brands/,"index,follow",1,34,34,58,41,大佬云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,大佬云 品牌档案与套餐解析
+P-007,/brands/ermaoyun/,https://vpnjichang.biz/brands/ermaoyun/,brand-profile,/brands/,/brands/,"index,follow",1,18,18,61,44,二猫云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,二猫云 品牌档案与套餐解析
+P-008,/brands/feimaoyun/,https://vpnjichang.biz/brands/feimaoyun/,brand-profile,/brands/,/brands/,"index,follow",1,82,82,58,41,飞猫云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,飞猫云 品牌档案与套餐解析
+P-009,/brands/firefly/,https://vpnjichang.biz/brands/firefly/,brand-profile,/brands/,/brands/,"index,follow",2,14,14,58,41,Firefly 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,Firefly 品牌档案与套餐解析
+P-010,/brands/guangnianti/,https://vpnjichang.biz/brands/guangnianti/,brand-profile,/brands/,/brands/,"index,follow",1,12,12,58,41,光年梯 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,光年梯 品牌档案与套餐解析
+P-011,/brands/guangsuyun/,https://vpnjichang.biz/brands/guangsuyun/,brand-profile,/brands/,/brands/,"index,follow",1,391,211,65,50,光速云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,光速云 品牌档案与套餐解析
+P-012,/brands/huanqiuti/,https://vpnjichang.biz/brands/huanqiuti/,brand-profile,/brands/,/brands/,"index,follow",2,6,6,58,41,环球梯 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,环球梯 品牌档案与套餐解析
+P-013,/brands/,https://vpnjichang.biz/brands/,pillar,/,,"index,follow",1,457,153,119,106,机场品牌数据库（33家完整档案、状态筛选与数据审计）| VPN机场,机场品牌数据库与筛选工作台
+P-014,/brands/jilianyun/,https://vpnjichang.biz/brands/jilianyun/,brand-profile,/brands/,/brands/,"index,follow",2,29,29,58,41,极连云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,极连云 品牌档案与套餐解析
+P-015,/brands/kexinyun/,https://vpnjichang.biz/brands/kexinyun/,brand-profile,/brands/,/brands/,"index,follow",2,7,7,58,41,可信云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,可信云 品牌档案与套餐解析
+P-016,/brands/kuaili/,https://vpnjichang.biz/brands/kuaili/,brand-profile,/brands/,/brands/,"index,follow",1,41,41,58,41,快狸 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,快狸 品牌档案与套餐解析
+P-017,/brands/langwang/,https://vpnjichang.biz/brands/langwang/,brand-profile,/brands/,/brands/,"index,follow",2,3,3,58,41,浪网 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,浪网 品牌档案与套餐解析
+P-018,/brands/lingdongyun/,https://vpnjichang.biz/brands/lingdongyun/,brand-profile,/brands/,/brands/,"index,follow",2,3,3,58,41,灵动云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,灵动云 品牌档案与套餐解析
+P-019,/brands/lingmao/,https://vpnjichang.biz/brands/lingmao/,brand-profile,/brands/,/brands/,"index,follow",2,15,15,58,41,灵猫网络 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,灵猫网络 品牌档案与套餐解析
+P-020,/brands/liulianyun/,https://vpnjichang.biz/brands/liulianyun/,brand-profile,/brands/,/brands/,"index,follow",2,6,6,58,41,榴莲云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,榴莲云 品牌档案与套餐解析
+P-021,/brands/muguang/,https://vpnjichang.biz/brands/muguang/,brand-profile,/brands/,/brands/,"index,follow",1,86,86,58,41,暮光加速 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,暮光加速 品牌档案与套餐解析
+P-022,/brands/quanqiuyun/,https://vpnjichang.biz/brands/quanqiuyun/,brand-profile,/brands/,/brands/,"index,follow",2,19,19,58,41,全球云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,全球云 品牌档案与套餐解析
+P-023,/brands/shandianshu/,https://vpnjichang.biz/brands/shandianshu/,brand-profile,/brands/,/brands/,"index,follow",2,6,6,58,41,闪电鼠 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,闪电鼠 品牌档案与套餐解析
+P-024,/brands/shanyue/,https://vpnjichang.biz/brands/shanyue/,brand-profile,/brands/,/brands/,"index,follow",2,12,12,58,41,闪跃 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,闪跃 品牌档案与套餐解析
+P-025,/brands/shenxing/,https://vpnjichang.biz/brands/shenxing/,brand-profile,/brands/,/brands/,"index,follow",2,6,6,58,41,神行加速 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,神行加速 品牌档案与套餐解析
+P-026,/brands/sogoyun/,https://vpnjichang.biz/brands/sogoyun/,brand-profile,/brands/,/brands/,"index,follow",2,19,19,58,41,SOGO云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,SOGO云 品牌档案与套餐解析
+P-027,/brands/sujie/,https://vpnjichang.biz/brands/sujie/,brand-profile,/brands/,/brands/,"index,follow",1,32,32,58,41,速界 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,速界 品牌档案与套餐解析
+P-028,/brands/tiziyun/,https://vpnjichang.biz/brands/tiziyun/,brand-profile,/brands/,/brands/,"index,follow",2,6,6,58,41,梯子云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,梯子云 品牌档案与套餐解析
+P-029,/brands/u1s1/,https://vpnjichang.biz/brands/u1s1/,brand-profile,/brands/,/brands/,"index,follow",1,15,15,58,41,U1S1 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,U1S1 品牌档案与套餐解析
+P-030,/brands/weifeng/,https://vpnjichang.biz/brands/weifeng/,brand-profile,/brands/,/brands/,"index,follow",1,25,25,61,44,微风网络 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,微风网络 品牌档案与套餐解析
+P-031,/brands/weituyun/,https://vpnjichang.biz/brands/weituyun/,brand-profile,/brands/,/brands/,"index,follow",1,26,26,61,44,唯兔云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,唯兔云 品牌档案与套餐解析
+P-032,/brands/wuyou-link/,https://vpnjichang.biz/brands/wuyou-link/,brand-profile,/brands/,/brands/,"index,follow",2,15,15,58,41,无忧链接 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,无忧链接 品牌档案与套餐解析
+P-033,/brands/xiaoming-cloud/,https://vpnjichang.biz/brands/xiaoming-cloud/,brand-profile,/brands/,/brands/,"index,follow",1,46,46,58,41,小明 Cloud 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,小明 Cloud 品牌档案与套餐解析
+P-034,/brands/xingdaomeng/,https://vpnjichang.biz/brands/xingdaomeng/,brand-profile,/brands/,/brands/,"index,follow",1,25,25,61,44,星岛梦 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,星岛梦 品牌档案与套餐解析
+P-035,/brands/yifanyun/,https://vpnjichang.biz/brands/yifanyun/,brand-profile,/brands/,/brands/,"index,follow",2,19,19,61,44,一翻云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,一翻云 品牌档案与套餐解析
+P-036,/brands/yinxingren/,https://vpnjichang.biz/brands/yinxingren/,brand-profile,/brands/,/brands/,"index,follow",1,22,22,58,41,隐形人 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,隐形人 品牌档案与套餐解析
+P-037,/brands/yunjiexian/,https://vpnjichang.biz/brands/yunjiexian/,brand-profile,/brands/,/brands/,"index,follow",2,6,6,58,41,云界线 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,云界线 品牌档案与套餐解析
+P-038,/brands/yuzhouyun/,https://vpnjichang.biz/brands/yuzhouyun/,brand-profile,/brands/,/brands/,"index,follow",2,3,3,58,41,宇宙云 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场,宇宙云 品牌档案与套餐解析
+P-039,/clients/clash-meta-for-android/,https://vpnjichang.biz/clients/clash-meta-for-android/,client-profile,/clients/,/clients/,"index,follow",2,4,4,55,38,Clash Meta for Android 下载、订阅格式与配置说明 | VPN机场客户端中心,Clash Meta for Android 安装、兼容与安全配置指南
+P-040,/clients/clash-mi/,https://vpnjichang.biz/clients/clash-mi/,client-profile,/clients/,/clients/,"index,follow",2,12,12,55,38,Clash Mi 下载、订阅格式与配置说明 | VPN机场客户端中心,Clash Mi 安装、兼容与安全配置指南
+P-041,/clients/clash-nyanpasu/,https://vpnjichang.biz/clients/clash-nyanpasu/,client-profile,/clients/,/clients/,"index,follow",2,8,8,55,38,Clash Nyanpasu 下载、订阅格式与配置说明 | VPN机场客户端中心,Clash Nyanpasu 安装、兼容与安全配置指南
+P-042,/clients/clash-verge-rev/,https://vpnjichang.biz/clients/clash-verge-rev/,client-profile,/clients/,/clients/,"index,follow",2,9,9,55,38,Clash Verge Rev 下载、订阅格式与配置说明 | VPN机场客户端中心,Clash Verge Rev 安装、兼容与安全配置指南
+P-043,/clients/flclash/,https://vpnjichang.biz/clients/flclash/,client-profile,/clients/,/clients/,"index,follow",2,10,10,55,38,FlClash 下载、订阅格式与配置说明 | VPN机场客户端中心,FlClash 安装、兼容与安全配置指南
+P-044,/clients/hiddify/,https://vpnjichang.biz/clients/hiddify/,client-profile,/clients/,/clients/,"index,follow",2,12,12,55,38,Hiddify 下载、订阅格式与配置说明 | VPN机场客户端中心,Hiddify 安装、兼容与安全配置指南
+P-045,/clients/homeproxy/,https://vpnjichang.biz/clients/homeproxy/,client-profile,/clients/,/clients/,"index,follow",2,3,3,55,38,HomeProxy 下载、订阅格式与配置说明 | VPN机场客户端中心,HomeProxy 安装、兼容与安全配置指南
+P-046,/clients/,https://vpnjichang.biz/clients/,pillar,/,,"index,follow",1,450,336,154,139,代理客户端下载与教程中心（Win/Mac/iOS/Android/Linux/OpenWrt 深度指南）| VPN机场,第三方代理客户端下载与配置中心
+P-047,/clients/karing/,https://vpnjichang.biz/clients/karing/,client-profile,/clients/,/clients/,"index,follow",2,12,12,55,38,Karing 下载、订阅格式与配置说明 | VPN机场客户端中心,Karing 安装、兼容与安全配置指南
+P-048,/clients/mihomo-party/,https://vpnjichang.biz/clients/mihomo-party/,client-profile,/clients/,/clients/,"index,follow",2,4,4,55,38,Mihomo Party 下载、订阅格式与配置说明 | VPN机场客户端中心,Mihomo Party 安装、兼容与安全配置指南
+P-049,/clients/nekobox/,https://vpnjichang.biz/clients/nekobox/,client-profile,/clients/,/clients/,"index,follow",2,4,4,55,38,NekoBox for Android 下载、订阅格式与配置说明 | VPN机场客户端中心,NekoBox for Android 安装、兼容与安全配置指南
+P-050,/clients/nikki/,https://vpnjichang.biz/clients/nikki/,client-profile,/clients/,/clients/,"index,follow",2,6,6,55,38,Nikki 下载、订阅格式与配置说明 | VPN机场客户端中心,Nikki 安装、兼容与安全配置指南
+P-051,/clients/openclash/,https://vpnjichang.biz/clients/openclash/,client-profile,/clients/,/clients/,"index,follow",2,4,4,55,38,OpenClash 下载、订阅格式与配置说明 | VPN机场客户端中心,OpenClash 安装、兼容与安全配置指南
+P-052,/clients/openwrt-2410-nikki-guide/,https://vpnjichang.biz/clients/openwrt-2410-nikki-guide/,longtail-article,/clients/,/clients/openwrt-router/,"index,follow",2,2,2,52,34,OpenWrt 24.10+ 安装 Nikki 透明代理完整前置条件检查与配置指南 | VPN机场,OpenWrt 24.10+ 安装 Nikki 透明代理完整前置条件检查
+P-053,/clients/openwrt-router/,https://vpnjichang.biz/clients/openwrt-router/,topic-hub,/clients/,/clients/,"index,follow",2,6,5,63,46,OpenWrt软路由透明代理专题 — OpenClash/Nikki/PassWall2选型与机场配套 | VPN机场,OpenWrt 软路由透明代理专题
+P-054,/clients/passwall2/,https://vpnjichang.biz/clients/passwall2/,client-profile,/clients/,/clients/,"index,follow",2,3,3,55,38,PassWall2 下载、订阅格式与配置说明 | VPN机场客户端中心,PassWall2 安装、兼容与安全配置指南
+P-055,/clients/quantumult-x/,https://vpnjichang.biz/clients/quantumult-x/,client-profile,/clients/,/clients/,"index,follow",2,3,3,55,38,Quantumult X（圈 X） 下载、订阅格式与配置说明 | VPN机场客户端中心,Quantumult X（圈 X） 安装、兼容与安全配置指南
+P-056,/clients/shadowrocket/,https://vpnjichang.biz/clients/shadowrocket/,client-profile,/clients/,/clients/,"index,follow",2,4,4,55,38,Shadowrocket（小火箭） 下载、订阅格式与配置说明 | VPN机场客户端中心,Shadowrocket（小火箭） 安装、兼容与安全配置指南
+P-057,/clients/sing-box-clients/,https://vpnjichang.biz/clients/sing-box-clients/,client-profile,/clients/,/clients/,"index,follow",2,9,9,55,38,sing-box 官方客户端 (SFA/SFI/SFM) 下载、订阅格式与配置说明 | VPN机场客户端中心,sing-box 官方客户端 (SFA/SFI/SFM) 安装、兼容与安全配置指南
+P-058,/clients/stash/,https://vpnjichang.biz/clients/stash/,client-profile,/clients/,/clients/,"index,follow",2,6,6,55,38,Stash 下载、订阅格式与配置说明 | VPN机场客户端中心,Stash 安装、兼容与安全配置指南
+P-059,/clients/streisand/,https://vpnjichang.biz/clients/streisand/,client-profile,/clients/,/clients/,"index,follow",2,3,3,55,38,Streisand 下载、订阅格式与配置说明 | VPN机场客户端中心,Streisand 安装、兼容与安全配置指南
+P-060,/clients/surge/,https://vpnjichang.biz/clients/surge/,client-profile,/clients/,/clients/,"index,follow",2,5,5,55,38,Surge 5 / Surge Mac 下载、订阅格式与配置说明 | VPN机场客户端中心,Surge 5 / Surge Mac 安装、兼容与安全配置指南
+P-061,/clients/v2raya/,https://vpnjichang.biz/clients/v2raya/,client-profile,/clients/,/clients/,"index,follow",2,5,5,55,38,v2rayA 下载、订阅格式与配置说明 | VPN机场客户端中心,v2rayA 安装、兼容与安全配置指南
+P-062,/clients/v2rayn/,https://vpnjichang.biz/clients/v2rayn/,client-profile,/clients/,/clients/,"index,follow",2,8,8,55,38,v2rayN 下载、订阅格式与配置说明 | VPN机场客户端中心,v2rayN 安装、兼容与安全配置指南
+P-063,/clients/v2rayng/,https://vpnjichang.biz/clients/v2rayng/,client-profile,/clients/,/clients/,"index,follow",2,3,3,55,38,v2rayNG 下载、订阅格式与配置说明 | VPN机场客户端中心,v2rayNG 安装、兼容与安全配置指南
+P-064,/compare/guangsuyun-vs-peers/,https://vpnjichang.biz/compare/guangsuyun-vs-peers/,brand-comparison,/brands/,/brands/,"index,follow",2,13,13,68,51,光速云 vs 一翻云/二猫云/唯兔云/微风/星岛梦横向对比 — 同价位Clash专线机场怎么选 | VPN机场,光速云 vs 同价位第三方订阅专线品牌横向对比
+P-065,/disclosure/,https://vpnjichang.biz/disclosure/,utility,/,,"index,follow",1,185,185,46,30,推广披露、独立性原则与数据冲突审计记录 | VPN机场,推广披露与数据冲突审计记录
+P-066,/guides/,https://vpnjichang.biz/guides/,pillar,/,,"index,follow",1,288,286,60,44,机场使用教程与常见故障诊断中心（万字级排查手册）| VPN机场,使用教程与订阅故障诊断
+P-067,/guides/subscription-errors/,https://vpnjichang.biz/guides/subscription-errors/,topic-hub,/guides/,/guides/,"index,follow",2,8,7,70,53,机场订阅导入失败与断流排查专题 — YAML报错/全红Timeout/DNS冲突五分钟SOP | VPN机场,订阅导入失败与断流排查专题
+P-068,/guides/system-time-sync-timeout/,https://vpnjichang.biz/guides/system-time-sync-timeout/,longtail-article,/guides/,/guides/subscription-errors/,"index,follow",2,3,3,53,35,系统时间偏差超过 60 秒导致全节点超时的原理与修复指南 | VPN机场,系统时间偏差超过 60 秒导致全节点超时的原理与修复
+P-069,/,https://vpnjichang.biz/,home,/,,"index,follow",0,361,92,89,76,VPN机场 (VPN Airport Atlas) — 机场推荐、品牌数据库、客户端教程与网络知识中心,VPN机场导航与网络服务知识中心
+P-070,/knowledge/hysteria2-udp-qos-mobile/,https://vpnjichang.biz/knowledge/hysteria2-udp-qos-mobile/,longtail-article,/knowledge/,/knowledge/vless-trojan-hysteria2/,"index,follow",2,3,3,54,36,移动宽带与校园网下 Hysteria 2 UDP 限速识别与切换指南 | VPN机场,移动宽带与校园网下 Hysteria 2 UDP 限速识别与切换指南
+P-071,/knowledge/,https://vpnjichang.biz/knowledge/,pillar,/,,"index,follow",1,279,277,72,56,VPN与网络知识百科：实体边界区分与四大代理协议万字深度解析 | VPN机场,VPN、机场服务、代理客户端与协议知识百科
+P-072,/knowledge/vless-trojan-hysteria2/,https://vpnjichang.biz/knowledge/vless-trojan-hysteria2/,topic-hub,/knowledge/,/knowledge/,"index,follow",2,7,6,59,42,VLESS-Reality、Trojan与Hysteria2协议原理与选型专题 | VPN机场,VLESS-Reality、Trojan 与 Hysteria 2 协议选型专题
+P-073,/pricing/annual-budget/,https://vpnjichang.biz/pricing/annual-budget/,topic-hub,/pricing/,/pricing/,"index,follow",2,18,16,84,67,便宜年付机场推荐 — 百元内年付轻量套餐、流量周期与单GB成本专题 | VPN机场,百元内年付轻量与高性价比机场套餐专题
+P-074,/pricing/guangsuyun-147-onetime-analysis/,https://vpnjichang.biz/pricing/guangsuyun-147-onetime-analysis/,longtail-article,/pricing/,/pricing/onetime-traffic/,"index,follow",2,6,6,62,44,光速云致敬斯诺克 147 永久套餐（247GB）适用人群与单GB成本深度测算 | VPN机场,光速云致敬斯诺克 147 永久套餐（247GB）适用人群与单价测算
+P-075,/pricing/guangsuyun-vs-xingdaomeng-annual/,https://vpnjichang.biz/pricing/guangsuyun-vs-xingdaomeng-annual/,longtail-article,/pricing/,/pricing/annual-budget/,"index,follow",2,6,6,63,45,光速云轻量版 ¥99/年 vs 星岛梦 ¥96/年深度账本对比 — 百元内年付机场怎么选 | VPN机场,光速云轻量版 ¥99/年 vs 星岛梦 ¥96/年深度账本对比
+P-076,/pricing/,https://vpnjichang.biz/pricing/,pillar,/,,"index,follow",1,329,233,179,164,机场套餐价格与单GB成本对比（月付/年付/一次性流量包深度指南）| VPN机场,机场套餐价格与单 GB 成本比较
+P-077,/pricing/monthly-vs-onetime-breakeven/,https://vpnjichang.biz/pricing/monthly-vs-onetime-breakeven/,longtail-article,/pricing/,/pricing/onetime-traffic/,"index,follow",2,3,3,53,35,低频用户买月付还是买 100GB 不限时流量包？年度盈亏平衡点精算 | VPN机场,低频用户买月付还是买 100GB 不限时包的年度盈亏平衡点
+P-078,/pricing/onetime-traffic/,https://vpnjichang.biz/pricing/onetime-traffic/,topic-hub,/pricing/,/pricing/,"index,follow",2,22,20,89,72,不限时流量机场推荐 — 一次性不过期流量包单GB成本与备用方案专题 | VPN机场,一次性不过期（不限时）流量包专题
+P-079,/pricing/yearly-total-vs-monthly-reset/,https://vpnjichang.biz/pricing/yearly-total-vs-monthly-reset/,longtail-article,/pricing/,/pricing/annual-budget/,"index,follow",2,2,2,57,39,365天全年总流量 vs 每月重置年付机场的真实单价与风险差异 | VPN机场,365 天全年总流量 vs 每月重置年付的真实单价与风险差异
+P-080,/recommend/clash-compatible/,https://vpnjichang.biz/recommend/clash-compatible/,topic-hub,/recommend/,/recommend/,"index,follow",2,13,10,109,92,Clash机场推荐 — 支持 Clash Verge Rev / OpenClash 第三方订阅机场专题 | VPN机场,支持 Clash / 第三方订阅机场专题
+P-081,/recommend/guangsuyun-clash-verge-guide/,https://vpnjichang.biz/recommend/guangsuyun-clash-verge-guide/,longtail-article,/recommend/,/recommend/clash-compatible/,"index,follow",2,12,12,56,38,光速云 Clash Verge Rev 一键导入与 AI 覆写规则实战教程 | VPN机场,光速云 Clash Verge Rev 一键导入与 AI 覆写规则实战
+P-082,/recommend/,https://vpnjichang.biz/recommend/,pillar,/,,"index,follow",1,373,99,72,59,机场推荐中心 — 2026 机场推荐原则、品牌格局与选型深度指南 | VPN机场,机场推荐与场景化选择中心
+P-083,/recommend/multi-airport-fallback-rules/,https://vpnjichang.biz/recommend/multi-airport-fallback-rules/,longtail-article,/recommend/,/recommend/clash-compatible/,"index,follow",2,4,4,53,35,多机场订阅聚合与故障自动切换（Fallback）策略组编写指南 | VPN机场,多机场订阅聚合与故障自动切换（Fallback）策略组编写指南
+P-084,/recommend/proprietary-vs-clash-clients/,https://vpnjichang.biz/recommend/proprietary-vs-clash-clients/,longtail-article,/recommend/,/recommend/clash-compatible/,"index,follow",2,3,3,58,40,飞猫云、隐形人等专属客户端品牌为何无法导入 Clash？原理与替代方案 | VPN机场,飞猫云、隐形人等专属客户端品牌为何无法导入 Clash？
+P-085,/reports/,https://vpnjichang.biz/reports/,utility,/,,"index,follow",1,282,192,77,62,Dark Network Observatory — 机场测速状态、冲突审计与数据证据报告 | VPN机场,网络观测数据与证据状态报告
+P-086,/routes/cn2-gia-as9929-cmin2-transit/,https://vpnjichang.biz/routes/cn2-gia-as9929-cmin2-transit/,longtail-article,/routes/,/routes/iepl-iplc/,"index,follow",2,2,2,52,34,电信 CN2 GIA、联通 AS9929 与移动 CMIN2 对机场中转的影响解析 | VPN机场,电信 CN2 GIA、联通 AS9929 与移动 CMIN2 对机场中转的影响
+P-087,/routes/iepl-iplc/,https://vpnjichang.biz/routes/iepl-iplc/,topic-hub,/routes/,/routes/,"index,follow",2,13,12,82,65,IEPL与IPLC国际专线机场专题 — 晚高峰稳定性原理、真假专线鉴别与品牌对比 | VPN机场,IEPL 与 IPLC 国际专线机场专题
+P-088,/routes/,https://vpnjichang.biz/routes/,pillar,/,,"index,follow",1,370,278,59,44,机场线路与节点百科（IEPL / IPLC / BGP / 原生IP / 独享IP深度解析）| VPN机场,线路与节点专题：IEPL、IPLC、BGP 与原生 IP
+P-089,/search/,https://vpnjichang.biz/search/,utility,/,,noindex,1,271,271,45,29,全站中文搜索（Pagefind 静态索引）| VPN机场,全站中文搜索
+P-090,/sitemap/,https://vpnjichang.biz/sitemap/,utility,/,,"index,follow",1,90,90,135,119,HTML 网站地图 — 全站专题、33家品牌与22款客户端索引 | VPN机场,网站地图与全站页面索引
+P-091,/tools/,https://vpnjichang.biz/tools/,tool,/,,"index,follow",1,440,440,68,52,机场消费决策工具箱：套餐匹配器、单GB成本与品牌对比 | VPN机场,机场消费决策与计算工具箱

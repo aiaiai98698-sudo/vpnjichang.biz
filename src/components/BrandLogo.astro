@@ -1,0 +1,13 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 34 } = Astro.props;
+---
+<img
+  src="/images/avatar.jpg"
+  alt="VPN机场 站点头像"
+  width={size}
+  height={size}
+  style={`width:${size}px;height:${size}px;border-radius:8px;object-fit:cover;border:1px solid rgba(29,99,237,0.28);flex-shrink:0;`}
+/>

@@ -1,0 +1,16 @@
+{
+  "tasks": [
+    { "id": "P00-1", "phase": "Phase 00", "title": "Read and audit all 5 source files", "status": "done" },
+    { "id": "P00-2", "phase": "Phase 00", "title": "Create project-docs and .project state files", "status": "in_progress" },
+    { "id": "P01-1", "phase": "Phase 01", "title": "Build brand, plan, client, protocol, and conflict databases", "status": "pending" },
+    { "id": "P01-2", "phase": "Phase 01", "title": "Create keyword research CSVs and GEO JSON files", "status": "pending" },
+    { "id": "P02-1", "phase": "Phase 02", "title": "Establish VPN Airport Atlas Site DNA and CSS Design System", "status": "pending" },
+    { "id": "P02-2", "phase": "Phase 02", "title": "Scaffold Astro config, layouts, Mega Menu, and components", "status": "pending" },
+    { "id": "P03-1", "phase": "Phase 03", "title": "Build Dark Network Observatory chart components", "status": "pending" },
+    { "id": "P03-2", "phase": "Phase 03", "title": "Build interactive decision & calculation tools", "status": "pending" },
+    { "id": "P04-1", "phase": "Phase 04", "title": "Build Homepage and all primary/secondary topic hubs", "status": "pending" },
+    { "id": "P04-2", "phase": "Phase 04", "title": "Build 33 brand profile pages and 22+ client pages", "status": "pending" },
+    { "id": "P05-1", "phase": "Phase 05", "title": "Configure SEO/GEO/AEO, Sitemap, RSS, Robots, and Apache .htaccess", "status": "pending" },
+    { "id": "P06-1", "phase": "Phase 06", "title": "Run all QA scripts, Pagefind search test, and build verification", "status": "pending" }
+  ]
+}

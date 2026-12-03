@@ -1,0 +1,101 @@
+---
+import BrandLogo from './BrandLogo.astro';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <BrandLogo size={30} />
+          <div>
+            <strong>VPN机场 · VPN Airport Atlas</strong>
+            <div class="mono footer-domain">https://vpnjichang.biz</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          聚焦机场订阅导航、品牌档案数据库、代理客户端教程、网络线路知识与消费决策工具。严格区分传统商业 VPN、机场订阅服务与第三方代理客户端。
+        </p>
+        <p class="footer-tg">
+          商务与资料反馈 Telegram：<a href="https://t.me/XXFF555333" target="_blank" rel="noopener nofollow">@XXFF555333</a>
+        </p>
+      </div>
+
+      <div>
+        <h4>机场与代理服务</h4>
+        <ul>
+          <li><a href="/recommend/">机场推荐中心</a></li>
+          <li><a href="/brands/guangsuyun/">光速云（第一主推 · 优惠码 AMM）</a></li>
+          <li><a href="/brands/">品牌数据库（33家档案）</a></li>
+          <li><a href="/pricing/">套餐价格与单GB成本</a></li>
+          <li><a href="/ai-streaming/">AI与流媒体专题</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>技术与客户端中心</h4>
+        <ul>
+          <li><a href="/clients/">代理客户端下载与教程</a></li>
+          <li><a href="/routes/">IEPL / IPLC / BGP 线路百科</a></li>
+          <li><a href="/knowledge/">网络协议与服务实体区别</a></li>
+          <li><a href="/guides/">订阅导入与故障诊断</a></li>
+          <li><a href="/reports/">网络观测数据报告</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>决策工具与站务</h4>
+        <ul>
+          <li><a href="/tools/">套餐匹配与价格计算器</a></li>
+          <li><a href="/search/">Pagefind 全站中文搜索</a></li>
+          <li><a href="/disclosure/">推广披露与数据冲突记录</a></li>
+          <li><a href="/sitemap/">HTML 网站地图</a></li>
+          <li><a href="/rss.xml">RSS 订阅源</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        推广与独立性披露：本站部分品牌链接为商业推广链接（标注 <code>nofollow sponsored</code>），通过链接注册可能为本站带来佣金；商业展示顺序（1–14）与独立资料核实状态严格分离。所有未获原始测试截图的测速/解锁数据均标注真实来源状态。
+      </p>
+      <p class="mono">© 2026 VPN机场 (vpnjichang.biz). Static build powered by Astro & Pagefind.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--obs-bg);
+    color: var(--obs-muted);
+    padding: 3rem 0 2rem;
+    border-top: 1px solid var(--obs-border);
+    font-size: 0.87rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .footer-logo-row { display: flex; align-items: center; gap: 0.65rem; color: var(--obs-ink); margin-bottom: 0.75rem; }
+  .footer-domain { font-size: 0.75rem; color: #60A5FA; }
+  .footer-desc { margin: 0 0 0.75rem; line-height: 1.6; }
+  .footer-tg a { color: #60A5FA; font-weight: 600; }
+  h4 { color: var(--obs-ink); font-size: 0.92rem; margin: 0 0 0.85rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  ul a { color: var(--obs-muted); }
+  ul a:hover { color: #fff; }
+  .footer-bottom {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--obs-border);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+  .footer-bottom p { margin: 0.35rem 0; }
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>

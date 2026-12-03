@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as SubErrorPillar } from '../../content/secondary/subscription-errors.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '教程与诊断', url: '/guides/' },
+  { name: '订阅导入失败与断流排查专题', url: '/guides/subscription-errors/' }
+];
+
+const toc = [
+  { id: 'sub-error-core', label: '一、订阅导入失败与断流排查的核心结论' },
+  { id: 'sub-import-errors', label: '二、第一类故障：订阅导入失败、403/404与Timeout' },
+  { id: 'node-timeout-errors', label: '三、第二类故障：节点导入成功但全部Timeout或打不开网页' },
+  { id: 'intermittent-drop-errors', label: '四、第三类故障：用着用着突然断流与晚高峰卡死' },
+  { id: 'five-minute-sop', label: '五、五分钟极速自救排错标准化流水线(SOP)' },
+  { id: 'client-error-cheat-sheet', label: '六、常见客户端专属报错代码速查对照表' },
+  { id: 'preventive-architecture', label: '七、预防胜于排查：打造零维护高可用网络体系' },
+  { id: 'sub-error-faq', label: '八、订阅导入与断流排查常见问答(FAQ)' }
+];
+---
+
+<BaseLayout
+  title="机场订阅导入失败与断流排查专题 — YAML报错/全红Timeout/DNS冲突五分钟SOP | VPN机场"
+  description="系统排查Clash/Shadowrocket/v2rayNG订阅导入失败、403/Timeout报错、内核过旧不认VLESS-Reality、Fake-IP与浏览器DoH冲突及晚高峰断流问题。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · SUBSCRIPTION & TROUBLESHOOTING</span>
+      <h1>订阅导入失败与断流排查专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          95% 的订阅导入失败与突发断流并非机场跑路，而是由五大本地原因引起：<strong>① 导入新订阅时忘了关闭已失效的旧系统代理</strong>；<strong>② 客户端内核过旧（停更旧版 Clash 无法解析 VLESS-Reality/Hysteria 2）</strong>；<strong>③ 系统时间偏差导致 TLS/VMess 握手失败</strong>；<strong>④ 多款代理/加速器同时开启抢占 TUN 端口</strong>；<strong>⑤ 浏览器开启安全 DNS（DoH）绕过客户端规则</strong>。按本文五步 SOP 排查，3 分钟即可精准定位修复。
+        </p>
+      </div>
+
+      <PillarProse title="订阅导入失败与断流诊断工程手册" toc={toc} marker="topic">
+        <SubErrorPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="高频故障专项拆解与多机场容灾"
+        items={[
+          { href: '/guides/system-time-sync-timeout/', badge: 'L3 排障', title: '系统时间偏差超过 60 秒导致全节点超时的原理与修复', desc: 'Windows 双系统、WSL2 与 OpenWrt 时钟校时全平台修复方案。' },
+          { href: '/knowledge/hysteria2-udp-qos-mobile/', badge: 'L3 协议', title: '移动宽带与校园网下 Hysteria 2 UDP 限速识别与切换指南', desc: '识别运营商 UDP 突发阻断并快速切回稳态 TCP 专线。' },
+          { href: '/recommend/multi-airport-fallback-rules/', badge: 'L3 容灾', title: '多机场订阅聚合与故障自动切换策略组编写指南', desc: '配置主力 + 不限时备胎双线容灾，告别单点维护断网。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/guides/">教程与诊断中心</a> · <a href="/tools/">实用工具箱</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,7 @@
+[
+  { "id": "site", "type": "Organization", "name": "VPN机场 (VPN Airport Atlas)", "url": "https://vpnjichang.biz", "contact": "Telegram @XXFF555333" },
+  { "id": "guangsuyun", "type": "ServiceBrand", "name": "光速云", "category": "Airport Subscription Service", "foundedYear": 2020, "promoCode": "AMM", "url": "/brands/guangsuyun/" },
+  { "id": "clash-verge-rev", "type": "SoftwareApplication", "name": "Clash Verge Rev", "category": "Proxy Client Software", "core": "Mihomo", "url": "/clients/clash-verge-rev/" },
+  { "id": "vless", "type": "NetworkProtocol", "name": "VLESS", "category": "Proxy Protocol", "url": "/knowledge/protocols/" },
+  { "id": "iepl", "type": "NetworkRoute", "name": "IEPL", "category": "Cross-border Private Line", "url": "/routes/iepl/" }
+]

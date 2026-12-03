@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "vless",
+    "name": "VLESS",
+    "category": "现代轻量传输协议",
+    "transport": "TCP / WebSocket / gRPC / Reality",
+    "encryption": "依赖外层 TLS 或 XTLS-Reality（协议本身无内层加密，减少双重加解密开销）",
+    "pros": ["协议开销低、吞吐效率高", "配合 Reality 可消除传统 TLS 握手特征与证书部署成本", "当前主流机场（如光速云、速界、小明 Cloud 等）广泛采用"],
+    "limitations": ["不可脱离 TLS/Reality 在公网裸奔", "部分老旧客户端不支持 VLESS-Reality"],
+    "recommendedClients": ["Clash Verge Rev", "v2rayN", "FlClash", "Shadowrocket", "v2rayNG"]
+  },
+  {
+    "slug": "trojan",
+    "name": "Trojan",
+    "category": "伪装 HTTPS 流量协议",
+    "transport": "TCP + TLS",
+    "encryption": "标准 TLS 加密，将代理流量伪装为常见 HTTPS 访问",
+    "pros": ["兼容性极佳，几乎所有第三方客户端均原生支持", "特征与常规 HTTPS 流量接近"],
+    "limitations": ["高度依赖域名证书配置质量", "在高并发或弱网环境下握手延迟略高于部分新型 UDP 协议"],
+    "recommendedClients": ["Clash Verge Rev", "Shadowrocket", "Stash", "v2rayN", "OpenClash"]
+  },
+  {
+    "slug": "shadowsocks",
+    "name": "Shadowsocks (SS / SS-2022)",
+    "category": "经典轻量加密代理",
+    "transport": "TCP / UDP",
+    "encryption": "AEAD / 2022-blake3 对称加密",
+    "pros": ["资源占用极低，适合路由器与低功耗设备", "在 IEPL/IPLC 等内网专线中仍广泛作为承载协议"],
+    "limitations": ["传统 SS 直接用于公网直连易受主动探测与 QoS 干扰，通常需配合专线中转使用"],
+    "recommendedClients": ["Clash Verge Rev", "Shadowrocket", "PassWall2", "OpenClash"]
+  },
+  {
+    "slug": "hysteria2",
+    "name": "Hysteria 2",
+    "category": "基于 QUIC 的高速抗丢包协议",
+    "transport": "UDP (QUIC + Brutal 拥塞控制)",
+    "encryption": "TLS over QUIC",
+    "pros": ["在高丢包、高延迟跨洋公网链路上吞吐表现突出", "建连速度快"],
+    "limitations": ["部分运营商、校园网或企业网络对 UDP 存在限速或阻断（UDP QoS）", "需较新版本的 Mihomo / sing-box / Xray 内核支持"],
+    "recommendedClients": ["Clash Verge Rev", "Hiddify", "sing-box", "Shadowrocket", "FlClash"]
+  }
+]

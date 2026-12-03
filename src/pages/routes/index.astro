@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import NetworkPathObservatory from '../../components/charts/NetworkPathObservatory.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as RoutesPillar } from '../../content/pillars/routes.md';
+import { routes } from '../../utils/data';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '线路与节点专题', url: '/routes/' }
+];
+
+const toc = [
+  { id: 'routes-principles', label: '一、线路与节点架构的核心结论与技术边界' },
+  { id: 'line-comparison', label: '二、公网直连 vs 中转线路 vs IEPL/IPLC 专线' },
+  { id: 'iepl-vs-iplc', label: '三、IEPL 与 IPLC 的技术差异及宣传误区' },
+  { id: 'region-characteristics', label: '四、核心落地地区节点特性与选路实战' },
+  { id: 'ip-types', label: '五、原生 IP、广播 IP、住宅 IP 与独享 IP 本质' },
+  { id: 'metrics-explained', label: '六、四大核心网络性能指标的科学判读' },
+  { id: 'dns-tun', label: '七、DNS 污染、DNS 泄漏与 TUN 模式分流' },
+  { id: 'route-verification', label: '八、为什么不能轻信未经证实的线路宣传？' },
+  { id: 'routes-next', label: '九、线路专题与客户端、品牌库的联动导航' }
+];
+---
+
+<BaseLayout
+  title="机场线路与节点百科（IEPL / IPLC / BGP / 原生IP / 独享IP深度解析）| VPN机场"
+  description="万字级线路与节点技术百科：深入解析 IEPL 以太网专线、IPLC 国际专线、BGP 多线中转、原生 IP 与独享 IP 的技术原理、成本差异与宣传边界。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · ROUTE &amp; TOPOLOGY ATLAS</span>
+      <h1>线路与节点专题：IEPL、IPLC、BGP 与原生 IP</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">技术结论与适用条件</div>
+        <p style="margin:0;">
+          IEPL 与 IPLC 属于跨境专线传输架构，理论上可避开公网国际出口拥堵；BGP 多线中转用于优化国内三网（电信/联通/移动）进入中转服务器的路径；原生 IP 与独享 IP 则决定目标站点的风控识别。<strong>任何未提供底层路由证据的“物理专线/防封锁”宣传，均应视为待核实厂商资料。</strong>
+        </p>
+      </div>
+
+      <div style="margin-bottom:2rem;">
+        <NetworkPathObservatory title="通用跨境专线（BGP 入口 + IEPL/IPLC + 海外落地）概念拓扑" />
+      </div>
+
+      <div class="grid grid-2">
+        {routes.map((r) => (
+          <article class="card">
+            <span class="mono badge badge-blue">{r.layer}</span>
+            <h2 style="margin:0.5rem 0 0.25rem;font-size:1.25rem;">{r.name}</h2>
+            <p class="mono" style="font-size:0.78rem;color:var(--ink-muted);margin:0 0 0.75rem;">{r.fullName}</p>
+            <p>{r.mechanism}</p>
+            <h4>优势</h4>
+            <ul>
+              {r.pros.map((p) => <li>{p}</li>)}
+            </ul>
+            <h4>限制与边界</h4>
+            <ul>
+              {r.limitations.map((l) => <li>{l}</li>)}
+            </ul>
+            <p class="disclosure-note" style="margin-bottom:0;">{r.note}</p>
+          </article>
+        ))}
+      </div>
+
+      <TopicLinkStrip items={[
+        { href: '/routes/iepl-iplc/', badge: '二级专题', title: 'IEPL与IPLC国际专线专题', desc: '解析四跳传输架构、晚高峰低抖动原理与真假专线鉴别方法。' },
+        { href: '/compare/guangsuyun-vs-peers/', badge: '专线横评', title: '六大第三方订阅专线品牌对比', desc: '横向对比光速云、一翻云、二猫云、唯兔云、微风网络与星岛梦。' }
+      ]} />
+
+      <PillarProse title="跨境网络线路架构与节点 IP 技术深度百科" toc={toc}>
+        <RoutesPillar />
+      </PillarProse>
+    </div>
+  </section>
+</BaseLayout>

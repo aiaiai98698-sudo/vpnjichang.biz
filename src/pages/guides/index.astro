@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as GuidesPillar } from '../../content/pillars/guides.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '教程与故障诊断', url: '/guides/' }
+];
+
+const toc = [
+  { id: 'guides-principles', label: '一、故障诊断核心方法论：现象 → 原因 → 修复' },
+  { id: 'onboarding-flow', label: '二、新手从零到一标准接入全流程' },
+  { id: 'troubleshoot-sub', label: '三、现象一：订阅链接导入失败 / Timeout / 403' },
+  { id: 'troubleshoot-no-net', label: '四、现象二：节点有延迟但打不开海外网页' },
+  { id: 'troubleshoot-tun', label: '五、现象三：浏览器正常但终端或游戏不走代理' },
+  { id: 'troubleshoot-cn-slow', label: '六、现象四：国内网站变慢或微信/网银异常' },
+  { id: 'troubleshoot-traffic-drain', label: '七、现象五：流量消耗异常飞快排查' },
+  { id: 'troubleshoot-mobile-sleep', label: '八、现象六：手机端锁屏断流与后台被杀' },
+  { id: 'troubleshoot-openwrt', label: '九、现象七：OpenWrt 软路由透明代理断网' },
+  { id: 'troubleshoot-ai-blocked', label: '十、现象八：AI 平台地区限制与频繁验证' },
+  { id: 'guides-logs', label: '十一、客户端日志阅读基础：看懂报错关键词' },
+  { id: 'guides-escalation', label: '十二、何时停止本地排查并启用备用方案？' },
+  { id: 'guides-next', label: '十三、教程与诊断中心联动导航' }
+];
+---
+
+<BaseLayout
+  title="机场使用教程与常见故障诊断中心（万字级排查手册）| VPN机场"
+  description="从新手购买订阅、导入 Clash Verge Rev / Shadowrocket 到排查订阅拉取失败、系统时间偏差、TUN 模式、OpenWrt 断网与 DNS 泄漏的完整万字级诊断手册。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · GUIDES &amp; TROUBLESHOOTING</span>
+      <h1>使用教程与订阅故障诊断</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">快速排查原则</div>
+        <p style="margin:0;">
+          遇到机场无法连接时，按以下顺序排查：<strong>1）订阅链接与客户端模式是否匹配</strong>（专属客户端品牌不可导入 Clash）→ <strong>2）本地系统时间是否准确</strong> → <strong>3）是否开启了系统代理或 TUN 模式</strong> → <strong>4）节点流量倍率与到期状态</strong>。
+        </p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h2>一、新手标准接入流程</h2>
+          <ol style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <li>在 <a href="/brands/">品牌数据库</a> 选择支持第三方订阅的服务商（如光速云、暮光加速）或专属客户端服务商（如飞猫云）。</li>
+            <li>确认套餐流量周期（区分月付、年付每月重置与一次性不限时）。</li>
+            <li>前往 <a href="/clients/">客户端中心</a> 下载对应操作系统的官方客户端（如 Clash Verge Rev、v2rayNG、Shadowrocket）。</li>
+            <li>复制订阅地址导入客户端，更新订阅后开启「Rule 规则分流」模式。</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <h2>二、高频故障诊断清单</h2>
+          <ul style="padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <li><strong>订阅更新失败 (Timeout / 403)：</strong>关闭当前系统代理或切换手机热点后重试；核实该品牌是否仅支持专属客户端。</li>
+            <li><strong>有延迟但网页打不开：</strong>检查是否只点了“测速”而忘记打开「系统代理」开关；或本机系统时间误差超过 60 秒。</li>
+            <li><strong>终端/游戏不走代理：</strong>传统系统代理仅接管 HTTP/HTTPS，命令行与游戏需开启 <code>TUN 模式</code>。</li>
+            <li><strong>流量消耗异常快：</strong>检查是否使用了高倍率节点（如 2x/5x 倍率）或后台开启了云盘/系统更新。</li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:1.75rem;">
+        <a href="/tools/" class="btn btn-primary">使用交互式订阅故障诊断工具 →</a>
+      </div>
+
+      <TopicLinkStrip items={[
+        { href: '/guides/subscription-errors/', badge: '二级专题', title: '订阅导入失败与断流排查专题', desc: '五分钟排查 403/Timeout、YAML 解析报错、旧内核不兼容与 DoH 冲突。' },
+        { href: '/recommend/guangsuyun-clash-verge-guide/', badge: '实战教程', title: '光速云 Clash Verge Rev 配置', desc: '从零导入订阅到启用 AI 锁区规则与 TUN 模式全流程。' }
+      ]} />
+
+      <PillarProse title="机场接入教程与八大高频故障工程级诊断手册" toc={toc}>
+        <GuidesPillar />
+      </PillarProse>
+    </div>
+  </section>
+</BaseLayout>

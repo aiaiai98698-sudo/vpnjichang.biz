@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as ClientsPillar } from '../../content/pillars/clients.md';
+import { clients } from '../../utils/data';
+
+const platforms = ['Windows', 'Android', 'iOS', 'macOS', 'Linux', 'OpenWrt'];
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' }
+];
+
+const toc = [
+  { id: 'clients-principles', label: '一、第三方代理客户端与机场服务商的核心边界' },
+  { id: 'cores-evolution', label: '二、三大主流代理内核演进：Xray vs Mihomo vs sing-box' },
+  { id: 'windows-clients', label: '三、Windows 桌面端客户端深度对比与选型' },
+  { id: 'android-clients', label: '四、Android 安卓端客户端选型与安全警告' },
+  { id: 'ios-clients', label: '五、iOS / iPadOS：付费门槛与 Apple ID 安全红线' },
+  { id: 'macos-clients', label: '六、macOS 苹果电脑：Intel 与 Apple Silicon 架构区分' },
+  { id: 'linux-clients', label: '七、Linux 桌面与无桌面服务器（v2rayA）' },
+  { id: 'openwrt-clients', label: '八、OpenWrt 软路由：版本、架构与防火墙门槛' },
+  { id: 'subscription-security', label: '九、订阅格式兼容矩阵与下载安全校验准则' },
+  { id: 'clients-faq', label: '十、客户端中心常见问题深度解答' }
+];
+---
+
+<BaseLayout
+  title="代理客户端下载与教程中心（Win/Mac/iOS/Android/Linux/OpenWrt 深度指南）| VPN机场"
+  description="按 Windows、Android、iOS、macOS、Linux 与 OpenWrt 软路由整理 22 款第三方代理客户端的内核、维护状态、订阅格式、安全下载警告与万字级配置指南。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · CLIENT KNOWLEDGE BASE · {clients.length} CLIENTS</span>
+      <h1>第三方代理客户端下载与配置中心</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">实体边界与安全声明</div>
+        <p style="margin:0;">
+          第三方代理客户端（如 Clash Verge Rev、v2rayN、Shadowrocket、FlClash）是<strong>本地网络代理软件</strong>，本身不包含任何节点或流量，需导入兼容的机场订阅方可使用；部分机场仅提供自研专属客户端，不提供第三方订阅。请务必仅从官方 GitHub 或正规 App Store 获取安装包。
+        </p>
+      </div>
+
+      {platforms.map((os) => {
+        const list = clients.filter((c) => c.platforms.includes(os));
+        return (
+          <section style="margin-bottom:2.5rem;">
+            <h2>{os} 平台客户端（{list.length} 款）</h2>
+            <div class="grid grid-3">
+              {list.map((c) => (
+                <article class="card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+                    <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">{c.core}</span>
+                    <span class:list={[
+                      'badge',
+                      c.maintenanceStatus === 'Active' ? 'badge-ok' : 'badge-warn'
+                    ]}>
+                      {c.maintenanceStatus}
+                    </span>
+                  </div>
+                  <h3 style="margin:0 0 0.4rem;"><a href={`/clients/${c.slug}/`}>{c.name}</a></h3>
+                  <p style="font-size:0.86rem;color:var(--ink-slate);margin:0 0 0.65rem;">{c.summary}</p>
+                  <div class="mono" style="font-size:0.76rem;color:var(--ink-muted);margin-bottom:0.65rem;">
+                    订阅：{c.subscriptionFormats.join(' / ')}
+                  </div>
+                  <a href={`/clients/${c.slug}/`} class="btn btn-outline btn-sm">查看安装与安全说明 →</a>
+                </article>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+
+      <TopicLinkStrip items={[
+        { href: '/clients/openwrt-router/', badge: '二级专题', title: 'OpenWrt软路由透明代理专题', desc: '对比 OpenClash、Nikki(24.10+)、PassWall 2 与 HomeProxy 软路由部署。' },
+        { href: '/recommend/guangsuyun-clash-verge-guide/', badge: '三级教程', title: '光速云 Clash Verge Rev 实战', desc: '一键导入订阅、全局扩展 AI 锁区脚本与 TUN 模式配置。' },
+        { href: '/ai-streaming/cursor-cli-tun-proxy/', badge: '开发分流', title: 'Cursor 与终端 CLI TUN 分流', desc: '解决浏览器能用但终端和 Cursor 编辑器报错 403/超时的问题。' }
+      ]} />
+
+      <PillarProse title="全平台代理客户端内核、安全下载与配置深度指南" toc={toc}>
+        <ClientsPillar />
+      </PillarProse>
+    </div>
+  </section>
+</BaseLayout>

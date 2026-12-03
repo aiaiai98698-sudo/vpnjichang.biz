@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import {
+  SITE_URL,
+  SITE_NAME,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildBreadcrumbSchema,
+  type BreadcrumbItem
+} from '../utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical = new URL(Astro.url.pathname, SITE_URL).toString(),
+  breadcrumbs = [],
+  schemas = [],
+  noindex = false
+} = Astro.props;
+
+const allSchemas = [
+  buildOrganizationSchema(),
+  buildWebSiteSchema(),
+  ...(breadcrumbs.length ? [buildBreadcrumbSchema(breadcrumbs)] : []),
+  ...schemas
+].filter(Boolean);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="VPN机场 RSS" href="/rss.xml" />
+    <link rel="icon" type="image/jpeg" href="/images/avatar.jpg" />
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <SiteHeader />
+    {breadcrumbs.length > 0 && (
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          {breadcrumbs.map((b, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {i < breadcrumbs.length - 1 ? <a href={b.url}>{b.name}</a> : <span aria-current="page">{b.name}</span>}
+            </>
+          ))}
+        </nav>
+      </div>
+    )}
+    <main data-pagefind-body>
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

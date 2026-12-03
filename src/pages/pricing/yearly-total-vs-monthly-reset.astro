@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import { Content as L305Content } from '../../content/articles/yearly-total-vs-monthly-reset.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' },
+  { name: '百元内年付轻量机场专题', url: '/pricing/annual-budget/' },
+  { name: '365天总量 vs 月重置年付差异', url: '/pricing/yearly-total-vs-monthly-reset/' }
+];
+
+const toc = [
+  { id: 'l3-05-core', label: '一、365天全年总流量 vs 每月重置年付核心结论' },
+  { id: 'l3-05-math-diff', label: '二、两种年付计费模型的底层算术与口径对比' },
+  { id: 'l3-05-db-examples', label: '三、全库年付套餐真实案例数据验证' },
+  { id: 'l3-05-audience-split', label: '四、谁适合全年总量型？谁必须选每月重置型？' },
+  { id: 'l3-05-verify-steps', label: '五、下单前识别两种模型的四个核验动作' },
+  { id: 'l3-05-faq', label: '六、年付套餐常见消费问答(FAQ)' },
+  { id: 'l3-05-tco-deep', label: '七、三年期总持有成本(TCO)进阶对比' },
+  { id: 'l3-05-checklist', label: '八、年付购买前最终四步核验清单' }
+];
+---
+
+<BaseLayout
+  title="365天全年总流量 vs 每月重置年付机场的真实单价与风险差异 | VPN机场"
+  description="深度拆解年付机场的两大流量计费模型：为什么每月重置69GB（光速云轻量版¥99/年，全年828GB）比看似便宜的全年300GB总量年付套餐单GB成本更低、更防断网。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 PRICING MODEL · L3-05 · BILLING CYCLES</span>
+      <h1>365 天全年总流量 vs 每月重置年付的真实单价与风险差异</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          挑选百元内年付机场必须先分清 <code>monthly</code>（每月重置）与 <code>yearly</code>（全年一次性总量）。<strong>光速云轻量版（¥99/年 · 每月重置 69GB）</strong> 12 个月累计可用高达 <strong>828GB</strong>（单 GB 约 ¥0.120）；而市面上看似便宜的“¥68–¥80 给全年 240GB–300GB 总量”折算单 GB 反而高达 ¥0.22–¥0.30，且一旦中途用超就会全年提前断流。
+        </p>
+      </div>
+
+      <PillarProse title="年付流量重置口径与真实单价精算指南" toc={toc} marker="article">
+        <L305Content />
+      </PillarProse>
+
+      <PromoActionCard note="光速云轻量版（¥99/年，每月重置 69GB）与星岛梦（¥96/年，每月重置 60GB）均属特价年付档；光速云常规月付档可用优惠码 AMM。" />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/pricing/annual-budget/">百元内年付专题</a> · <a href="/pricing/guangsuyun-vs-xingdaomeng-annual/">光速云 vs 星岛梦年付对比</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import { Content as L308Content } from '../../content/articles/monthly-vs-onetime-breakeven.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' },
+  { name: '一次性不限时流量包专题', url: '/pricing/onetime-traffic/' },
+  { name: '月付 vs 100GB不限时包盈亏平衡点', url: '/pricing/monthly-vs-onetime-breakeven/' }
+];
+
+const toc = [
+  { id: 'l3-08-core', label: '一、月付 vs 100GB不限时包盈亏平衡点核心结论' },
+  { id: 'l3-08-baseline', label: '二、全库月付门槛 vs 不限时包真实成本基线' },
+  { id: 'l3-08-scenarios', label: '三、四档月均消耗场景(3GB/8GB/15GB/30GB)账单推演' },
+  { id: 'l3-08-hidden-factors', label: '四、决定月付vs不限时的三大隐性非财务因素' },
+  { id: 'l3-08-measure-traffic', label: '五、如何精确测算过去三个月真实月均流量？' },
+  { id: 'l3-08-faq', label: '六、低频用户选型常见问答(FAQ)' },
+  { id: 'l3-08-checklist', label: '七、100GB不限时包 vs 月付 vs 年付三步决策树' }
+];
+---
+
+<BaseLayout
+  title="低频用户买月付还是买 100GB 不限时流量包？年度盈亏平衡点精算 | VPN机场"
+  description="通过连续12个月与36个月真实账单推演，精确算出低频用户选择入门月付（¥18–¥25/月）与100GB/247GB不限时流量包（二猫云¥99、一翻云¥100、光速云147永久）的盈亏平衡点。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 DATA RESEARCH · L3-08 · BREAKEVEN MODEL</span>
+      <h1>低频用户买月付还是买 100GB 不限时包的年度盈亏平衡点</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          月均真实用量 <strong>&lt; 10GB–12GB</strong> 的超低频用户，买 <strong>一次性不限时流量包</strong>（如二猫云 ¥99/100GB、一翻云 ¥100/100GB、或光速云 147 永久 ¥147/247GB）比连续月付省钱 50%–75%；一旦月均消耗跨过 <strong>12GB–15GB</strong> 分水岭，应立刻切换至百元内月重置年付（如光速云轻量版 ¥99/年 69GB/月）。
+        </p>
+      </div>
+
+      <PillarProse title="低频用户月付 vs 不限时流量包盈亏平衡全书" toc={toc} marker="article">
+        <L308Content />
+      </PillarProse>
+
+      <PromoActionCard note="光速云致敬斯诺克 147 永久套餐（¥147 一次性 247GB）与轻量版（¥99/年）不参与优惠码折扣；常规月付档可用优惠码 AMM。" />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/pricing/onetime-traffic/">一次性不限时专题</a> · <a href="/pricing/guangsuyun-147-onetime-analysis/">光速云 147 永久套餐测算</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

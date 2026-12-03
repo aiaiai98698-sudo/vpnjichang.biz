@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as ReportsPillar } from '../../content/pillars/reports.md';
+import { brands, conflicts } from '../../utils/data';
+
+const withSpeed = brands.filter((b) => b.speedData.regions.length > 0);
+const notTested = brands.filter((b) => b.speedData.regions.length === 0);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '网络观测数据报告', url: '/reports/' }
+];
+
+const toc = [
+  { id: 'reports-principles', label: '一、Dark Network Observatory 定位与证据分级总原则' },
+  { id: 'status-taxonomy', label: '二、八维数据状态枚举（DataStatus）严格定义' },
+  { id: 'sample-20261019', label: '三、2026-10-19 非晚高峰文字测速样本横向解读' },
+  { id: 'not-tested-inventory', label: '四、Not Tested 品牌名单与缺失字段全景盘点' },
+  { id: 'conflict-audit-deep', label: '五、10 项数据冲突审计（CONF-001 至 CONF-010）复盘' },
+  { id: 'historical-benchmark-case', label: '六、历史第三方测试摘要剖析（灵动云案例）' },
+  { id: 'observatory-design', label: '七、Dark Network Observatory 图表视觉与状态规范' },
+  { id: 'self-verification', label: '八、如何利用观测报告自主验证候选机场？' },
+  { id: 'reports-roadmap', label: '九、观测报告更新规划与外部证据征集' }
+];
+---
+
+<BaseLayout
+  title="Dark Network Observatory — 机场测速状态、冲突审计与数据证据报告 | VPN机场"
+  description="集中展示 33 个机场品牌的测速记录状态、2026-10-19 非晚高峰文字样本汇总、Not Tested 名单、10 项数据冲突审计与万字级证据方法论解读。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section section-obs">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · DARK NETWORK OBSERVATORY</span>
+      <h1>网络观测数据与证据状态报告</h1>
+      <p class="section-desc">
+        本报告严格区分“用户提供文字记录（User Supplied Record）”、“历史档案（Historical）”与“未提供测速记录（Not Tested）”，不将未附原始截图的记录伪装成实验室独立实测。
+      </p>
+
+      <div class="grid grid-3" style="margin:1.75rem 0;">
+        <div class="obs-panel">
+          <span class="mono" style="font-size:0.74rem;color:#60A5FA;">USER SUPPLIED / HISTORICAL</span>
+          <h3 style="margin:0.35rem 0;">含逐地区测速记录品牌</h3>
+          <strong class="mono" style="font-size:2rem;">{withSpeed.length} 家</strong>
+        </div>
+        <div class="obs-panel">
+          <span class="mono" style="font-size:0.74rem;color:#94A3B8;">NOT TESTED</span>
+          <h3 style="margin:0.35rem 0;">暂无逐地区测速记录</h3>
+          <strong class="mono" style="font-size:2rem;">{notTested.length} 家</strong>
+        </div>
+        <div class="obs-panel">
+          <span class="mono" style="font-size:0.74rem;color:#F87171;">CONFLICT AUDIT</span>
+          <h3 style="margin:0.35rem 0;">已登记来源差异/冲突</h3>
+          <strong class="mono" style="font-size:2rem;">{conflicts.length} 项</strong>
+        </div>
+      </div>
+
+      <div class="obs-panel" style="margin-bottom:2rem;">
+        <h3>含 2026-10-19 非晚高峰文字测速记录的品牌（仅供参考，非独立排名）</h3>
+        <div class="table-wrap" style="margin-top:1rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>数据状态</th>
+                <th>香港延迟 / 下载</th>
+                <th>新加坡延迟 / 下载</th>
+                <th>日本延迟 / 下载</th>
+                <th>档案</th>
+              </tr>
+            </thead>
+            <tbody>
+              {withSpeed.map((b) => {
+                const hk = b.speedData.regions.find((r) => r.region === '香港');
+                const sg = b.speedData.regions.find((r) => r.region === '新加坡');
+                const jp = b.speedData.regions.find((r) => r.region === '日本');
+                return (
+                  <tr>
+                    <td><strong>{b.name}</strong></td>
+                    <td><span class="badge badge-blue">{b.speedData.status}</span></td>
+                    <td class="mono">{hk ? `${hk.latencyMs}ms / ${hk.downloadMbps}Mbps` : '—'}</td>
+                    <td class="mono">{sg ? `${sg.latencyMs}ms / ${sg.downloadMbps}Mbps` : '—'}</td>
+                    <td class="mono">{jp ? `${jp.latencyMs}ms / ${jp.downloadMbps}Mbps` : '—'}</td>
+                    <td><a href={`/brands/${b.slug}/`} style="color:#60A5FA;">详情 →</a></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <PillarProse title="Dark Network Observatory 证据分级与数据审计深度报告" toc={toc}>
+        <ReportsPillar />
+      </PillarProse>
+    </div>
+  </section>
+</BaseLayout>

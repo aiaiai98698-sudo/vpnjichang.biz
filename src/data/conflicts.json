@@ -1,0 +1,102 @@
+[
+  {
+    "conflictId": "CONF-001",
+    "brandSlug": "guangsuyun",
+    "brandName": "光速云",
+    "category": "Plan Scope & Spec Boundary",
+    "severity": "Notice",
+    "description": "《主推光速云品牌信息.txt》重点展示4档套餐（极速版、轻量版、定制版、致敬斯诺克147），《推广机场品牌清单.txt》完整记录7档套餐（含流光版、量子版、无界版）。此外，定制版（¥680/月）的独立IP与独立带宽不可套用到普通套餐，247GB为一次性总量而非每月重置，69GB/月为年付99元下的每月重置额度，单节点最高2.5Gbps不代表实际下载速度。",
+    "resolution": "保留7档完整套餐与来源说明，明确区分普通套餐与定制套餐条件。",
+    "status": "Documented"
+  },
+  {
+    "conflictId": "CONF-002",
+    "brandSlug": "kuaili",
+    "brandName": "快狸",
+    "category": "URL & Plan Reset Cycle",
+    "severity": "Resolved",
+    "description": "原始新增资料中注册链接存在重复前缀 `https://https://work.kuailicloud.cc/#/?code=AiqyM8oG`；年付120元/30GB未注明流量重置周期；节点覆盖中出现残缺的“新加坡×”。",
+    "resolution": "已修正链接为 `https://work.kuailicloud.cc/#/?code=AiqyM8oG`（保留推广码 AiqyM8oG）；年付重置周期标注为“原文未注明重置周期”；不将残缺“新加坡×”当节点数量。",
+    "status": "Resolved"
+  },
+  {
+    "conflictId": "CONF-003",
+    "brandSlug": "firefly",
+    "brandName": "Firefly",
+    "category": "Multiple Promo Links & Historical Plans",
+    "severity": "Conflict",
+    "description": "存在两个推广入口（A: `https://vip02.fireflyaff.com/#/?code=2n7VURre` 与 B: `https://vip02.fireflyaff.com/#/?code=jTp9wSgZ`）；同时存在2026-08-09历史多周期套餐与当前6档套餐表。",
+    "resolution": "双推广入口均予保留并标注来源；2026-08-09历史套餐归档至 historical-plans.json，不作为当前在售方案。",
+    "status": "Open"
+  },
+  {
+    "conflictId": "CONF-004",
+    "brandSlug": "wuyou-link",
+    "brandName": "无忧链接",
+    "category": "Subscription Policy Conflict",
+    "severity": "Conflict",
+    "description": "旧汇总记录与当前正文关于“是否仅限专属客户端/是否支持第三方订阅”描述不一致。",
+    "resolution": "同时保留两份描述并标注冲突状态，未核实前不将其列入已确认 Clash 兼容榜单。",
+    "status": "Open"
+  },
+  {
+    "conflictId": "CONF-005",
+    "brandSlug": "weifeng",
+    "brandName": "微风网络",
+    "category": "Historical Entry Price",
+    "severity": "Notice",
+    "description": "详细套餐表年付清风为 ¥137/年（100GB/月），旧摘要曾记录 ¥7/月（50GB）。",
+    "resolution": "以详细套餐表 ¥137/年 为当前主要记录，旧摘要作为历史记录保留。",
+    "status": "Documented"
+  },
+  {
+    "conflictId": "CONF-006",
+    "brandSlug": "yinxingren",
+    "brandName": "隐形人",
+    "category": "Traffic Spec & Promo Code",
+    "severity": "Conflict",
+    "description": "详细表月付白银纪元为 ¥24/144GB，旧摘要曾记为 100GB/月；存在两个候选优惠码 `yxr888` 与 `moon80`（适用范围未标注）。",
+    "resolution": "以详细表 144GB 为准并保留旧摘要及双优惠码候选说明。",
+    "status": "Open"
+  },
+  {
+    "conflictId": "CONF-007",
+    "brandSlug": "u1s1",
+    "brandName": "U1S1",
+    "category": "Plan Availability",
+    "severity": "Notice",
+    "description": "旧介绍文本提及 1000GB 一次性套餐，但当前详细套餐表中未出现该档位。",
+    "resolution": "暂不将 1000GB 一次性套餐作为当前在售方案展示。",
+    "status": "Documented"
+  },
+  {
+    "conflictId": "CONF-008",
+    "brandSlug": "lingmao",
+    "brandName": "灵猫网络",
+    "category": "Entry Price & Promo Code",
+    "severity": "Conflict",
+    "description": "详细表月付 Small 为 ¥25/150GB，旧摘要记为 ¥19/月；存在候选优惠码 `lmao888` 与 `lingmao`。",
+    "resolution": "以详细表为准，保留旧摘要及双优惠码记录。",
+    "status": "Open"
+  },
+  {
+    "conflictId": "CONF-009",
+    "brandSlug": "yunjiexian",
+    "brandName": "云界线",
+    "category": "Multiple Promo Links & URL Format",
+    "severity": "Notice",
+    "description": "存在两个推广代码 `aycnwNUi` 与 `HBaZ91c6`，且原始 URL 不带 `#` Hash 符号（环球梯同理）。",
+    "resolution": "按原文格式保留无 Hash 的 URL 及双推广代码记录。",
+    "status": "Documented"
+  },
+  {
+    "conflictId": "CONF-010",
+    "brandSlug": "historical-archives",
+    "brandName": "宇宙云 / 灵动云 / 浪网 / 边缘节点",
+    "category": "Historical Archive Status",
+    "severity": "Notice",
+    "description": "上述4个品牌资料来源于 2026-08-09 历史品牌库档案，当前在售状态未核实。",
+    "resolution": "统一标记为 Historical 状态，保留完整历史档案与价格记录，不参与当前在售排行榜。",
+    "status": "Documented"
+  }
+]

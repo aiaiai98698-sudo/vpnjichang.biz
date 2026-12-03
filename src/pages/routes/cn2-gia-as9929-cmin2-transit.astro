@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L309Content } from '../../content/articles/cn2-gia-as9929-cmin2-transit.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '线路与节点', url: '/routes/' },
+  { name: 'IEPL与IPLC国际专线专题', url: '/routes/iepl-iplc/' },
+  { name: 'CN2 GIA/AS9929/CMIN2对中转影响', url: '/routes/cn2-gia-as9929-cmin2-transit/' }
+];
+
+const toc = [
+  { id: 'l3-09-core', label: '一、CN2 GIA、AS9929 与 CMIN2 对机场中转影响核心结论' },
+  { id: 'l3-09-three-networks', label: '二、三大运营商普通民用网 vs 精品网底层对比' },
+  { id: 'l3-09-vs-iepl', label: '三、精品公网路由与 IEPL/IPLC 专线的本质差异' },
+  { id: 'l3-09-first-hop', label: '四、第一跳国内入口路由如何影响三网真实体验？' },
+  { id: 'l3-09-mtr-check', label: '五、用 traceroute/MTR 辨别真专线与直连精品网' },
+  { id: 'l3-09-faq', label: '六、CN2 GIA/AS9929/CMIN2 与专线选型常见问答' },
+  { id: 'l3-09-checklist', label: '七、三大运营商用户选购专线机场最终四步指南' }
+];
+---
+
+<BaseLayout
+  title="电信 CN2 GIA、联通 AS9929 与移动 CMIN2 对机场中转的影响解析 | VPN机场"
+  description="深度解析电信CN2 GIA(AS4809)、联通AS9929与移动CMIN2三大精品国际网的技术定位，对比它们与IEPL/IPLC国际专线+BGP多线入口机场在晚高峰抗丢包与抗干扰上的本质差异。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 NETWORK ENGINEERING · L3-09 · CARRIER ROUTING</span>
+      <h1>电信 CN2 GIA、联通 AS9929 与移动 CMIN2 对机场中转的影响</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          CN2 GIA、AS9929 与 CMIN2 是三大运营商各自的高优先级<strong>公网精品国际出口路由</strong>，主要决定单台直连海外 VPS 的回程品质；而主流专线机场（如<strong>光速云、一翻云、二猫云、唯兔云</strong>）依托的是<strong>“国内多线 BGP 入口 + 跨国 IEPL/IPLC 点对点专线”</strong>，过境段不经公网出口，在三网平权与晚高峰抗干扰上更具结构性优势。
+        </p>
+      </div>
+
+      <PillarProse title="三大运营商精品网与专线中转路由全书" toc={toc} marker="article">
+        <L309Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/routes/iepl-iplc/">IEPL与IPLC国际专线专题</a> · <a href="/routes/">线路与节点专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

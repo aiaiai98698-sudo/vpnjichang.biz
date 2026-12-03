@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '全站搜索', url: '/search/' }
+];
+---
+
+<BaseLayout
+  title="全站中文搜索（Pagefind 静态索引）| VPN机场"
+  description="基于 Pagefind 的全站中文静态搜索，快速检索 33 个机场品牌、套餐价格、22 款代理客户端教程与网络协议知识。"
+  breadcrumbs={breadcrumbs}
+  noindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PAGEFIND FULL-TEXT SEARCH</span>
+      <h1>全站中文搜索</h1>
+      <p style="color:var(--ink-slate);">支持检索品牌名称（如：光速云、暮光加速、快狸）、客户端（Clash Verge Rev、v2rayN、Shadowrocket）、协议（VLESS、IEPL）及故障关键词。</p>
+
+      <div id="search" class="pagefind-box"></div>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        const ui = new PagefindUI({
+          element: '#search',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '输入关键词搜索全站内容...',
+            zero_results: '未找到与 “[SEARCH_TERM]” 相关的结果',
+            many_results: '找到 [COUNT] 条相关结果',
+            one_result: '找到 1 条相关结果'
+          }
+        });
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) {
+          ui.triggerSearch(q);
+        }
+      } else {
+        document.getElementById('search').innerHTML = '<p style="color:#B45309;">提示：Pagefind 搜索索引将在生产构建（npm run build）后生成。</p>';
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .pagefind-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    min-height: 220px;
+  }
+</style>

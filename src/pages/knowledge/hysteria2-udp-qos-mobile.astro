@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L317Content } from '../../content/articles/hysteria2-udp-qos-mobile.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'VPN与知识', url: '/knowledge/' },
+  { name: 'VLESS与Hysteria2协议选型专题', url: '/knowledge/vless-trojan-hysteria2/' },
+  { name: '移动宽带与校园网Hy2 UDP限速指南', url: '/knowledge/hysteria2-udp-qos-mobile/' }
+];
+
+const toc = [
+  { id: 'l3-17-core', label: '一、移动宽带与校园网 Hysteria 2 UDP 限速核心结论' },
+  { id: 'l3-17-why-qos', label: '二、为什么 Hysteria 2 有时飞快、有时 5 秒就掉速归零？' },
+  { id: 'l3-17-diagnosis', label: '三、三步精准识别 UDP QoS 限速 vs 服务器故障' },
+  { id: 'l3-17-tuning', label: '四、轻度限速自救：下调 up/down 带宽声明参数' },
+  { id: 'l3-17-switch-tcp', label: '五、终极切换指南：无缝切回 VLESS-Reality / Trojan' },
+  { id: 'l3-17-faq', label: '六、移动宽带与校园网 Hysteria 2 常见问答(FAQ)' },
+  { id: 'l3-17-checklist', label: '七、移动宽带与校园网协议切换最终四步核验清单' }
+];
+---
+
+<BaseLayout
+  title="移动宽带与校园网下 Hysteria 2 UDP 限速识别与切换指南 | VPN机场"
+  description="彻底解释移动家宽晚高峰与高校校园网下Hysteria 2连接5秒后断崖式掉速(UDP QoS限速)的原因，提供三步精准鉴别方法、down/up参数调优及切换VLESS-Reality/Trojan的避坑指南。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 PROTOCOL TROUBLESHOOTING · L3-17 · HYSTERIA 2 & UDP QOS</span>
+      <h1>移动宽带与校园网下 Hysteria 2 UDP 限速识别与切换指南</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          若 Hysteria 2 刚连上几秒飞快、随即断崖掉速至 0KB/s，而同机场的 VLESS-Reality 或 Trojan 节点却平稳不断流，即实锤遭遇了运营商或校园网的 <strong>UDP QoS 限速/阻断</strong>。正确做法是先将 <code>down/up</code> 调低至略低于真实宽带；若仍断流，果断在客户端切回走 <strong>TCP 443 端口的 VLESS-Reality 或 Trojan 节点</strong>（如光速云、一翻云、二猫云等专线品牌的 TCP 节点）。
+        </p>
+      </div>
+
+      <PillarProse title="Hysteria 2 UDP QoS 识别与协议切换工程手册" toc={toc} marker="article">
+        <L317Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/knowledge/vless-trojan-hysteria2/">VLESS与Hysteria2专题</a> · <a href="/routes/iepl-iplc/">IEPL/IPLC专线专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

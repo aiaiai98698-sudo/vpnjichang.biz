@@ -1,0 +1,96 @@
+{
+  "project": "vpnjichang.biz",
+  "phase": "Level-2 Topic Hub Upgrade (二级专题升级)",
+  "status": "COMPLETED",
+  "completedAt": "2026-12-03T15:52:58+08:00",
+  "targetThreshold": 10000,
+  "totalHubs": 8,
+  "passedHubs": 8,
+  "items": [
+    {
+      "id": "SEC-01",
+      "url": "/recommend/clash-compatible/",
+      "name": "支持Clash第三方订阅机场专题",
+      "priority": "S",
+      "hanzi": 11100,
+      "dedupHanzi": 10458,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-02",
+      "url": "/pricing/annual-budget/",
+      "name": "百元内年付轻量机场套餐专题",
+      "priority": "S",
+      "hanzi": 10795,
+      "dedupHanzi": 10119,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-03",
+      "url": "/pricing/onetime-traffic/",
+      "name": "一次性不限时流量包专题",
+      "priority": "A",
+      "hanzi": 10622,
+      "dedupHanzi": 10057,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-04",
+      "url": "/routes/iepl-iplc/",
+      "name": "IEPL与IPLC国际专线专题",
+      "priority": "S",
+      "hanzi": 10555,
+      "dedupHanzi": 10045,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-05",
+      "url": "/clients/openwrt-router/",
+      "name": "OpenWrt软路由透明代理专题",
+      "priority": "A",
+      "hanzi": 10610,
+      "dedupHanzi": 10022,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-06",
+      "url": "/ai-streaming/chatgpt-claude-gemini/",
+      "name": "AI专用节点与防风控专题",
+      "priority": "A",
+      "hanzi": 10509,
+      "dedupHanzi": 10022,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-07",
+      "url": "/guides/subscription-errors/",
+      "name": "订阅导入失败与断流排查专题",
+      "priority": "A",
+      "hanzi": 10589,
+      "dedupHanzi": 10048,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    },
+    {
+      "id": "SEC-08",
+      "url": "/knowledge/vless-trojan-hysteria2/",
+      "name": "VLESS与Hysteria2协议选型专题",
+      "priority": "A",
+      "hanzi": 10520,
+      "dedupHanzi": 10039,
+      "duplicateBlocks": 0,
+      "status": "PASS"
+    }
+  ],
+  "verification": {
+    "buildTestExitCode": 0,
+    "pillarAuditExitCode": 0,
+    "secondaryAuditExitCode": 0
+  }
+}

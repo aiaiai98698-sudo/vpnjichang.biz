@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import { Content as ComparePillar } from '../../content/compare/guangsuyun-vs-peers.md';
+import { brands, plans } from '../../utils/data';
+
+const targetSlugs = ['guangsuyun', 'yifanyun', 'ermaoyun', 'weituyun', 'weifeng', 'xingdaomeng'];
+const brandMap = new Map(brands.map((b) => [b.slug, b]));
+const targetBrands = targetSlugs.map((s) => brandMap.get(s)).filter(Boolean);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌数据库', url: '/brands/' },
+  { name: '光速云 vs 同价位品牌横向对比', url: '/compare/guangsuyun-vs-peers/' }
+];
+
+const toc = [
+  { id: 'cmp-verdict', label: '一、光速云 vs 同价位专线品牌横向对比核心结论' },
+  { id: 'cmp-methodology', label: '二、同口径六维核心指标对比框架与数据边界声明' },
+  { id: 'cmp-monthly-tier', label: '三、月付主流梯队横向深度对比(¥18–¥68/月)' },
+  { id: 'cmp-annual-tier', label: '四、百元内年付轻量赛道：光速云 vs 星岛梦' },
+  { id: 'cmp-onetime-tier', label: '五、一次性不限时流量包赛道横向对比' },
+  { id: 'cmp-tech-clients', label: '六、线路架构、协议栈与客户端双轨自由度对比' },
+  { id: 'cmp-decision-matrix', label: '七、分人群最终决策矩阵：到底什么时候选哪家？' },
+  { id: 'cmp-faq', label: '八、常见跨品牌对比疑问解答(FAQ)' },
+  { id: 'cmp-checklist', label: '九、跨平台迁移与下单检验清单' },
+  { id: 'cmp-payment-refund', label: '十、支付方式、并发限制与售后风控深度对比' },
+  { id: 'cmp-migration-sop', label: '十一、跨品牌零断网平滑迁移操作方案' },
+  { id: 'cmp-case-simulations', label: '十二、三大典型用户年度持有成本实战模拟' }
+];
+---
+
+<BaseLayout
+  title="光速云 vs 一翻云/二猫云/唯兔云/微风/星岛梦横向对比 — 同价位Clash专线机场怎么选 | VPN机场"
+  description="同口径对比光速云与一翻云、二猫云、唯兔云、微风网络、星岛梦的月付、年付、不限时单GB成本、IEPL/IPLC线路、协议栈与第三方Clash订阅支持。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">BRAND COMPARISON · PEER BENCHMARK</span>
+      <h1>光速云 vs 同价位第三方订阅专线品牌横向对比</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          六家均支持第三方 Clash/Shadowrocket 订阅与 IEPL/IPLC 国际专线：<strong>① 百元内年付轻量首选光速云轻量版（¥99/年 69GB/月）</strong>，单 GB 比星岛梦（¥96/年 60GB/月）更低且运营记录更久；<strong>② 250GB 以内不限时冷备首选光速云 147 永久（¥147/247GB，¥0.595/GB）</strong>，预算严格卡死 ¥100 以内则选二猫云（¥99/100GB）；<strong>③ 移动弱网强需求 Hysteria 2 可重点看一翻云</strong>，极低月付试错门槛可看二猫云（¥18/120GB）与微风网络（¥19/150GB）。
+        </p>
+      </div>
+
+      <h2>六家同梯队第三方订阅专线品牌核心规格速览</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>线路类型</th>
+              <th>核心协议</th>
+              <th>客户端模式</th>
+              <th>入门月付 / 年付 / 不限时参考</th>
+            </tr>
+          </thead>
+          <tbody>
+            {targetBrands.map((b) => {
+              const bPlans = plans.filter((p) => p.brandSlug === b!.slug && !p.isCustom);
+              const monthly = bPlans.filter((p) => p.billingCycle === 'monthly').sort((a, c) => a.priceCNY - c.priceCNY)[0];
+              const yearly = bPlans.filter((p) => p.billingCycle === 'yearly').sort((a, c) => a.priceCNY - c.priceCNY)[0];
+              const onetime = bPlans.filter((p) => p.isOnetime).sort((a, c) => a.priceCNY - c.priceCNY)[0];
+              return (
+                <tr>
+                  <td>
+                    <strong><a href={`/brands/${b!.slug}/`}>{b!.name}</a></strong>
+                    {b!.isPrimary && <span class="badge badge-info" style="margin-left:0.35rem;">主推</span>}
+                  </td>
+                  <td class="mono">{b!.routeTypes.join(' / ')}</td>
+                  <td class="mono">{b!.protocols.slice(0, 3).join(' · ')}</td>
+                  <td>{b!.clientMode === 'Both' ? '自研 + 第三方订阅' : '第三方订阅'}</td>
+                  <td class="mono">
+                    {monthly ? `月¥${monthly.priceCNY}` : '—'} / {yearly ? `年¥${yearly.priceCNY}` : '—'} / {onetime ? `永久¥${onetime.priceCNY}` : '—'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <PillarProse title="光速云 vs 同梯队专线品牌万字横向评测" toc={toc} marker="article">
+        <ComparePillar />
+      </PillarProse>
+
+      <PromoActionCard />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。相关页面：<a href="/brands/guangsuyun/">光速云深度评测</a> · <a href="/pricing/">全站套餐价格对比</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,441 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as GuangsuyunReview } from '../../content/reviews/guangsuyun.md';
+import { Content as YifanyunReview } from '../../content/reviews/yifanyun.md';
+import { Content as ErmaoyunReview } from '../../content/reviews/ermaoyun.md';
+import { Content as WeituyunReview } from '../../content/reviews/weituyun.md';
+import { Content as WeifengReview } from '../../content/reviews/weifeng.md';
+import { Content as XingdaomengReview } from '../../content/reviews/xingdaomeng.md';
+import InfrastructureSnapshot from '../../components/charts/InfrastructureSnapshot.astro';
+import PerformanceReport from '../../components/charts/PerformanceReport.astro';
+import ServiceAvailabilityMatrix from '../../components/charts/ServiceAvailabilityMatrix.astro';
+import NetworkPathObservatory from '../../components/charts/NetworkPathObservatory.astro';
+import {
+  brands,
+  getPlansByBrand,
+  getHistoricalPlansByBrand,
+  getConflictsByBrand,
+  getCommercialBrands,
+  type Brand
+} from '../../utils/data';
+import { buildFAQSchema, SITE_URL } from '../../utils/seo';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const brandPlans = getPlansByBrand(brand.slug);
+const histPlans = getHistoricalPlansByBrand(brand.slug);
+const brandConflicts = getConflictsByBrand(brand.slug);
+const peerBrands = getCommercialBrands()
+  .filter((b) => b.slug !== brand.slug)
+  .slice(0, 3);
+
+const isGsy = brand.slug === 'guangsuyun';
+const isHistorical = brand.status === 'Historical';
+
+const peerReviews: Record<string, { title: string; Component: any; toc: { id: string; label: string }[] }> = {
+  yifanyun: {
+    title: '一翻云深度评测与多协议消费决策指南',
+    Component: YifanyunReview,
+    toc: [
+      { id: 'yifanyun-overview', label: '一、品牌档案与基础设施定位：2025 年新锐多协议 IEPL 专线代表' },
+      { id: 'yifanyun-pricing-matrix', label: '二、全套餐价格矩阵、单 GB 真实成本与盈亏平衡拆解' },
+      { id: 'yifanyun-vs-peers', label: '三、一翻云 vs 光速云及同梯队专线机场横向深度对比' },
+      { id: 'yifanyun-target-audience', label: '四、适用人群画像与明确不推荐购买的场景' },
+      { id: 'yifanyun-client-setup', label: '五、主流客户端接入实操与分流优化建议' },
+      { id: 'yifanyun-faq', label: '六、购买前风控核查与常见疑问解答（FAQ）' }
+    ]
+  },
+  ermaoyun: {
+    title: '二猫云深度评测与不限设备方案解析',
+    Component: ErmaoyunReview,
+    toc: [
+      { id: 'ermaoyun-overview', label: '一、品牌档案与核心定位：2023 年起步的“全线 IEPL + 不限设备”多端友好型机场' },
+      { id: 'ermaoyun-pricing-analysis', label: '二、全套餐体系深度账本：白猫/橘猫/牛奶猫/黑猫 vs 年付小包与不限时' },
+      { id: 'ermaoyun-vs-peers', label: '三、二猫云 vs 光速云及同价位专线竞品横向对比' },
+      { id: 'ermaoyun-fit-assessment', label: '四、谁最适合买二猫云？谁应当绕道？' },
+      { id: 'ermaoyun-client-guide', label: '五、客户端使用建议：定制客户端 vs 开源第三方客户端实操' },
+      { id: 'ermaoyun-faq', label: '六、二猫云消费与使用高频问答（FAQ）' }
+    ]
+  },
+  weituyun: {
+    title: '唯兔云深度评测与 IPLC 套餐拆解',
+    Component: WeituyunReview,
+    toc: [
+      { id: 'weituyun-overview', label: '一、品牌档案与定位剖析：2023 年起步的“IPLC + Trojan + 1倍流量”稳态路线' },
+      { id: 'weituyun-pricing-breakdown', label: '二、全套餐体系深度拆解：10 个方案的常驻款与限时/限量陷阱甄别' },
+      { id: 'weituyun-vs-peers', label: '三、唯兔云 vs 光速云及主流同行横向对比' },
+      { id: 'weituyun-target-personas', label: '四、唯兔云适用人群与避坑指南' },
+      { id: 'weituyun-client-setup', label: '五、客户端接入与 Trojan 协议优化实战' },
+      { id: 'weituyun-faq', label: '六、唯兔云常见问题深度解答（FAQ）' }
+    ]
+  },
+  weifeng: {
+    title: '微风网络深度评测与价格口径核查指南',
+    Component: WeifengReview,
+    toc: [
+      { id: 'weifeng-overview', label: '一、品牌档案与信息透明度核查：2023 年运营的“IEPL + VLESS”路线与价格口径差异说明' },
+      { id: 'weifeng-pricing-analysis', label: '二、微风网络现行全套餐矩阵与真实成本拆解' },
+      { id: 'weifeng-vs-peers', label: '三、微风网络 vs 光速云及同梯队专线机场横向对比' },
+      { id: 'weifeng-fit-guide', label: '四、微风网络适用人群与避坑提示' },
+      { id: 'weifeng-client-setup', label: '五、客户端适配与日常工程化配置建议' },
+      { id: 'weifeng-faq', label: '六、微风网络高频疑问解答（FAQ）' }
+    ]
+  },
+  xingdaomeng: {
+    title: '星岛梦深度评测与六年老牌方案拆解',
+    Component: XingdaomengReview,
+    toc: [
+      { id: 'xingdaomeng-overview', label: '一、品牌档案与长期运营背景：2020 年起步的“IEPL + 1倍流量 + 不限设备”老牌选手' },
+      { id: 'xingdaomeng-pricing-matrix', label: '二、全套餐价格体系深度拆解：常规 8 档 + 定制方案的真实性价比评估' },
+      { id: 'xingdaomeng-vs-peers', label: '三、星岛梦 vs 光速云及同梯队专线竞品深度对比' },
+      { id: 'xingdaomeng-target-audience', label: '四、谁该买星岛梦？谁不该买？' },
+      { id: 'xingdaomeng-client-setup', label: '五、全平台客户端接入与双机场容灾配置建议' },
+      { id: 'xingdaomeng-faq', label: '六、星岛梦消费与使用常见疑问解答（FAQ）' }
+    ]
+  }
+};
+const activePeerReview = peerReviews[brand.slug];
+
+const gsyToc = [
+  { id: 'gsy-verdict', label: '一、光速云深度评测核心结论与商业披露边界' },
+  { id: 'gsy-background', label: '二、光速云运营背景、基础设施架构与证据来源审计' },
+  { id: 'gsy-plans-math', label: '三、光速云七档在档套餐精细化拆解与真实单价账本' },
+  { id: 'gsy-conflicts-audit', label: '四、光速云不同套餐与原始记录差异的透明核验说明' },
+  { id: 'gsy-clients-fit', label: '五、客户端生态深度适配：自研 vs 第三方订阅' },
+  { id: 'gsy-ai-streaming', label: '六、AI工具(ChatGPT/Claude/Gemini)与流媒体实务策略' },
+  { id: 'gsy-peer-comparison', label: '七、光速云与同价位第三方订阅专线品牌横向比较' },
+  { id: 'gsy-audience-fit', label: '八、光速云适用与不适用人群边界' },
+  { id: 'gsy-onboarding-steps', label: '九、注册下单、优惠码AMM与新手起步五步指南' },
+  { id: 'gsy-faq-extended', label: '十、光速云消费常见问答(FAQ深度补充)' },
+  { id: 'gsy-isp-scenarios', label: '十一、国内三大运营商(电信/联通/移动)适配与排错' },
+  { id: 'gsy-lifecycle-tco', label: '十二、三年期持有成本(TCO)测算与长期运维守则' }
+];
+
+const clientModeText =
+  brand.clientMode === 'Both'
+    ? '支持自研客户端与第三方订阅导入（Clash / Shadowrocket 等）'
+    : brand.clientMode === 'Proprietary Only'
+    ? '仅提供专属客户端下载登录即用（不提供第三方订阅链接）'
+    : brand.clientMode === 'Conflicting'
+    ? '旧汇总与详细正文存在订阅方式冲突，待核实'
+    : '客户端与订阅方式待核实';
+
+const faqs = [
+  {
+    question: `${brand.name} 支持 Clash 或 Shadowrocket 第三方订阅吗？`,
+    answer: `${brand.name} 当前档案记载：${clientModeText}。使用前请以官网套餐页面实际说明为准。`
+  },
+  {
+    question: `${brand.name} 的测速与 AI 解锁数据是独立实测吗？`,
+    answer: `当前测速状态为 ${brand.speedData.status}（${brand.speedData.note}）；AI/流媒体状态为 ${brand.aiStreaming.status}。本站不将未附原始证据的文字记录伪装成独立实验室排名。`
+  },
+  ...(isGsy
+    ? [
+        {
+          question: '光速云 99元轻量版和 147元永久套餐的流量怎么算？',
+          answer: '轻量版 ¥99/年 为每月重置 69GB 流量（折合 ¥8.25/月）；致敬斯诺克 147 永久套餐为 ¥147 一次性付费 247GB 总量（不过期，非每月重置）。'
+        },
+        {
+          question: '光速云普通套餐包含独享 IP 或 2.5Gbps 保证带宽吗？',
+          answer: '不包含。独享原生 IP 与独立带宽仅见于 ¥680/月的定制版套餐；单节点最高 2.5Gbps 为资料记载上限，不代表实际单用户下载速度。'
+        }
+      ]
+    : [])
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name} 品牌档案、套餐价格、线路与客户端兼容性分析`,
+  datePublished: brand.verifiedDate,
+  dateModified: brand.updatedDate,
+  author: { '@type': 'Organization', name: 'VPN机场 (VPN Airport Atlas)' },
+  mainEntityOfPage: `${SITE_URL}/brands/${brand.slug}/`
+};
+
+const faqSchema = buildFAQSchema(faqs);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌数据库', url: '/brands/' },
+  { name: brand.name, url: `/brands/${brand.slug}/` }
+];
+---
+
+<BaseLayout
+  title={`${brand.name} 评测档案：套餐价格、线路协议与客户端兼容性 | VPN机场`}
+  description={`${brand.name}（档案 #${brand.recordId}）完整资料：${brand.summary.slice(0, 110)}`}
+  breadcrumbs={breadcrumbs}
+  schemas={faqSchema ? [articleSchema, faqSchema] : [articleSchema]}
+>
+  <article class="section">
+    <div class="container">
+      <div class="brand-hero">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+            <span class="mono badge badge-neutral">RECORD #{brand.recordId}</span>
+            {brand.displayOrder === 1 && <span class="badge badge-blue">本站第一主推</span>}
+            {brand.displayOrder && brand.displayOrder > 1 && <span class="badge badge-neutral">重点商业展示 #{brand.displayOrder}</span>}
+            <span class:list={[
+              'badge',
+              brand.status === 'Active' ? 'badge-ok' :
+              brand.status === 'Conflicting' ? 'badge-err' : 'badge-warn'
+            ]}>
+              {brand.status}
+            </span>
+          </div>
+          <h1>{brand.name} 品牌档案与套餐解析</h1>
+          <p class="mono" style="font-size:0.82rem;color:var(--ink-muted);margin:0;">
+            核实日期：{brand.verifiedDate} · 更新日期：{brand.updatedDate} · 来源：{brand.sources.join(' / ')}
+          </p>
+        </div>
+
+        <div class="brand-cta-box">
+          {brand.promoCode && (
+            <div class="promo-pill mono">优惠码：<strong>{brand.promoCode}</strong></div>
+          )}
+          {brand.promoUrl && !isHistorical ? (
+            <a href={brand.promoUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-orange">
+              前往 {brand.name} 注册 ↗
+            </a>
+          ) : (
+            <span class="badge badge-warn">历史档案 · 不默认当前在售</span>
+          )}
+        </div>
+      </div>
+
+      {isHistorical && (
+        <div class="alert-warn">
+          <strong>历史档案提示：</strong>{brand.name} 资料来源于 2026-08-09 历史品牌库记录，当前在售状态、链接与价格未核实，不参与当前在售排行榜。
+        </div>
+      )}
+
+      {brandConflicts.length > 0 && (
+        <div class="alert-conflict">
+          <strong>来源差异与冲突记录：</strong>
+          <ul>
+            {brandConflicts.map((c) => (
+              <li><strong>[{c.conflictId}]</strong> {c.description}（处理：{c.resolution}）</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Answer-First 核心结论 -->
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">{brand.summary}</p>
+      </div>
+
+      <!-- Infrastructure Snapshot -->
+      <div style="margin-bottom:2rem;">
+        <InfrastructureSnapshot brand={brand} plans={brandPlans} />
+      </div>
+
+      <!-- 光速云专属旗舰深度区块 -->
+      {isGsy && (
+        <section class="card" style="margin-bottom:2rem;border-left:4px solid var(--accent-orange);">
+          <h2 style="margin-top:0;">光速云旗舰档案重点核实与口径边界</h2>
+          <ul>
+            <li><strong>双数据源合并：</strong>结合《主推光速云品牌信息.txt》重点 4 档套餐与《推广机场品牌清单.txt》完整 7 档套餐，共记录 5 档月付、1 档年付及 1 档一次性套餐。</li>
+            <li><strong>线路架构：</strong>资料记载采用 IEPL 专线 + 企业级内网专线（部分套餐 IPLC），其中香港/新加坡标注 Gomami 三网精品线路，美国标注 DMIT 三网精品，台湾/日本标注 NEBURST 三网精品。</li>
+            <li><strong>节点覆盖：</strong>香港×20、台湾×5、日本×10、新加坡×10、美国×10、马来西亚×2，以及英国、法国、德国、土耳其、泰国、巴西等地区。</li>
+            <li><strong>严格边界：</strong>¥99/年轻量版为<strong>每月重置 69GB</strong>；¥147 致敬斯诺克147 为<strong>一次性 247GB 总量（不过期）</strong>；¥680/月定制版的独享原生 IP 与独立带宽仅限定制方案。</li>
+            <li><strong>支付与优惠：</strong>支持支付宝、微信、USDT；新人优惠码 <code>AMM</code>（具体适用套餐以结算页为准）。</li>
+          </ul>
+        </section>
+      )}
+
+      <!-- 套餐价格表 -->
+      <section style="margin-bottom:2rem;">
+        <h2>套餐价格与计费周期</h2>
+        {brandPlans.length > 0 ? (
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>计费方式</th>
+                  <th>实际付款</th>
+                  <th>折算月均</th>
+                  <th>流量</th>
+                  <th>流量周期</th>
+                  <th>单GB参考</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brandPlans.map((p) => (
+                  <tr>
+                    <td><strong>{p.planName}</strong></td>
+                    <td>{p.billingCycleRaw}</td>
+                    <td class="mono">¥{p.priceCNY}</td>
+                    <td class="mono">{p.monthlyEquivalentCNY ? `¥${p.monthlyEquivalentCNY}` : '一次性'}</td>
+                    <td class="mono">{p.trafficRaw}</td>
+                    <td>{p.resetCycle}</td>
+                    <td class="mono">{p.costPerGB ? `¥${p.costPerGB}` : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div class="card">
+            <p style="margin:0;">当前原始资料未提供完整多档套餐表，请勿自行推算未公开档位的实际付款金额。已知入门规格见上方摘要。</p>
+          </div>
+        )}
+      </section>
+
+      {histPlans.length > 0 && (
+        <section style="margin-bottom:2rem;">
+          <h2>历史套餐记录（2026-08-09 归档，不默认当前在售）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>计费方式</th>
+                  <th>历史价格</th>
+                  <th>流量</th>
+                  <th>数据状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                {histPlans.map((p) => (
+                  <tr>
+                    <td>{p.planName}</td>
+                    <td>{p.billingCycleRaw}</td>
+                    <td class="mono">¥{p.priceCNY}</td>
+                    <td class="mono">{p.trafficRaw} ({p.resetCycle})</td>
+                    <td><span class="badge badge-warn">{p.dataStatus}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      <!-- Dark Network Observatory Charts -->
+      <div style="display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem;">
+        <PerformanceReport brand={brand} />
+        <ServiceAvailabilityMatrix brand={brand} />
+        <NetworkPathObservatory brand={brand} />
+      </div>
+
+      <!-- 适合与不适合人群 + 限制与风险 -->
+      <section class="grid grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <h3 style="margin-top:0;">适合人群与核心优势</h3>
+          <ul>
+            <li><strong>客户端适配：</strong>{clientModeText}。</li>
+            <li><strong>协议与线路：</strong>记载协议 {brand.protocols.join(' / ') || '未标注'}；线路 {brand.routeTypes.join(' / ') || '未标注'}。</li>
+            {brand.promoCode && <li><strong>优惠条件：</strong>记录优惠码 <code>{brand.promoCode}</code>{brand.promoCodeAlt.length ? `（备选：${brand.promoCodeAlt.join('、')}）` : ''}，具体折扣以结算页为准。</li>}
+          </ul>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">限制与风险提示</h3>
+          <ul>
+            <li><strong>测速证据边界：</strong>{brand.speedData.note}</li>
+            <li><strong>AI/流媒体动态性：</strong>解锁受节点地区与目标平台风控影响，不承诺永久稳定解锁。</li>
+            {brand.clientMode === 'Proprietary Only' && <li><strong>订阅限制：</strong>不提供第三方订阅链接，无法直接导入 Clash Verge Rev 或 OpenClash 软路由。</li>}
+          </ul>
+        </div>
+      </section>
+
+      {isGsy && (
+        <>
+          <PillarProse title="光速云深度评测与消费决策全书" toc={gsyToc} marker="article">
+            <GuangsuyunReview />
+          </PillarProse>
+          <PromoActionCard />
+        </>
+      )}
+
+      {activePeerReview && (
+        <PillarProse title={activePeerReview.title} toc={activePeerReview.toc} marker="article">
+          <activePeerReview.Component />
+        </PillarProse>
+      )}
+
+      {(isGsy || activePeerReview) && (
+        <TopicLinkStrip
+          heading="品牌横向对比与选型计算工具"
+          items={[
+            { href: '/compare/guangsuyun-vs-peers/', badge: '横向对比', title: '光速云 vs 同价位第三方订阅专线品牌横向对比', desc: '一翻云、二猫云、唯兔云、微风、星岛梦与光速云同口径横评。' },
+            { href: '/pricing/annual-budget/', badge: '年付专题', title: '百元内年付轻量机场套餐选型与成本剖析', desc: '对比 89–137 元年付档位的单价、月度重置上限与适用边界。' },
+            { href: '/pricing/onetime-traffic/', badge: '不限时包', title: '一次性不过期流量包单价剖析与备用双活策略', desc: '算清 147 元/247GB 与 100–600 元不限时流量的盈亏平衡点。' }
+          ]}
+        />
+      )}
+
+      <!-- 同类品牌比较 -->
+      <section style="margin-bottom:2rem;">
+        <h2>同类商业展示品牌参考</h2>
+        <div class="grid grid-3">
+          {peerBrands.map((pb) => (
+            <div class="card">
+              <h4 style="margin:0 0 0.4rem;"><a href={`/brands/${pb.slug}/`}>{pb.name}</a></h4>
+              <p style="font-size:0.85rem;color:var(--ink-slate);margin:0 0 0.6rem;">{pb.summary.slice(0, 75)}...</p>
+              <a href={`/brands/${pb.slug}/`} class="mono" style="font-size:0.8rem;">查看对比档案 →</a>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section style="margin-bottom:2rem;">
+        <h2>常见问题 (FAQ)</h2>
+        <div class="grid grid-2">
+          {faqs.map((f) => (
+            <details class="card" open>
+              <summary style="font-weight:700;cursor:pointer;color:var(--ink-navy);margin-bottom:0.4rem;">{f.question}</summary>
+              <p style="margin:0.4rem 0 0;font-size:0.9rem;color:var(--ink-slate);">{f.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="disclosure-note">
+        <strong>推广与来源披露：</strong>含推广链接，通过链接注册可能为本站带来佣金。
+        {brand.promoUrlAlt && <span> 备选历史推广入口：<code>{brand.promoUrlAlt}</code>。</span>}
+        相关导航：<a href="/clients/">客户端教程</a> · <a href="/pricing/">全站价格对比</a> · <a href="/tools/">套餐计算器</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 1.25rem; margin-bottom: 1.5rem;
+  }
+  .brand-hero h1 { margin: 0 0 0.4rem; font-size: clamp(1.6rem, 2.5vw, 2.2rem); }
+  .brand-cta-box { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+  .promo-pill {
+    padding: 0.45rem 0.8rem; background: var(--accent-blue-soft);
+    border: 1px dashed var(--accent-blue); border-radius: var(--radius-sm);
+    font-size: 0.88rem; color: var(--accent-blue);
+  }
+  .alert-warn {
+    background: var(--status-warn-bg); border: 1px solid var(--status-warn);
+    border-radius: var(--radius-md); padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.9rem;
+  }
+  .alert-conflict {
+    background: var(--status-err-bg); border: 1px solid var(--status-err);
+    border-radius: var(--radius-md); padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.88rem;
+  }
+  .alert-conflict ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+</style>

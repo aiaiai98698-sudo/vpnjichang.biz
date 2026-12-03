@@ -1,0 +1,82 @@
+---
+import type { Brand, Plan } from '../../utils/data';
+
+interface Props {
+  brand: Brand;
+  plans: Plan[];
+}
+
+const { brand, plans } = Astro.props;
+const nonCustomPlans = plans.filter((p) => !p.isCustom && p.monthlyEquivalentCNY !== null);
+const lowestMonthly = nonCustomPlans.length
+  ? Math.min(...nonCustomPlans.map((p) => p.monthlyEquivalentCNY!))
+  : null;
+---
+
+<section class="obs-panel" style={`border-top: 3px solid ${brand.accentColor};`}>
+  <div class="obs-head">
+    <div>
+      <span class="obs-kicker mono">INFRASTRUCTURE SERVICE SNAPSHOT · {brand.entityId.toUpperCase()}</span>
+      <h3>{brand.name} 基础设施与档案快照</h3>
+    </div>
+    <span class:list={[
+      'badge',
+      brand.status === 'Active' ? 'badge-ok' :
+      brand.status === 'Conflicting' ? 'badge-err' : 'badge-warn'
+    ]}>
+      <span class="badge-dot"></span>
+      {brand.status}
+    </span>
+  </div>
+
+  <div class="snap-grid">
+    <div class="snap-item">
+      <span class="snap-label">商业展示序 / 独立评测位</span>
+      <strong class="mono">
+        {brand.displayOrder ? `#${brand.displayOrder}（商业展示）` : '未列入主推榜'} / {brand.editorialRank ? `#${brand.editorialRank}` : '未作独立排名'}
+      </strong>
+    </div>
+    <div class="snap-item">
+      <span class="snap-label">记录运营年份</span>
+      <strong class="mono">{brand.foundedYear ? `${brand.foundedYear} 年` : '未标注'}</strong>
+    </div>
+    <div class="snap-item">
+      <span class="snap-label">最低月均参考价</span>
+      <strong class="mono">{lowestMonthly !== null ? `¥${lowestMonthly.toFixed(2)} / 月` : '套餐表待补'}</strong>
+    </div>
+    <div class="snap-item">
+      <span class="snap-label">客户端模式</span>
+      <strong class="mono">
+        {brand.clientMode === 'Both' ? '自研 + 第三方订阅' :
+         brand.clientMode === 'Proprietary Only' ? '仅专属客户端' :
+         brand.clientMode === 'Conflicting' ? '存在描述冲突' : '待核实'}
+      </strong>
+    </div>
+    <div class="snap-item">
+      <span class="snap-label">记载协议</span>
+      <strong class="mono">{brand.protocols.length ? brand.protocols.join(' · ') : '未标注'}</strong>
+    </div>
+    <div class="snap-item">
+      <span class="snap-label">记载线路</span>
+      <strong class="mono">{brand.routeTypes.length ? brand.routeTypes.join(' · ') : '未标注'}</strong>
+    </div>
+  </div>
+</section>
+
+<style>
+  .obs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .obs-kicker { font-size: 0.72rem; letter-spacing: 0.08em; color: #60A5FA; display: block; }
+  h3 { margin: 0.2rem 0 0; font-size: 1.15rem; color: var(--obs-ink); }
+  .snap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.85rem; }
+  .snap-item {
+    background: var(--obs-card);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .snap-label { font-size: 0.74rem; color: var(--obs-muted); }
+  .snap-item strong { font-size: 0.92rem; color: #F8FAFC; }
+</style>

@@ -1,0 +1,123 @@
+---
+interface Props {
+  brandName?: string;
+  affiliateUrl?: string;
+  promoCode?: string;
+  note?: string;
+}
+const {
+  brandName = '光速云',
+  affiliateUrl = 'https://sahude.gsyvipaff.com/#/?code=keqgvT5Y',
+  promoCode = 'AMM',
+  note = '常规月付档位（极速版/流光版/量子版/无界版）适用优惠码；轻量版 ¥99/年 与 147 永久套餐不参与折扣。'
+} = Astro.props;
+---
+
+<aside class="promo-action-card no-count" aria-label={`${brandName}商业转化与优惠入口`}>
+  <div class="promo-action-main">
+    <div>
+      <div class="promo-kicker mono">COMMERCIAL CONVERSION · VERIFIED ENTRY</div>
+      <h3 class="promo-title">{brandName} 官方核验注册入口与优惠码</h3>
+      <p class="promo-note">{note}</p>
+    </div>
+    <div class="promo-controls">
+      <button
+        type="button"
+        class="promo-copy-btn mono"
+        data-promo-copy={promoCode}
+        aria-label={`复制优惠码 ${promoCode}`}
+      >
+        优惠码: <strong>{promoCode}</strong> · 点击复制
+      </button>
+      <a
+        href={affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="btn btn-primary"
+      >
+        前往 {brandName} 官网注册 →
+      </a>
+    </div>
+  </div>
+  <p class="promo-disclosure">含推广链接，通过链接注册可能为本站带来佣金。请先核对套餐流量重置周期与客户端兼容模式后按需下单。</p>
+</aside>
+
+<script>
+  document.querySelectorAll('[data-promo-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-promo-copy') || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        const orig = btn.innerHTML;
+        btn.innerHTML = `已复制: <strong>${code}</strong> ✓`;
+        setTimeout(() => {
+          btn.innerHTML = orig;
+        }, 2000);
+      } catch {
+        // Fallback: no-op if clipboard blocked
+      }
+    });
+  });
+</script>
+
+<style>
+  .promo-action-card {
+    margin: 2.25rem 0 1.25rem;
+    padding: 1.35rem 1.5rem;
+    background: var(--bg-mist);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent-blue);
+    border-radius: var(--radius-md);
+  }
+  .promo-action-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .promo-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.25rem;
+  }
+  .promo-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.12rem;
+    color: var(--ink-navy);
+  }
+  .promo-note {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-slate);
+    max-width: 56ch;
+  }
+  .promo-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .promo-copy-btn {
+    padding: 0.55rem 0.9rem;
+    background: #fff;
+    border: 1px dashed var(--accent-blue);
+    border-radius: var(--radius-sm);
+    color: var(--accent-blue);
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .promo-copy-btn:hover {
+    background: var(--accent-blue-soft);
+  }
+  .promo-disclosure {
+    margin: 0.75rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+</style>

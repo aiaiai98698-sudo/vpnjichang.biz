@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as ClashPillar } from '../../content/secondary/clash-compatible.md';
+import { brands, clients, getPlansByBrand } from '../../utils/data';
+
+const compatibleBrands = brands
+  .filter((b) => b.clientMode === 'Both' && b.status !== 'Historical')
+  .sort((a, b) => (a.displayOrder ?? 999) - (b.displayOrder ?? 999));
+
+const clashClients = clients.filter((c) =>
+  c.subscriptionFormats.some((f) => f.includes('Clash'))
+);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐中心', url: '/recommend/' },
+  { name: '支持 Clash 第三方订阅机场专题', url: '/recommend/clash-compatible/' }
+];
+
+const toc = [
+  { id: 'clash-answer', label: '一、Clash 与第三方订阅机场的核心答案与边界' },
+  { id: 'why-thirdparty', label: '二、为什么进阶用户坚持使用第三方 Clash 订阅？' },
+  { id: 'clash-ecosystem-2026', label: '三、原版 Clash 停更后的 2026 安全客户端承接矩阵' },
+  { id: 'verified-brands-deep', label: '四、已核实支持第三方订阅的代表品牌深度解析' },
+  { id: 'incompatible-traps', label: '五、四类“不能直接用”或“受限”品牌的避坑边界' },
+  { id: 'yaml-anatomy', label: '六、看懂 Clash YAML 订阅文件的五大核心结构' },
+  { id: 'sub-fetch-security', label: '七、订阅拉取机制、UA 校验与防盗刷安全常识' },
+  { id: 'override-recipes', label: '八、Clash Verge Rev 订阅覆写三大实战场景' },
+  { id: 'fakeip-vs-redir', label: '九、Fake-IP 模式 vs Redir-Host 模式深度对比' },
+  { id: 'multi-airport-failover', label: '十、多机场订阅聚合与高可用容灾架构' },
+  { id: 'clash-troubleshoot', label: '十一、Clash 机场使用中的常见故障快速排查' },
+  { id: 'clash-summary', label: '十二、Clash 兼容机场选型决策总结' }
+];
+---
+
+<BaseLayout
+  title="Clash机场推荐 — 支持 Clash Verge Rev / OpenClash 第三方订阅机场专题 | VPN机场"
+  description="深度筛选明确支持 Clash / Mihomo / Shadowrocket 第三方订阅的机场服务商，区分专属客户端边界，详解 YAML 结构、Fake-IP、Override 覆写与避坑指南。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · CLASH &amp; THIRD-PARTY SUBSCRIPTION</span>
+      <h1>支持 Clash / 第三方订阅机场专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          选择 Clash 机场必须先核实服务商是否提供第三方订阅链接。全库 33 家品牌中，<strong>光速云（第一主推 · 优惠码 <code>AMM</code>）</strong>、微风网络、大佬云、速界、一翻云、光年梯、极连云、小明 Cloud、梯子云等明确支持第三方订阅导入；而飞猫云、隐形人、Firefly、灵猫网络、SOGO 云、闪跃、全球云仅提供专属客户端，无法导入 Clash 或 OpenWrt 软路由。
+        </p>
+      </div>
+
+      <h2>已核实支持第三方订阅的品牌（{compatibleBrands.length} 家）</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>状态</th>
+              <th>协议</th>
+              <th>线路</th>
+              <th>最低月均参考</th>
+              <th>优惠码</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compatibleBrands.map((b) => {
+              const pList = getPlansByBrand(b.slug).filter((p) => !p.isCustom && p.monthlyEquivalentCNY !== null);
+              const minP = pList.length ? Math.min(...pList.map((p) => p.monthlyEquivalentCNY!)) : null;
+              return (
+                <tr>
+                  <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                  <td><span class="badge badge-ok">{b.status}</span></td>
+                  <td class="mono">{b.protocols.join('/') || '待核实'}</td>
+                  <td>{b.routeTypes.slice(0, 2).join('/') || '待核实'}</td>
+                  <td class="mono">{minP !== null ? `¥${minP}` : '见详情'}</td>
+                  <td class="mono">{b.promoCode ?? '—'}</td>
+                  <td><a href={`/brands/${b.slug}/`}>查看档案 →</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>兼容 Clash YAML 生态的主流活跃客户端（{clashClients.length} 款）</h2>
+      <div class="grid grid-4" style="margin-bottom:2rem;">
+        {clashClients.map((c) => (
+          <div class="card">
+            <h4 style="margin:0 0 0.35rem;"><a href={`/clients/${c.slug}/`}>{c.name}</a></h4>
+            <div class="mono" style="font-size:0.75rem;color:var(--ink-muted);margin-bottom:0.35rem;">{c.platforms.join(' / ')}</div>
+            <span class:list={['badge', c.maintenanceStatus === 'Active' ? 'badge-ok' : 'badge-warn']}>{c.maintenanceStatus}</span>
+          </div>
+        ))}
+      </div>
+
+      <PillarProse title="支持 Clash 第三方订阅机场与配置实战深度专题" toc={toc} marker="topic">
+        <ClashPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="本专题延伸实操文章与相关评测"
+        items={[
+          { href: '/recommend/guangsuyun-clash-verge-guide/', badge: 'L3 教程', title: '光速云 Clash Verge Rev 一键导入与 AI 覆写规则实战', desc: '从零导入订阅、开启 TUN 接管 CLI 并锁定 AI 静态节点。' },
+          { href: '/recommend/proprietary-vs-clash-clients/', badge: 'L3 科普', title: '飞猫云、隐形人等专属客户端品牌为何无法导入 Clash？', desc: '拆解闭源专有客户端锁生态原理与安全迁移 SOP。' },
+          { href: '/recommend/multi-airport-fallback-rules/', badge: 'L3 进阶', title: '多机场订阅聚合与故障自动切换策略组编写指南', desc: '利用 proxy-providers 与 Fallback 策略实现双线高可用。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/recommend/">机场推荐中心</a> · <a href="/brands/">33家品牌数据库</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as IeplPillar } from '../../content/secondary/iepl-iplc.md';
+import { brands, plans } from '../../utils/data';
+
+const ieplBrands = brands.filter(
+  (b) =>
+    b.status !== 'Historical' &&
+    b.routeTypes.some((r) => /IEPL|IPLC/i.test(r))
+);
+
+const planMap = new Map<string, number>();
+for (const p of plans) {
+  if (!p.isCustom && !p.isOnetime && p.billingCycle === 'monthly') {
+    const prev = planMap.get(p.brandSlug);
+    if (prev === undefined || p.priceCNY < prev) {
+      planMap.set(p.brandSlug, p.priceCNY);
+    }
+  }
+}
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '线路与节点', url: '/routes/' },
+  { name: 'IEPL与IPLC国际专线专题', url: '/routes/iepl-iplc/' }
+];
+
+const toc = [
+  { id: 'iepl-core', label: '一、IEPL与IPLC国际专线的核心结论与真实定位' },
+  { id: 'public-network-bottleneck', label: '二、为什么普通直连VPS和公网中转在晚高峰会瘫痪？' },
+  { id: 'iepl-vs-iplc-tech', label: '三、IEPL与IPLC的技术原理与架构差异深度解析' },
+  { id: 'packet-lifecycle', label: '四、全链路拆解：数据包在专线机场中的四跳流转' },
+  { id: 'brand-route-matrix', label: '五、全库主流IEPL/IPLC专线机场品牌横向对比' },
+  { id: 'route-protocol-pairing', label: '六、专线机场常见协议搭配怎么选？' },
+  { id: 'fake-iepl-detection', label: '七、警惕伪专线：四个工程指标识别真假IEPL/IPLC' },
+  { id: 'iepl-scenarios', label: '八、不同业务场景下的专线选型与配置建议' },
+  { id: 'iepl-faq', label: '九、IEPL/IPLC专线机场消费常见问答（FAQ）' },
+  { id: 'iepl-checklist', label: '十、下单前最终五步检查清单' }
+];
+---
+
+<BaseLayout
+  title="IEPL与IPLC国际专线机场专题 — 晚高峰稳定性原理、真假专线鉴别与品牌对比 | VPN机场"
+  description="深度解析IEPL与IPLC国际专线的四跳传输架构、晚高峰低抖动原理与伪专线鉴别方法，横向对比光速云、一翻云、二猫云、唯兔云、微风网络等在档专线品牌。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · IEPL & IPLC DEDICATED ROUTES</span>
+      <h1>IEPL 与 IPLC 国际专线机场专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          IEPL（国际以太网专线）与 IPLC（国际私有租用线路）的核心价值在于<strong>绕开拥堵的公网民用国际出口</strong>，从而在晚高峰 20:00–23:00 依然维持极低丢包与稳定低延迟。但“是否真好用”同样取决于<strong>国内入口质量、专线带宽冗余与海外落地 IP 纯净度</strong>。全库中，<strong>光速云（IEPL + BGP 优化，2020 年起运营）</strong>、一翻云、二猫云、唯兔云与微风网络均提供支持 Clash 第三方订阅的专线套餐。
+        </p>
+      </div>
+
+      <h2>全库在档 IEPL / IPLC 国际专线品牌一览（共 {ieplBrands.length} 家）</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>线路类型</th>
+              <th>核心协议</th>
+              <th>客户端模式</th>
+              <th>入门月付参考</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ieplBrands.map((b) => {
+              const minMonthly = planMap.get(b.slug);
+              return (
+                <tr>
+                  <td>
+                    <strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong>
+                    {b.isPrimary && <span class="badge badge-info" style="margin-left:0.4rem;">主推</span>}
+                  </td>
+                  <td class="mono">{b.routeTypes.join(' / ')}</td>
+                  <td class="mono">{b.protocols.slice(0, 3).join(' · ')}</td>
+                  <td>{b.clientMode === 'Both' ? '支持第三方订阅' : b.clientMode === 'Proprietary Only' ? '仅专属客户端' : b.clientMode}</td>
+                  <td class="mono">{minMonthly ? `¥${minMonthly}/月起` : '见详情页'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <PillarProse title="IEPL 与 IPLC 国际专线技术剖析与避坑全书" toc={toc} marker="topic">
+        <IeplPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="专线路由延伸研究与品牌横向对标"
+        items={[
+          { href: '/routes/cn2-gia-as9929-cmin2-transit/', badge: 'L3 线路', title: '电信 CN2 GIA、联通 AS9929 与移动 CMIN2 对机场中转的影响', desc: '三网高端优化公网与商业 IEPL 内网专线的底层差异与自检。' },
+          { href: '/compare/guangsuyun-vs-peers/', badge: '横向对比', title: '光速云 vs 同价位第三方订阅专线品牌横向对比', desc: '同口径对比 6 家主流 IEPL/IPLC 第三方订阅品牌。' },
+          { href: '/knowledge/vless-trojan-hysteria2/', badge: '二级专题', title: 'VLESS vs Trojan vs Hysteria 2 协议原理与适用场景', desc: '专线底座之上如何挑选最适合本地网络的传输协议。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/routes/">线路与节点专题</a> · <a href="/brands/">品牌数据库</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

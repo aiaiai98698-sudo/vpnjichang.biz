@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L303Content } from '../../content/articles/multi-airport-fallback-rules.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐中心', url: '/recommend/' },
+  { name: '支持Clash第三方订阅专题', url: '/recommend/clash-compatible/' },
+  { name: '多机场订阅聚合与Fallback策略指南', url: '/recommend/multi-airport-fallback-rules/' }
+];
+
+const toc = [
+  { id: 'l3-03-core', label: '一、多机场订阅聚合与 Fallback 自动切换核心结论' },
+  { id: 'l3-03-no-online-converter', label: '二、为什么必须用客户端本地合并而非在线转换站？' },
+  { id: 'l3-03-group-types', label: '三、url-test vs fallback vs load-balance 三大策略组区别' },
+  { id: 'l3-03-implementation', label: '四、手把手编写 proxy-providers + fallback 容灾配置' },
+  { id: 'l3-03-ai-safety', label: '五、AI 平台(ChatGPT/Claude)在双机场容灾下的锁区补丁' },
+  { id: 'l3-03-debugging', label: '六、聚合配置常见语法报错与排错指南' },
+  { id: 'l3-03-combos', label: '七、跨品牌双活组合推荐与三年持有成本核算' },
+  { id: 'l3-03-faq', label: '八、多机场聚合与故障转移常见问答(FAQ)' },
+  { id: 'l3-03-checklist', label: '九、多机场聚合配置最终五步上线验收表' }
+];
+---
+
+<BaseLayout
+  title="多机场订阅聚合与故障自动切换（Fallback）策略组编写指南 | VPN机场"
+  description="详解如何用 Mihomo proxy-providers 与 fallback 策略组在 Clash Verge Rev / OpenClash 中本地安全聚合主力机场与不限时冷备订阅，实现零损耗毫秒级自动容灾。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 ARCHITECTURE · L3-03 · HIGH AVAILABILITY</span>
+      <h1>多机场订阅聚合与故障自动切换（Fallback）策略组编写指南</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          严禁把付费订阅 URL 上传至陌生网页在线转换聚合。正确方案是在 Clash Verge Rev / OpenClash 本地通过 <code>proxy-providers</code> 分别拉取主力与冷备原生订阅，并使用 <strong><code>fallback</code>（故障转移，绝非 <code>url-test</code>）</strong> 策略组将主力组排在首位、过滤精简后的不限时冷备（如光速云 147 永久或二猫云 100GB）排在末尾，同时为 AI 域名保留同国家独立锁区。
+        </p>
+      </div>
+
+      <PillarProse title="多机场本地聚合与高可用容灾实战手册" toc={toc} marker="article">
+        <L303Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/recommend/clash-compatible/">支持Clash第三方订阅专题</a> · <a href="/pricing/onetime-traffic/">一次性不限时专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

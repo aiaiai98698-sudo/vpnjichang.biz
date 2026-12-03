@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import { Content as L307Content } from '../../content/articles/guangsuyun-147-onetime-analysis.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' },
+  { name: '一次性不限时流量包专题', url: '/pricing/onetime-traffic/' },
+  { name: '光速云 147 永久套餐深度测算', url: '/pricing/guangsuyun-147-onetime-analysis/' }
+];
+
+const toc = [
+  { id: 'l3-07-verdict', label: '一、光速云 147 永久套餐核心结论与口径纠偏' },
+  { id: 'l3-07-math', label: '二、247GB 一次性总量 vs 月付/年付盈亏平衡点测算' },
+  { id: 'l3-07-audience', label: '三、三类高匹配目标人群画像' },
+  { id: 'l3-07-rules', label: '四、五大省流与账号隔离铁律' },
+  { id: 'l3-07-clients', label: '五、主流客户端配置实操与软路由警告' },
+  { id: 'l3-07-faq', label: '六、光速云 147 永久套餐常见问答(FAQ)' }
+];
+---
+
+<BaseLayout
+  title="光速云致敬斯诺克 147 永久套餐（247GB）适用人群与单GB成本深度测算 | VPN机场"
+  description="深度解析光速云致敬斯诺克147永久套餐（¥147 一次性 247GB 总量，单 GB ¥0.595）：纠偏计费口径、精算与99元轻量年付的盈亏平衡点，并提供双活冷备配置方案。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 ANALYSIS · L3-07 · ONE-TIME TRAFFIC</span>
+      <h1>光速云致敬斯诺克 147 永久套餐（247GB）适用人群与单价测算</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          <strong>口径纠偏：</strong>光速云 147 永久套餐为 <strong>¥147 一次性购买 247GB 不过期总流量（非每月 247GB）</strong>，单 GB 约 <strong>¥0.595</strong>，不参与优惠码折扣。它比年付/月付单价贵 4 倍，不适合看 4K 视频；但与全库百元级 Clash 兼容不限时包相比单价优势明显，最适合 <strong>月均用量 &lt; 10GB 的超低频用户</strong> 与 <strong>主力机场的零损耗冷备冗余</strong>。
+        </p>
+      </div>
+
+      <PillarProse title="光速云 147 永久套餐精算与实战手册" toc={toc} marker="article">
+        <L307Content />
+      </PillarProse>
+
+      <PromoActionCard note="致敬斯诺克 147 永久套餐（¥147 一次性 247GB）本身不参与优惠码折扣；常规月付档位（极速版/流光版/量子版/无界版）可使用优惠码 AMM。" />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。相关页面：<a href="/brands/guangsuyun/">光速云深度评测</a> · <a href="/pricing/onetime-traffic/">一次性不限时专题</a> · <a href="/pricing/annual-budget/">百元内年付专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

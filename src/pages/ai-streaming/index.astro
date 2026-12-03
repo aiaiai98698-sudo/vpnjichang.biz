@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as AiPillar } from '../../content/pillars/ai-streaming.md';
+import { getCommercialBrands } from '../../utils/data';
+
+const commercial = getCommercialBrands();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'AI与流媒体专题', url: '/ai-streaming/' }
+];
+
+const toc = [
+  { id: 'ai-principles', label: '一、AI 工具与国际流媒体访问的核心结论' },
+  { id: 'ai-vs-media', label: '二、为什么 AI 平台比流媒体更容易拦截代理 IP？' },
+  { id: 'ai-platforms', label: '三、三大主流 AI 平台访问特性与节点选择' },
+  { id: 'streaming-platforms', label: '四、主流国际流媒体解锁要求与版权区差异' },
+  { id: 'unlock-testing', label: '五、解锁检测脚本的正确判读方式与陷阱' },
+  { id: 'ai-media-matching', label: '六、AI 与流媒体场景的品牌及节点匹配建议' },
+  { id: 'ai-media-rules', label: '七、客户端分流规则配置实战' },
+  { id: 'ai-media-faq', label: '八、AI 与流媒体常见问题深度解答' }
+];
+---
+
+<BaseLayout
+  title="AI 与流媒体解锁专题（ChatGPT / Claude / Gemini / Netflix 深度指南）| VPN机场"
+  description="汇总各机场品牌对 ChatGPT、Claude、Gemini、Netflix、Disney+ 与 TikTok 的解锁资料状态、风控原理、地区分流规则与避坑指南。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · AI &amp; STREAMING AVAILABILITY</span>
+      <h1>AI 工具与流媒体解锁专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">动态风控提示</div>
+        <p style="margin:0;">
+          AI 平台（ChatGPT、Claude、Gemini）与流媒体（Netflix、Disney+、TikTok）的可用性取决于<strong>节点落地 IP 归属地、IP 声誉及平台实时风控</strong>。共享机场节点无法承诺永久 100% 解锁，其中 Gemini 在多数品牌档案中均标注为“视节点而定”。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>数据状态</th>
+              <th>资料记载支持平台</th>
+              <th>资料记载视节点而定</th>
+              <th>详细档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {commercial.map((b) => (
+              <tr>
+                <td><strong>{b.name}</strong></td>
+                <td>
+                  <span class:list={['badge', b.aiStreaming.status === 'Not Tested' ? 'badge-neutral' : 'badge-blue']}>
+                    {b.aiStreaming.status}
+                  </span>
+                </td>
+                <td style="white-space:normal;min-width:220px;">{b.aiStreaming.supported.join('、') || '未提供统一逐项测试'}</td>
+                <td style="white-space:normal;min-width:140px;">{b.aiStreaming.conditional.join('、') || '—'}</td>
+                <td><a href={`/brands/${b.slug}/`}>查看 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <TopicLinkStrip items={[
+        { href: '/ai-streaming/chatgpt-claude-gemini/', badge: '二级专题', title: 'AI专用节点与防风控专题', desc: '拆解 ChatGPT、Claude 与 Gemini 地区限制、select 锁区与链式代理防封号。' },
+        { href: '/ai-streaming/cursor-cli-tun-proxy/', badge: '三级实战', title: 'Cursor IDE 与终端 CLI TUN 分流', desc: '手把手配置桌面开发工具与终端命令行稳定走日本/新加坡/美国固定节点。' }
+      ]} />
+
+      <PillarProse title="AI 工具与国际流媒体解锁原理及配置深度指南" toc={toc}>
+        <AiPillar />
+      </PillarProse>
+    </div>
+  </section>
+</BaseLayout>

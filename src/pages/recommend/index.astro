@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as RecommendPillar } from '../../content/pillars/recommend.md';
+import { getCommercialBrands, getPlansByBrand } from '../../utils/data';
+
+const commercial = getCommercialBrands();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐中心', url: '/recommend/' }
+];
+
+const toc = [
+  { id: 'principles', label: '一、2026 年机场推荐决策总原则与核心答案' },
+  { id: 'entities', label: '二、实体边界厘清：机场、传统 VPN 与客户端' },
+  { id: 'methodology', label: '三、本站推荐评估维度与数据可信度体系' },
+  { id: 'guangsuyun', label: '四、第一主推品牌深度解析：光速云（优惠码 AMM）' },
+  { id: 'commercial-matrix', label: '五、14 家重点商业展示品牌格局与横向定位' },
+  { id: 'budget-strategy', label: '六、按预算与计费周期选型：月付/年付/不限时' },
+  { id: 'client-ecosystem', label: '七、按客户端生态与操作系统平台选型' },
+  { id: 'routes-protocols', label: '八、按线路架构与网络协议选型' },
+  { id: 'scenarios', label: '九、按核心高频场景匹配推荐方案' },
+  { id: 'pitfalls', label: '十、购买前必须核实的六大避坑检查项' },
+  { id: 'day-one-check', label: '十一、购买后首日验收四步法' },
+  { id: 'next-steps', label: '十二、延伸决策工具与站内深度入口' }
+];
+
+const scenarios = [
+  {
+    title: '综合首选与均衡配置（本站第一主推：光速云）',
+    desc: '2020年运营，IEPL + 企业级内网专线，VLESS 协议，同时支持自研客户端与 Clash/Shadowrocket 第三方订阅，含年付 ¥99（69GB/月）与 ¥147 一次性 247GB。',
+    brands: commercial.filter((b) => ['guangsuyun', 'muguang', 'xingdaomeng'].includes(b.slug))
+  },
+  {
+    title: '免配置专属客户端方案',
+    desc: '适合不希望自行研究 Clash YAML 或订阅导入的新手用户，下载品牌专属客户端登录即用（不提供第三方订阅链接）。',
+    brands: commercial.filter((b) => b.clientMode === 'Proprietary Only')
+  },
+  {
+    title: '低预算与多档位对比',
+    desc: '包含年付折算较低的入门方案与多流量档位服务商，选择时请核对实际付款总额与是否支持第三方订阅。',
+    brands: commercial.filter((b) => ['dalaoyun', 'guangnianti', 'xiaoming-cloud', 'kuaili'].includes(b.slug))
+  }
+];
+---
+
+<BaseLayout
+  title="机场推荐中心 — 2026 机场推荐原则、品牌格局与选型深度指南 | VPN机场"
+  description="VPN机场推荐中心万字级选型指南：基于33家品牌档案与14家重点展示清单，深入解析光速云、客户端兼容、IEPL专线、套餐成本与避坑策略。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · AIRPORT RECOMMENDATION HUB</span>
+      <h1>机场推荐与场景化选择中心</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          选择机场服务应优先确认三项条件：<strong>1）客户端兼容性</strong>（是否需要 Clash/Shadowrocket 第三方订阅，还是接受品牌专属客户端）；<strong>2）真实计费周期</strong>（区分年付每月重置流量与一次性总流量）；<strong>3）数据证据状态</strong>。本站第一主推为<strong>光速云</strong>（优惠码 <code>AMM</code>），但商业展示顺序不代表独立实测排名。
+        </p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:2rem;">
+        {scenarios.map((sc) => (
+          <div>
+            <h2>{sc.title}</h2>
+            <p style="color:var(--ink-slate);">{sc.desc}</p>
+            <div class="grid grid-3">
+              {sc.brands.map((b) => {
+                const bPlans = getPlansByBrand(b.slug).filter((p) => !p.isCustom && p.monthlyEquivalentCNY !== null);
+                const minPrice = bPlans.length ? Math.min(...bPlans.map((p) => p.monthlyEquivalentCNY!)) : null;
+                return (
+                  <article class="card" style={`border-top: 3px solid ${b.accentColor};`}>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="mono" style="font-size:0.75rem;color:var(--ink-muted);">商业展示 #{b.displayOrder}</span>
+                      <span class:list={['badge', b.status === 'Active' ? 'badge-ok' : 'badge-err']}>{b.status}</span>
+                    </div>
+                    <h3 style="margin:0.4rem 0;"><a href={`/brands/${b.slug}/`}>{b.name}</a></h3>
+                    <p style="font-size:0.86rem;color:var(--ink-slate);">{b.summary.slice(0, 100)}...</p>
+                    <div class="mono" style="font-size:0.8rem;color:var(--ink-muted);margin-bottom:0.75rem;">
+                      最低月均：{minPrice !== null ? `¥${minPrice}` : '见档案'} · 优惠码：{b.promoCode ?? '无'}
+                    </div>
+                    <div style="display:flex;gap:0.5rem;">
+                      <a href={`/brands/${b.slug}/`} class="btn btn-outline btn-sm">完整档案</a>
+                      {b.promoUrl && (
+                        <a href={b.promoUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-primary btn-sm">注册 ↗</a>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <TopicLinkStrip items={[
+        { href: '/recommend/clash-compatible/', badge: '二级专题', title: '支持Clash第三方订阅机场专题', desc: '梳理全部支持 Clash/Sing-box 第三方订阅的在档品牌与兼容生态。' },
+        { href: '/recommend/guangsuyun-clash-verge-guide/', badge: '三级实战', title: '光速云 Clash Verge Rev 实战教程', desc: '手把手演示订阅导入、AI 锁区扩展脚本与 TUN 模式配置。' },
+        { href: '/compare/guangsuyun-vs-peers/', badge: '横向对比', title: '光速云 vs 同价位专线品牌对比', desc: '同口径对比 6 家第三方订阅专线品牌的月付、年付与不限时账本。' }
+      ]} />
+
+      <PillarProse title="机场推荐与消费决策深度指南" toc={toc}>
+        <RecommendPillar />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。所有品牌完整对比请访问 <a href="/brands/">33家品牌数据库</a> 或使用 <a href="/tools/">套餐匹配器</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

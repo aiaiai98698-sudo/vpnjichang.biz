@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import { Content as L304Content } from '../../content/articles/guangsuyun-vs-xingdaomeng-annual.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' },
+  { name: '百元内年付轻量机场专题', url: '/pricing/annual-budget/' },
+  { name: '光速云 ¥99/年 vs 星岛梦 ¥96/年对比', url: '/pricing/guangsuyun-vs-xingdaomeng-annual/' }
+];
+
+const toc = [
+  { id: 'l3-04-verdict', label: '一、光速云轻量版 ¥99/年 vs 星岛梦 ¥96/年核心结论' },
+  { id: 'l3-04-ledger', label: '二、核心参数与真实单价账本同口径精细拆解' },
+  { id: 'l3-04-9gb-meaning', label: '三、9GB/月流量差额在真实日常场景中意味着什么？' },
+  { id: 'l3-04-architecture-diff', label: '四、底层架构、运营周期与客户端生态四维对比' },
+  { id: 'l3-04-pitfalls', label: '五、百元内年付套餐的四大避坑铁律' },
+  { id: 'l3-04-migration', label: '六、从其他低价年付迁移到光速云轻量版的实操建议' },
+  { id: 'l3-04-faq', label: '七、光速云 ¥99/年 vs 星岛梦 ¥96/年常见问答(FAQ)' },
+  { id: 'l3-04-checklist', label: '八、百元内年付下单前最终四步核验表' }
+];
+---
+
+<BaseLayout
+  title="光速云轻量版 ¥99/年 vs 星岛梦 ¥96/年深度账本对比 — 百元内年付机场怎么选 | VPN机场"
+  description="同口径精算光速云轻量版（¥99/年每月重置69GB）与星岛梦（¥96/年每月重置60GB）的单GB成本、全年总流量差额、IEPL/IPLC线路与客户端生态差异。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 COMPARISON · L3-04 · ANNUAL BUDGET</span>
+      <h1>光速云轻量版 ¥99/年 vs 星岛梦 ¥96/年深度账本对比</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          两款均为“每月固定重置”且支持第三方 Clash 订阅的百元内年付专线套餐：<strong>光速云轻量版（¥99/年 · 每月 69GB · 全年 828GB · 单 GB ¥0.120）</strong> 仅比 <strong>星岛梦（¥96/年 · 每月 60GB · 全年 720GB · 单 GB ¥0.133）</strong> 年付贵 3 元，但每月多出 9GB（全年多 108GB）、单 GB 成本更低约 10%，且具备 2020 年起更长运营记录与双轨客户端支持，综合性价比更胜一筹。
+        </p>
+      </div>
+
+      <h2>同口径核心规格对照表</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>光速云·轻量版</th>
+              <th>星岛梦·年付轻量</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>年付实付金额</td>
+              <td class="mono">¥99 / 年（不参与折扣）</td>
+              <td class="mono">¥96 / 年</td>
+            </tr>
+            <tr>
+              <td>折算月均成本</td>
+              <td class="mono">¥8.25 / 月</td>
+              <td class="mono">¥8.00 / 月</td>
+            </tr>
+            <tr>
+              <td>流量重置模型</td>
+              <td>每月重置 69GB（全年上限 828GB）</td>
+              <td>每月重置 60GB（全年上限 720GB）</td>
+            </tr>
+            <tr>
+              <td>理论单 GB 成本</td>
+              <td class="mono">约 ¥0.120 / GB</td>
+              <td class="mono">约 ¥0.133 / GB</td>
+            </tr>
+            <tr>
+              <td>线路与客户端模式</td>
+              <td>IEPL + BGP · 自研 + 第三方订阅（不限设备）</td>
+              <td>IPLC · 第三方订阅</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <PillarProse title="光速云 ¥99/年 vs 星岛梦 ¥96/年万字深度对比" toc={toc} marker="article">
+        <L304Content />
+      </PillarProse>
+
+      <PromoActionCard note="轻量版 ¥99/年 本身已是特价月重置档位，官方规定不参与优惠码折扣；常规月付档位（极速版/流光版/量子版/无界版）可用优惠码 AMM。" />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。相关页面：<a href="/brands/guangsuyun/">光速云评测</a> · <a href="/brands/xingdaomeng/">星岛梦档案</a> · <a href="/pricing/annual-budget/">百元内年付专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,9 @@
+topic_id,primary_keyword,secondary_keywords,search_intent,target_url,parent_pillar,core_entities
+SEC-01,Clash机场推荐,支持Clash订阅的机场;Clash Verge Rev机场;第三方订阅机场,Commercial Investigation,/recommend/clash-compatible/,/recommend/,光速云;Clash Verge Rev;FlClash;OpenClash
+SEC-02,便宜年付机场,百元内机场;年付69GB机场;365天总流量机场,Commercial Comparison,/pricing/annual-budget/,/pricing/,光速云轻量版;星岛梦;飞猫云;小明Cloud
+SEC-03,不限时流量机场,永久流量包机场;按量付费机场;备用机场流量包,Commercial Comparison,/pricing/onetime-traffic/,/pricing/,光速云147;二猫云;唯兔云;一翻云
+SEC-04,IEPL专线机场,IPLC机场区别;三网BGP专线;专线机场值得买吗,Informational / Commercial,/routes/iepl-iplc/,/routes/,IEPL;IPLC;BGP;光速云;暮光加速
+SEC-05,OpenWrt软路由机场,OpenClash教程;Nikki插件;PassWall2;HomeProxy,How-To / Setup,/clients/openwrt-router/,/clients/,OpenClash;PassWall2;Nikki;HomeProxy
+SEC-06,ChatGPT机场节点配置,Claude防封节点;Gemini地区限制;Cursor代理,Troubleshooting / Setup,/ai-streaming/chatgpt-claude-gemini/,/ai-streaming/,ChatGPT;Claude;Gemini;光速云;速界
+SEC-07,机场订阅更新失败,订阅Timeout;403错误;节点有延迟打不开网页,Troubleshooting,/guides/subscription-errors/,/guides/,Clash Verge Rev;v2rayNG;Shadowrocket
+SEC-08,VLESS与Hysteria2区别,Trojan协议;VLESS-Reality;Shadowsocks专线,Informational,/knowledge/vless-trojan-hysteria2/,/knowledge/,VLESS;Trojan;Shadowsocks;Hysteria 2

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as AnnualPillar } from '../../content/secondary/annual-budget.md';
+import { brands, plans } from '../../utils/data';
+
+const brandMap = new Map(brands.map((b) => [b.slug, b]));
+const annualPlans = plans
+  .filter((p) => {
+    const b = brandMap.get(p.brandSlug);
+    return b && b.status !== 'Historical' && p.billingCycle === 'annual';
+  })
+  .sort((a, b) => a.priceCNY - b.priceCNY);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' },
+  { name: '百元内年付轻量机场套餐专题', url: '/pricing/annual-budget/' }
+];
+
+const toc = [
+  { id: 'annual-principles', label: '一、百元内年付轻量机场套餐的核心结论与适用人群' },
+  { id: 'annual-matrix', label: '二、全库在档百元级年付套餐横向对比与真实单价' },
+  { id: 'annual-traps', label: '三、深度避坑：月重置 vs 全年总量 vs 5.6 元折算档' },
+  { id: 'annual-breakeven', label: '四、百元内年付套餐的四大决策变量与盈亏平衡点' },
+  { id: 'annual-scenarios', label: '五、按使用场景拆分百元内年付最佳匹配方案' },
+  { id: 'annual-risks', label: '六、购买百元内年付套餐前的六项风险核查' },
+  { id: 'annual-faq', label: '七、百元内年付套餐常见问题深度解答' }
+];
+---
+
+<BaseLayout
+  title="便宜年付机场推荐 — 百元内年付轻量套餐、流量周期与单GB成本专题 | VPN机场"
+  description="横向对比光速云轻量版（¥99/年 69GB/月）、星岛梦、飞猫云、一翻云与小明Cloud等在档年付套餐，拆解月重置与全年总流量口径差异及盈亏平衡点。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · ANNUAL BUDGET PLANS</span>
+      <h1>百元内年付轻量与高性价比机场套餐专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          百元内年付套餐（¥79–¥109/年）可将月均支出压低至 <strong>¥6.58–¥9.08/月</strong>，但必须严防口径混淆：<strong>光速云轻量版（¥99/年）为每月重置 69GB</strong>，全年可用 828GB；而<strong>小明 Cloud（¥20/365天）为全年总计 600GB</strong>。需要 Clash 第三方订阅的轻度用户可优先对比光速云与一翻云。
+        </p>
+      </div>
+
+      <h2>全库在档年付套餐实录对比（{annualPlans.length} 档）</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>年付实付</th>
+              <th>折算月均</th>
+              <th>流量额度</th>
+              <th>流量周期</th>
+              <th>单GB参考</th>
+              <th>客户端模式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {annualPlans.map((p) => {
+              const b = brandMap.get(p.brandSlug);
+              return (
+                <tr>
+                  <td><strong><a href={`/brands/${p.brandSlug}/`}>{p.brandName}</a></strong></td>
+                  <td>{p.planName}</td>
+                  <td class="mono">¥{p.priceCNY}</td>
+                  <td class="mono">{p.monthlyEquivalentCNY ? `¥${p.monthlyEquivalentCNY}` : '—'}</td>
+                  <td class="mono">{p.trafficRaw}</td>
+                  <td>{p.resetCycle}</td>
+                  <td class="mono">{p.costPerGB ? `¥${p.costPerGB}` : '—'}</td>
+                  <td>{b?.clientMode === 'Both' ? '支持第三方订阅' : b?.clientMode === 'Proprietary Only' ? '仅专属客户端' : b?.clientMode}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <PillarProse title="百元内年付轻量机场套餐选型与成本剖析" toc={toc} marker="topic">
+        <AnnualPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="年付账本深度对比与关联指南"
+        items={[
+          { href: '/pricing/guangsuyun-vs-xingdaomeng-annual/', badge: 'L3 对比', title: '光速云轻量版 ¥99/年 vs 星岛梦 ¥96/年深度账本对比', desc: '拆解两款百元内热门年付小包的单价、设备策略与长期生态差异。' },
+          { href: '/pricing/yearly-total-vs-monthly-reset/', badge: 'L3 账本', title: '365天全年总流量 vs 每月重置年付的真实单价与风险差异', desc: '识别年度总池与按月清零两类计费口径的隐性差异。' },
+          { href: '/brands/guangsuyun/', badge: '品牌评测', title: '光速云深度评测与套餐全解', desc: '查看完整套餐表、AMM 优惠码规则及节点覆盖档案。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/pricing/">套餐价格比较</a> · <a href="/tools/">单GB成本计算器</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

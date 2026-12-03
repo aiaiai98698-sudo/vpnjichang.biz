@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L311Content } from '../../content/articles/openwrt-2410-nikki-guide.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' },
+  { name: 'OpenWrt软路由透明代理专题', url: '/clients/openwrt-router/' },
+  { name: 'OpenWrt 24.10+ Nikki前置条件与配置', url: '/clients/openwrt-2410-nikki-guide/' }
+];
+
+const toc = [
+  { id: 'l3-11-core', label: '一、OpenWrt 24.10+ 安装 Nikki 核心结论与版本红线' },
+  { id: 'l3-11-why-nikki', label: '二、为什么选择 Nikki 而不是 OpenClash / PassWall 2？' },
+  { id: 'l3-11-prereqs', label: '三、安装 Nikki 前必须核验的五大前置条件' },
+  { id: 'l3-11-install-steps', label: '四、安装 Nikki 与导入光速云等 Clash 订阅步骤' },
+  { id: 'l3-11-mixin-acl', label: '五、Mixin 混入配置与 NAS/智能家居设备隔离' },
+  { id: 'l3-11-troubleshooting', label: '六、Nikki 常见报错与断网自救排查清单' },
+  { id: 'l3-11-checklist', label: '七、部署前最终五步检查表' }
+];
+---
+
+<BaseLayout
+  title="OpenWrt 24.10+ 安装 Nikki 透明代理完整前置条件检查与配置指南 | VPN机场"
+  description="详解OpenWrt 24.10+原生nftables(fw4)环境下安装Nikki(Mihomo)透明代理插件的五大前置依赖、dnsmasq-full替换、ca-bundle/NTP校时、光速云订阅导入与NAS绕过配置。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 ROUTER GUIDE · L3-11 · OPENWRT 24.10+ NIKKI</span>
+      <h1>OpenWrt 24.10+ 安装 Nikki 透明代理完整前置条件检查</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          <strong>版本红线：</strong>Nikki 仅支持 <strong>OpenWrt 24.10 及以上</strong>现代 <code>fw4 (nftables)</code> 固件，切勿在 21.02/22.03/23.05 旧版强行安装。部署前必须确保备齐 <code>kmod-nft-tproxy</code>、<code>kmod-tun</code>、<code>ca-bundle</code>、<code>dnsmasq-full</code> 与 NTP 校时，并搭配支持第三方 Clash 订阅的专线机场（如<strong>光速云、一翻云、二猫云、唯兔云</strong>）。
+        </p>
+      </div>
+
+      <PillarProse title="OpenWrt 24.10+ Nikki 原生透明代理工程手册" toc={toc} marker="article">
+        <L311Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/clients/openwrt-router/">OpenWrt软路由专题</a> · <a href="/clients/nikki/">Nikki 客户端档案</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

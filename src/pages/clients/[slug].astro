@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { clients, brands, type ClientApp } from '../../utils/data';
+
+export function getStaticPaths() {
+  return clients.map((client) => ({
+    params: { slug: client.slug },
+    props: { client }
+  }));
+}
+
+interface Props {
+  client: ClientApp;
+}
+
+const { client } = Astro.props;
+const compatibleBrands = brands.filter((b) => b.clientMode === 'Both' && b.status !== 'Historical').slice(0, 6);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' },
+  { name: client.name, url: `/clients/${client.slug}/` }
+];
+---
+
+<BaseLayout
+  title={`${client.name} 下载、订阅格式与配置说明 | VPN机场客户端中心`}
+  description={`${client.name}（${client.core} 内核）支持平台 ${client.platforms.join('/')}，维护状态 ${client.maintenanceStatus}，查看订阅格式与安全下载警告。`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="section">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;margin-bottom:0.5rem;">
+        <span class="badge badge-blue">{client.core}</span>
+        <span class:list={['badge', client.maintenanceStatus === 'Active' ? 'badge-ok' : 'badge-warn']}>
+          {client.maintenanceStatus}
+        </span>
+      </div>
+      <h1>{client.name} 安装、兼容与安全配置指南</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">核心定位</div>
+        <p style="margin:0;">{client.summary}</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:2rem;">
+        <div class="card">
+          <h2 style="margin-top:0;">基础参数</h2>
+          <ul>
+            <li><strong>支持系统：</strong>{client.platforms.join(' / ')}</li>
+            <li><strong>核心内核：</strong><code>{client.core}</code></li>
+            <li><strong>支持协议：</strong>{client.protocols.join(' / ')}</li>
+            <li><strong>订阅格式：</strong>{client.subscriptionFormats.join(' / ')}</li>
+            <li><strong>TUN 模式：</strong>{client.tunSupport ? '支持' : '不支持 / 透明代理替代'}</li>
+            <li><strong>获取渠道与费用：</strong>{client.sourceType} · {client.pricing}</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:4px solid var(--status-err);">
+          <h2 style="margin-top:0;">安全与维护提醒</h2>
+          <p>{client.securityWarning}</p>
+          {Object.entries(client.platformNotes).map(([os, note]) => (
+            <p><strong>{os} 注意事项：</strong>{note}</p>
+          ))}
+        </div>
+      </div>
+
+      <h2>标准订阅导入步骤</h2>
+      <div class="card" style="margin-bottom:2rem;">
+        <ol style="margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:0.5rem;">
+          <li>确认您选择的机场服务商支持第三方订阅（例如光速云、暮光加速、微风网络等），复制对应格式（{client.subscriptionFormats[0]}）的订阅链接。</li>
+          <li>在 {client.name} 的「订阅 / Profiles」页面粘贴链接并更新拉取节点列表。</li>
+          <li>测试节点延迟后，开启系统代理或 TUN 模式（如需终端/游戏代理），并在分流规则中选择「Rule 规则模式」。</li>
+        </ol>
+      </div>
+
+      <h2>支持第三方订阅的商业展示品牌参考</h2>
+      <div class="grid grid-3">
+        {compatibleBrands.map((b) => (
+          <div class="card">
+            <h4 style="margin:0 0 0.35rem;"><a href={`/brands/${b.slug}/`}>{b.name}</a></h4>
+            <p style="font-size:0.84rem;color:var(--ink-slate);margin:0;">协议：{b.protocols.join('/') || '待核实'}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </article>
+</BaseLayout>

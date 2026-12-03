@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-03T17:28:00+08:00",
+  "status": "completed",
+  "summary": {
+    "totalRegisteredTargets": 19,
+    "passedTargets": 19,
+    "failedTargets": 0,
+    "totalHtmlPages": 91,
+    "remainingBrandEntityProfilesOnly": 27
+  },
+  "uxAndConversionUpgrades": [
+    "PillarProse.astro: {#id} heading parser, scroll-margin-top: 5.5rem, floating TOC drawer, back-to-top button",
+    "PromoActionCard.astro: AMM clipboard copy + nofollow sponsored noopener CTA + disclosure",
+    "TopicLinkStrip.astro: Level-1 -> Level-2/3 internal link strips across 7 pillar hubs",
+    "global.css: main { min-width: 0; max-width: 100%; } and a/code { overflow-wrap: anywhere; } mobile overflow fix"
+  ],
+  "verifiedChecks": {
+    "buildTest": "PASS (91 pages, 33 brands, 129 plans, 22 clients, 10 conflicts, 5807 internal links, 75 affiliate links, 68272 Pagefind words)",
+    "pillarAudit": "PASS (9/9 >= 10,000 effective Hanzi)",
+    "secondaryAudit": "PASS (8/8 >= 10,000 deduplicated effective Hanzi)",
+    "thirdLevelAudit": "PASS (19/19 >= 10,000 deduplicated effective Hanzi, 0 duplicateBlocks)",
+    "tocAnchorCheck": "PASS (606 checked, 0 broken)",
+    "liveBrowserVerification": "PASS (/clients/ TOC & floating drawer, /brands/guangsuyun/ AMM copy, /brands/yifanyun/ 390x844 mobile zero horizontal overflow, /compare/guangsuyun-vs-peers/, /recommend/, /search/ Pagefind)"
+  }
+}

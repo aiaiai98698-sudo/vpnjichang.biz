@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as OpenWrtPillar } from '../../content/secondary/openwrt-router.md';
+import { clients, brands } from '../../utils/data';
+
+const routerClients = clients.filter((c) => c.platform === 'OpenWrt');
+const compatibleBrands = brands.filter(
+  (b) => b.status !== 'Historical' && b.clientMode === 'Both'
+).slice(0, 8);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端中心', url: '/clients/' },
+  { name: 'OpenWrt软路由透明代理专题', url: '/clients/openwrt-router/' }
+];
+
+const toc = [
+  { id: 'openwrt-core', label: '一、OpenWrt软路由透明代理的核心结论与硬件门槛' },
+  { id: 'openwrt-plugins-compare', label: '二、OpenWrt五大主流透明代理插件横向对比' },
+  { id: 'main-vs-side-router', label: '三、主路由模式 vs 旁路由模式：家庭拓扑怎么选？' },
+  { id: 'openwrt-hardware', label: '四、软路由硬件性能与加密吞吐估算' },
+  { id: 'openwrt-dns-fakeip', label: '五、Fake-IP、DNS防泄露与分流准则' },
+  { id: 'openwrt-airport-selection', label: '六、软路由机场配套选型：哪些品牌适合挂机？' },
+  { id: 'openwrt-troubleshooting', label: '七、OpenWrt透明代理常见故障排查清单' },
+  { id: 'openwrt-final-checklist', label: '八、部署前最终五步核验表' }
+];
+---
+
+<BaseLayout
+  title="OpenWrt软路由透明代理专题 — OpenClash/Nikki/PassWall2选型与机场配套 | VPN机场"
+  description="全链路解析OpenWrt软路由透明代理架构，横向对比OpenClash、Nikki（OpenWrt 24.10+）、PassWall 2与HomeProxy，并筛选支持第三方订阅且适合全屋挂机的专线机场。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · OPENWRT TRANSPARENT PROXY</span>
+      <h1>OpenWrt 软路由透明代理专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          在家庭或工作室部署 OpenWrt 全屋透明代理，必须同时满足三个条件：<strong>① 机场支持 Clash/Sing-box 第三方通用订阅且设备限制宽松（如光速云、一翻云、二猫云、微风网络）</strong>；<strong>② 依据固件版本选对插件（通用首选 OpenClash，OpenWrt 24.10+ 原生推荐 Nikki，Sing-box 生态可选 HomeProxy）</strong>；<strong>③ 确保路由器具备 ARM64 或 x86_64 硬件加密算力，并关闭终端重复代理</strong>。
+        </p>
+      </div>
+
+      <h2>全库收录的 OpenWrt 透明代理客户端（共 {routerClients.length} 款）</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>插件名称</th>
+              <th>内核底座</th>
+              <th>支持协议</th>
+              <th>平台与版本备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {routerClients.map((c) => (
+              <tr>
+                <td><strong><a href={`/clients/${c.slug}/`}>{c.name}</a></strong></td>
+                <td class="mono">{c.core}</td>
+                <td class="mono">{c.protocols.slice(0, 4).join(', ')}</td>
+                <td>{c.notes}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>支持第三方订阅的软路由友好型机场示例</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        {compatibleBrands.map((b) => (
+          <a href={`/brands/${b.slug}/`} class="card" style="text-decoration:none; color:inherit;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>{b.name}</strong>
+              {b.isPrimary && <span class="badge badge-info">主推</span>}
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin:0.5rem 0 0;">
+              {b.routeTypes.join(' / ')} · {b.protocols.slice(0, 3).join(', ')}
+            </p>
+          </a>
+        ))}
+      </div>
+
+      <PillarProse title="OpenWrt 软路由透明代理工程部署全书" toc={toc} marker="topic">
+        <OpenWrtPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="OpenWrt 实操教程与固件排障延伸"
+        items={[
+          { href: '/clients/openwrt-2410-nikki-guide/', badge: 'L3 实操', title: 'OpenWrt 24.10+ 安装 Nikki 透明代理完整前置条件检查', desc: 'firewall4 (nftables)、TProxy vs TUN 与内存 OOM 保护全流程。' },
+          { href: '/guides/system-time-sync-timeout/', badge: 'L3 排障', title: '系统时间偏差超过 60 秒导致全节点超时的原理与修复', desc: '解决无电池硬路由断电重启后 TLS 握手失败的死锁问题。' },
+          { href: '/clients/nikki/', badge: '客户端档案', title: 'Nikki (OpenWrt) 客户端档案', desc: '查看 Nikki 内核特性、支持协议与下载仓库核验要点。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/clients/">客户端下载与教程</a> · <a href="/recommend/clash-compatible/">支持Clash第三方订阅专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

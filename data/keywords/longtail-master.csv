@@ -1,0 +1,20 @@
+id,primaryKeyword,searchIntent,contentType,parentUrl,targetUrl,priority,status
+REV-01,光速云评测 怎么样 套餐价格,Commercial Investigation,brand-review,/brands/,/brands/guangsuyun/,S,accepted
+REV-02,一翻云评测 IEPL Hysteria2 VLESS-Reality 套餐,Commercial Investigation,brand-review,/brands/,/brands/yifanyun/,A,accepted
+REV-03,二猫云评测 不限设备 年付小包 ermao5555,Commercial Investigation,brand-review,/brands/,/brands/ermaoyun/,A,accepted
+REV-04,唯兔云评测 IPLC Trojan 1倍流量 套餐价格,Commercial Investigation,brand-review,/brands/,/brands/weituyun/,A,accepted
+REV-05,微风网络评测 清风137年付 乘风27月付 口径核查,Commercial Investigation,brand-review,/brands/,/brands/weifeng/,A,accepted
+REV-06,星岛梦评测 2020老牌 不限设备 贴心小包 nmw888,Commercial Investigation,brand-review,/brands/,/brands/xingdaomeng/,A,accepted
+CMP-01,光速云对比 第三方订阅专线机场对比,Comparison,brand-comparison,/brands/,/compare/guangsuyun-vs-peers/,S,accepted
+L3-01,光速云 Clash Verge Rev 导入教程 AI分流,How-to,longtail-article,/recommend/clash-compatible/,/recommend/guangsuyun-clash-verge-guide/,S,accepted
+L3-04,光速云99元年付 vs 星岛梦96元年付,Comparison,longtail-article,/pricing/annual-budget/,/pricing/guangsuyun-vs-xingdaomeng-annual/,S,accepted
+L3-07,光速云致敬斯诺克147永久套餐247GB,Commercial Investigation,longtail-article,/pricing/onetime-traffic/,/pricing/guangsuyun-147-onetime-analysis/,A,accepted
+L3-13,Cursor IDE 终端 CLI TUN模式 固定节点分流,How-to,longtail-article,/ai-streaming/chatgpt-claude-gemini/,/ai-streaming/cursor-cli-tun-proxy/,A,accepted
+L3-02,飞猫云 隐形人 专属客户端 不能导入Clash,Informational,longtail-article,/recommend/clash-compatible/,/recommend/proprietary-vs-clash-clients/,B,accepted
+L3-03,多机场订阅聚合 Fallback 策略组编写,How-to,longtail-article,/recommend/clash-compatible/,/recommend/multi-airport-fallback-rules/,B,accepted
+L3-05,小明Cloud 365天总流量 vs 月重置年付,Comparison,longtail-article,/pricing/annual-budget/,/pricing/yearly-total-vs-monthly-reset/,B,accepted
+L3-08,低频用户 月付 vs 100GB不限时包 盈亏平衡,Data Research,longtail-article,/pricing/onetime-traffic/,/pricing/monthly-vs-onetime-breakeven/,B,accepted
+L3-09,电信CN2 GIA 联通AS9929 移动CMIN2 机场中转,Informational,longtail-article,/routes/iepl-iplc/,/routes/cn2-gia-as9929-cmin2-transit/,B,accepted
+L3-11,OpenWrt 24.10 Nikki 透明代理 前置条件,How-to,longtail-article,/clients/openwrt-router/,/clients/openwrt-2410-nikki-guide/,B,accepted
+L3-15,系统时间偏差60秒 全节点超时 修复,Troubleshooting,longtail-article,/guides/subscription-errors/,/guides/system-time-sync-timeout/,B,accepted
+L3-17,移动宽带 Hysteria 2 UDP限速 切换指南,Troubleshooting,longtail-article,/knowledge/vless-trojan-hysteria2/,/knowledge/hysteria2-udp-qos-mobile/,B,accepted

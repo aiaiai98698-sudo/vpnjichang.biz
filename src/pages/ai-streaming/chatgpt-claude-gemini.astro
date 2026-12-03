@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as AiPillar } from '../../content/secondary/chatgpt-claude-gemini.md';
+import { brands } from '../../utils/data';
+
+const aiBrands = brands
+  .filter(
+    (b) =>
+      b.status !== 'Historical' &&
+      /ChatGPT|Claude|Gemini|AI/i.test(b.streamingAiNotes || '')
+  )
+  .slice(0, 9);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'AI与流媒体专题', url: '/ai-streaming/' },
+  { name: 'AI专用节点与防风控专题', url: '/ai-streaming/chatgpt-claude-gemini/' }
+];
+
+const toc = [
+  { id: 'ai-risk-core', label: '一、ChatGPT/Claude/Gemini频繁风控的核心结论' },
+  { id: 'ai-geo-matrix', label: '二、为什么香港节点不能用AI？三大平台地区与IP风控矩阵' },
+  { id: 'ai-airport-architecture', label: '三、专线传输+纯净落地：AI专用机场的核心架构原理' },
+  { id: 'ai-clash-routing', label: '四、Clash与Shadowrocket中的AI专用策略组实战配置' },
+  { id: 'ai-non-ip-factors', label: '五、触发AI降智与封号的五大非节点原因排查' },
+  { id: 'ai-user-recipes', label: '六、不同AI使用群体的机场套餐与节点搭配方案' },
+  { id: 'ai-faq', label: '七、AI专用节点与防风控常见问答（FAQ）' },
+  { id: 'ai-final-checklist', label: '八、AI专用节点防风控最终六步自检清单' },
+  { id: 'ai-dev-toolchain', label: '九、Cursor IDE、Claude Code CLI与API终端代理实战' },
+  { id: 'ai-and-streaming-together', label: '十、同时兼顾AI办公与Netflix/YouTube流媒体生态' },
+  { id: 'ai-relay-chain', label: '十一、链式代理(dialer-proxy)进阶玩法：彻底根治风控' }
+];
+---
+
+<BaseLayout
+  title="ChatGPT/Claude/Gemini专用机场推荐与防风控节点配置专题 | VPN机场"
+  description="深度拆解OpenAI ChatGPT、Anthropic Claude与Google Gemini地区限制与IP风控机制，提供Clash/Mihomo锁区策略组、Cursor/CLI TUN代理配置与链式代理防封号方案。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · AI DEDICATED NODES & ANTI-BAN</span>
+      <h1>ChatGPT / Claude / Gemini AI 专用节点与防风控专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          AI 大模型平台防风控的核心是<strong>“合规落地国家（新加坡/日本/美国，避开香港）+ 低共享纯净 IP + 会话固定不跳区”</strong>。建议选用具备 IEPL 专线底座且支持第三方 Clash 精细分流的品牌（如<strong>光速云</strong>、一翻云、微风网络），在客户端中为 AI 域名建立独立的 <code>select</code> 手动锁定策略组（严禁放入 <code>url-test</code> 自动测速切换），并在使用 Cursor/CLI 桌面工具时开启 <strong>TUN 模式</strong>。
+        </p>
+      </div>
+
+      <h2>资料中明确标注 AI / 流媒体支持记录的在档品牌参考</h2>
+      <div class="grid-3" style="margin-bottom:2rem;">
+        {aiBrands.map((b) => (
+          <a href={`/brands/${b.slug}/`} class="card" style="text-decoration:none; color:inherit;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>{b.name}</strong>
+              {b.isPrimary && <span class="badge badge-info">主推</span>}
+            </div>
+            <p class="muted" style="font-size:0.85rem; margin:0.5rem 0 0;">
+              {b.streamingAiNotes}
+            </p>
+          </a>
+        ))}
+      </div>
+
+      <PillarProse title="ChatGPT / Claude / Gemini 防风控与专线配置全书" toc={toc} marker="topic">
+        <AiPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="AI 开发工具分流实战与协议基础"
+        items={[
+          { href: '/ai-streaming/cursor-cli-tun-proxy/', badge: 'L3 实战', title: 'Cursor IDE 与终端 CLI 走日本/新加坡/美国固定节点的 TUN 分流设置', desc: '彻底解决编程 CLI 不走系统代理与节点漂移风控弹窗。' },
+          { href: '/recommend/guangsuyun-clash-verge-guide/', badge: 'L3 教程', title: '光速云 Clash Verge Rev 一键导入与 AI 覆写规则实战', desc: '一键导入并配置 AI 静态锚定策略组的完整脚本。' },
+          { href: '/brands/guangsuyun/', badge: '品牌评测', title: '光速云深度评测与套餐全解', desc: '查看光速云多地区节点覆盖、解锁记录与 AMM 优惠规则。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/ai-streaming/">AI与流媒体专题</a> · <a href="/routes/iepl-iplc/">IEPL/IPLC专线专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

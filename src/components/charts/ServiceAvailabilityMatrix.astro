@@ -1,0 +1,93 @@
+---
+import type { Brand } from '../../utils/data';
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const { aiStreaming, accentColor } = brand;
+
+const aiPlatforms = ['ChatGPT', 'Claude', 'Gemini'];
+const mediaPlatforms = ['Netflix', 'Disney+', 'YouTube', 'HBO Max', 'TikTok', 'Spotify'];
+
+function getState(platform: string) {
+  if (aiStreaming.supported.some((s) => s.toLowerCase().includes(platform.toLowerCase()))) {
+    return { label: 'Reported Supported', cls: 'badge-ok' };
+  }
+  if (aiStreaming.conditional.some((s) => s.toLowerCase().includes(platform.toLowerCase()))) {
+    return { label: 'Node Dependent', cls: 'badge-warn' };
+  }
+  return { label: 'Not Tested', cls: 'badge-neutral' };
+}
+---
+
+<section class="obs-panel" style={`border-top: 3px solid ${accentColor};`}>
+  <div class="obs-head">
+    <div>
+      <span class="obs-kicker mono">SERVICE AVAILABILITY MATRIX</span>
+      <h3>{brand.name} AI 工具与流媒体解锁矩阵</h3>
+    </div>
+    <span class:list={['badge', aiStreaming.status === 'Not Tested' ? 'badge-neutral' : 'badge-blue']}>
+      <span class="badge-dot"></span>
+      {aiStreaming.status}
+    </span>
+  </div>
+
+  <div class="matrix-groups">
+    <div>
+      <h4 class="group-title mono">AI 生产力平台</h4>
+      <div class="matrix-grid">
+        {aiPlatforms.map((p) => {
+          const st = getState(p);
+          return (
+            <div class="matrix-cell">
+              <span class="platform-name">{p}</span>
+              <span class:list={['badge', st.cls]}><span class="badge-dot"></span>{st.label}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div>
+      <h4 class="group-title mono">流媒体与内容平台</h4>
+      <div class="matrix-grid">
+        {mediaPlatforms.map((p) => {
+          const st = getState(p);
+          return (
+            <div class="matrix-cell">
+              <span class="platform-name">{p}</span>
+              <span class:list={['badge', st.cls]}><span class="badge-dot"></span>{st.label}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+
+  <p class="obs-note">数据状态说明：{aiStreaming.note} 核实日期：{brand.verifiedDate}。</p>
+</section>
+
+<style>
+  .obs-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .obs-kicker { font-size: 0.72rem; letter-spacing: 0.08em; color: #60A5FA; display: block; }
+  h3 { margin: 0.2rem 0 0; font-size: 1.15rem; color: var(--obs-ink); }
+  .matrix-groups { display: flex; flex-direction: column; gap: 1.15rem; }
+  .group-title { margin: 0 0 0.6rem; font-size: 0.76rem; color: var(--obs-muted); letter-spacing: 0.05em; }
+  .matrix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .matrix-cell {
+    background: var(--obs-card);
+    border: 1px solid var(--obs-border);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .platform-name { font-weight: 700; font-size: 0.92rem; color: #F8FAFC; }
+  .obs-note { margin: 1rem 0 0; font-size: 0.78rem; color: var(--obs-muted); }
+  @media (max-width: 680px) {
+    .matrix-grid { grid-template-columns: 1fr; }
+  }
+</style>

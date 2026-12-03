@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L302Content } from '../../content/articles/proprietary-vs-clash-clients.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐中心', url: '/recommend/' },
+  { name: '支持Clash第三方订阅专题', url: '/recommend/clash-compatible/' },
+  { name: '专属客户端为何无法导入Clash', url: '/recommend/proprietary-vs-clash-clients/' }
+];
+
+const toc = [
+  { id: 'l3-02-core', label: '一、专属客户端品牌为何无法导入 Clash？核心结论' },
+  { id: 'l3-02-inventory', label: '二、全库33家品牌客户端生态分类盘点' },
+  { id: 'l3-02-tech-mechanism', label: '三、技术底层拆解：专属客户端如何隐藏节点参数？' },
+  { id: 'l3-02-pros-cons', label: '四、专属客户端 vs 第三方Clash生态优缺点对比' },
+  { id: 'l3-02-remedy', label: '五、误买了专属客户端但想用软路由/Clash怎么办？' },
+  { id: 'l3-02-both-advantage', label: '六、为什么双轨生态(Both)品牌容错率最高？' },
+  { id: 'l3-02-faq', label: '七、专属客户端 vs 第三方订阅常见问答(FAQ)' },
+  { id: 'l3-02-checklist', label: '八、选型前客户端兼容性三步自检清单' },
+  { id: 'l3-02-migration-steps', label: '九、平滑迁移到第三方Clash通用生态五步指南' },
+  { id: 'l3-02-os-replacements', label: '十、六大操作系统开源通用客户端替代速查表' }
+];
+---
+
+<BaseLayout
+  title="飞猫云、隐形人等专属客户端品牌为何无法导入 Clash？原理与替代方案 | VPN机场"
+  description="解析飞猫云、隐形人、Firefly、SOGO云等仅限专属客户端机场的技术封装原理，对比Both双轨生态与Proprietary Only差异，并给出平滑迁移到Clash通用订阅的替代清单。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 EXPLAINER · L3-02 · CLIENT COMPATIBILITY</span>
+      <h1>飞猫云、隐形人等专属客户端品牌为何无法导入 Clash？</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          标注为 <code>Proprietary Only</code>（仅限专属客户端）的品牌将节点认证、动态 Token 与分流规则全部封装在官方私有客户端内部，刻意关闭了标准 Clash YAML / Base64 订阅下发接口，以降低纯小白门槛并防节点抓取。若您需要使用 <strong>Clash Verge Rev、Shadowrocket 或 OpenWrt 软路由</strong>，务必选择支持第三方订阅或双轨生态的品牌（如<strong>光速云、一翻云、二猫云、唯兔云、微风网络、星岛梦</strong>）。
+        </p>
+      </div>
+
+      <PillarProse title="专属客户端与第三方Clash订阅生态深度解析" toc={toc} marker="article">
+        <L302Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/recommend/clash-compatible/">支持Clash第三方订阅专题</a> · <a href="/brands/">品牌数据库</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

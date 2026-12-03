@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import PromoActionCard from '../../components/PromoActionCard.astro';
+import { Content as L301Content } from '../../content/articles/guangsuyun-clash-verge-guide.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐中心', url: '/recommend/' },
+  { name: '支持Clash第三方订阅专题', url: '/recommend/clash-compatible/' },
+  { name: '光速云 Clash Verge Rev 实战教程', url: '/recommend/guangsuyun-clash-verge-guide/' }
+];
+
+const toc = [
+  { id: 'l3-01-core', label: '一、光速云在 Clash Verge Rev 中导入与 AI 覆写的核心结论' },
+  { id: 'l3-01-prep', label: '二、前置准备与避坑检查(动手前60秒确认)' },
+  { id: 'l3-01-import', label: '三、光速云订阅链接获取与 Clash Verge Rev 一键导入' },
+  { id: 'l3-01-ai-override', label: '四、进阶实战：用全局扩展脚本自动注入 AI 锁区策略组' },
+  { id: 'l3-01-tun-mode', label: '五、开启 TUN 模式：让 Cursor IDE 与终端 CLI 无缝走代理' },
+  { id: 'l3-01-traffic-audit', label: '六、流量审计与省流实战：防后台流量偷跑' },
+  { id: 'l3-01-failover', label: '七、双订阅容灾进阶：光速云 + 不限时备用包' },
+  { id: 'l3-01-faq', label: '八、光速云 Clash Verge Rev 常见报错与问答(FAQ)' }
+];
+---
+
+<BaseLayout
+  title="光速云 Clash Verge Rev 一键导入与 AI 覆写规则实战教程 | VPN机场"
+  description="手把手演示如何在 Clash Verge Rev 中导入光速云第三方订阅、配置全局扩展脚本锁定 ChatGPT/Claude 新加坡日本美国节点，以及开启 TUN 模式适配 Cursor 与终端 CLI。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 GUIDE · L3-01 · CLASH VERGE REV</span>
+      <h1>光速云 Clash Verge Rev 一键导入与 AI 覆写规则实战</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          光速云支持标准 Clash 第三方订阅且普通套餐不限设备数。在 <strong>Clash Verge Rev</strong> 中获得最佳体验需完成三步：<strong>① 关闭旧代理并导入光速云 Clash 订阅，确认激活 Mihomo 内核与 Rule 规则模式</strong>；<strong>② 通过全局扩展脚本为 AI 域名新建 <code>select</code> 手动策略组并锁定新加坡/日本/美国节点（避开香港）</strong>；<strong>③ 安装服务模式并开启 TUN 虚拟网卡</strong>，让 Cursor 与终端 CLI 稳定接入。
+        </p>
+      </div>
+
+      <PillarProse title="光速云 Clash Verge Rev 工程配置全书" toc={toc} marker="article">
+        <L301Content />
+      </PillarProse>
+
+      <PromoActionCard />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。相关页面：<a href="/brands/guangsuyun/">光速云深度评测</a> · <a href="/recommend/clash-compatible/">支持Clash第三方订阅专题</a> · <a href="/clients/clash-verge-rev/">Clash Verge Rev 档案</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

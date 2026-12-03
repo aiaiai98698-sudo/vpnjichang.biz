@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-03T17:37:00+08:00",
+  "siteUrl": "https://vpnjichang.biz",
+  "siteUrlSource": "astro.config.mjs (site: 'https://vpnjichang.biz', trailingSlash: 'always')",
+  "stage": "local-pass",
+  "onlineStatus": "awaiting-deployment",
+  "verifiedChecks": {
+    "buildTest": "PASS",
+    "auditPillar": "PASS (9/9)",
+    "auditSecondary": "PASS (8/8)",
+    "auditThirdLevel": "PASS (19/19)",
+    "auditLinks": "PASS (91 pages, 6455 internal edges, 0 broken, 0 unreachable)",
+    "auditPrelaunch": "PASS (91 pages, 89 sitemap URLs, 0 errors, 0 warnings)"
+  },
+  "pendingManualActions": [
+    "Deploy dist/ to production hosting (Apache/.htaccess or Cloudflare Pages/CDN)",
+    "Verify live HTTPS & 301 non-www/HTTP redirects",
+    "Configure Google Search Console & submit https://vpnjichang.biz/sitemap-index.xml",
+    "Configure Bing Webmaster Tools & submit https://vpnjichang.biz/sitemap-index.xml",
+    "Configure Baidu / Shenma webmaster verification when tokens are available"
+  ]
+}

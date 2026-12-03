@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import { Content as ProtocolPillar } from '../../content/secondary/vless-trojan-hysteria2.md';
+import { protocols } from '../../utils/data';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'VPN与知识', url: '/knowledge/' },
+  { name: 'VLESS与Hysteria2协议选型专题', url: '/knowledge/vless-trojan-hysteria2/' }
+];
+
+const toc = [
+  { id: 'protocol-core', label: '一、VLESS-Reality、Trojan与Hysteria2选型核心结论' },
+  { id: 'protocol-history', label: '二、协议演进简史：从明文特征到Reality与QUIC时代' },
+  { id: 'three-protocols-matrix', label: '三、三大现代协议八维核心参数深度对比' },
+  { id: 'protocol-decision-tree', label: '四、按网络环境与设备场景的终极选型决策树' },
+  { id: 'client-protocol-compat', label: '五、客户端内核与协议兼容性避坑清单' },
+  { id: 'protocol-security-boundaries', label: '六、协议安全边界声明：代理协议≠匿名隐身' },
+  { id: 'protocol-faq', label: '七、现代协议选型常见问答(FAQ)' },
+  { id: 'protocol-checklist', label: '八、协议选型与客户端配套最终五步核验清单' }
+];
+---
+
+<BaseLayout
+  title="VLESS-Reality、Trojan与Hysteria2协议原理与选型专题 | VPN机场"
+  description="深度对比VLESS-Reality、Trojan、Hysteria2与Shadowsocks在抗探测伪装、晚高峰弱网抗丢包、企业防火墙穿透及Mihomo/Sing-box客户端兼容性上的差异。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">TOPIC HUB · PROTOCOL ENGINEERING</span>
+      <h1>VLESS-Reality、Trojan 与 Hysteria 2 协议选型专题</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          选择代理协议需先看底层线路、再看接入网络：<strong>① IEPL/IPLC 专线日常主力优选 VLESS-Reality 或 Trojan</strong>（TCP 稳健、不触发 UDP QoS、穿透企业 443 防火墙极强）；<strong>② 移动宽带、校园网、高铁等高丢包弱网首选 Hysteria 2</strong>（基于 QUIC/UDP 暴力抗丢包）；<strong>③ 必须使用 Mihomo 或 Sing-box 现代内核客户端</strong>，早已停更的旧版 Clash 无法解析这两种新协议。
+        </p>
+      </div>
+
+      <h2>本站协议知识库收录概览（共 {protocols.length} 种核心协议）</h2>
+      <div class="table-wrap" style="margin-bottom:2rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>协议名称</th>
+              <th>传输层</th>
+              <th>核心特点</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            {protocols.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td class="mono">{p.transport}</td>
+                <td>{p.summary}</td>
+                <td>{p.bestFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <PillarProse title="VLESS-Reality、Trojan 与 Hysteria 2 协议深度工程全书" toc={toc} marker="topic">
+        <ProtocolPillar />
+      </PillarProse>
+
+      <TopicLinkStrip
+        heading="协议调优实战与专线传输协同"
+        items={[
+          { href: '/knowledge/hysteria2-udp-qos-mobile/', badge: 'L3 实战', title: '移动宽带与校园网下 Hysteria 2 UDP 限速识别与切换指南', desc: '移动端 Hy2 带宽参数克制设置、端口跳跃与 TCP 专线兜底。' },
+          { href: '/routes/iepl-iplc/', badge: '二级专题', title: 'IEPL 与 IPLC 国际专线技术剖析与避坑全书', desc: '为什么专线底座之上稳态 TCP 协议依然是主力首选。' },
+          { href: '/clients/', badge: '一级支柱', title: '全平台代理客户端选型与下载安全中心', desc: '核对支持 VLESS-Reality 与 Hysteria 2 的活跃客户端版本。' }
+        ]}
+      />
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。返回上级：<a href="/knowledge/">VPN与网络知识百科</a> · <a href="/routes/iepl-iplc/">IEPL/IPLC专线专题</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

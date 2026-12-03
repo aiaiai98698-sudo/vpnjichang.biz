@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as KnowledgePillar } from '../../content/pillars/knowledge.md';
+import { protocols } from '../../utils/data';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'VPN与网络知识', url: '/knowledge/' }
+];
+
+const toc = [
+  { id: 'knowledge-principles', label: '一、网络服务实体边界总论' },
+  { id: 'five-entities', label: '二、五类网络服务实体的严格对比与划分' },
+  { id: 'four-protocols', label: '三、四大主流代理协议底层工作原理与适用条件' },
+  { id: 'network-glossary', label: '四、网络基础概念百科：延迟/带宽/丢包/DNS/TUN' },
+  { id: 'privacy-boundaries', label: '五、端到端加密与隐私边界：能保护什么、不能保护什么' },
+  { id: 'vpn-vs-airport', label: '六、传统商业 VPN vs 机场订阅服务消费对比' },
+  { id: 'compliance-hygiene', label: '七、企业远程办公、科研学术与个人合规建议' },
+  { id: 'knowledge-faq', label: '八、网络知识常见认知误区澄清（FAQ）' }
+];
+
+const entities = [
+  {
+    name: '传统商业 VPN',
+    role: '一体化封闭服务',
+    desc: '如海外传统 VPN 服务商，提供官方封闭客户端与自营账号，通常采用 OpenVPN / WireGuard，侧重隐私加密与跨区访问，不提供 Clash 订阅格式。'
+  },
+  {
+    name: '机场订阅服务',
+    role: '节点与订阅提供商',
+    desc: '如光速云、暮光加速等，主要提供 VLESS / Trojan / Shadowsocks 等协议节点与订阅链接，配合 IEPL/IPLC/BGP 线路优化跨境速度。'
+  },
+  {
+    name: '第三方代理客户端',
+    role: '本地软件工具',
+    desc: '如 Clash Verge Rev、v2rayN、Shadowrocket、OpenClash。它们只是免费或付费的本地软件工具，自身不提供任何服务器或流量。'
+  },
+  {
+    name: '网络代理协议',
+    role: '通信传输规范',
+    desc: '如 VLESS、Trojan、Shadowsocks、Hysteria 2，定义了客户端与服务器之间如何加密和封装数据包。'
+  },
+  {
+    name: '游戏加速器',
+    role: '专用游戏路由加速',
+    desc: '针对特定游戏服务器进程与 UDP 端口进行路由优化，通常不支持通用浏览器全局代理或 AI 工具访问。'
+  }
+];
+---
+
+<BaseLayout
+  title="VPN与网络知识百科：实体边界区分与四大代理协议万字深度解析 | VPN机场"
+  description="明确区分传统商业 VPN、机场订阅服务、代理客户端、网络协议与游戏加速器，深入解析 VLESS、Trojan、Shadowsocks、Hysteria 2 与 DNS/TUN 原理。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · NETWORK KNOWLEDGE &amp; ENTITY ATLAS</span>
+      <h1>VPN、机场服务、代理客户端与协议知识百科</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">核心实体边界</div>
+        <p style="margin:0;">
+          <strong>客户端不是服务商，协议不是品牌。</strong>选择网络服务前，请先分清「传统商业 VPN」、「机场订阅服务」、「第三方代理客户端」、「网络协议」与「游戏加速器」五类完全不同的实体。
+        </p>
+      </div>
+
+      <h2>一、五类网络实体的严格区分</h2>
+      <div class="grid grid-3" style="margin-bottom:2.5rem;">
+        {entities.map((e) => (
+          <article class="card">
+            <span class="badge badge-blue">{e.role}</span>
+            <h3 style="margin:0.5rem 0 0.4rem;">{e.name}</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--ink-slate);">{e.desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <h2>二、四大主流代理协议原理与适用条件</h2>
+      <div class="grid grid-2" style="margin-bottom:2.5rem;">
+        {protocols.map((p) => (
+          <article class="card">
+            <span class="mono badge badge-neutral">{p.category}</span>
+            <h3 style="margin:0.5rem 0 0.25rem;">{p.name}</h3>
+            <p class="mono" style="font-size:0.78rem;color:var(--ink-muted);">传输：{p.transport}</p>
+            <p style="font-size:0.88rem;"><strong>加密方式：</strong>{p.encryption}</p>
+            <p style="font-size:0.86rem;margin-bottom:0.35rem;"><strong>优势：</strong>{p.pros.join('；')}</p>
+            <p style="font-size:0.86rem;margin-bottom:0;"><strong>限制：</strong>{p.limitations.join('；')}</p>
+          </article>
+        ))}
+      </div>
+
+      <h2>三、核心网络术语速查</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>术语</th>
+              <th>含义说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>延迟 / 抖动 / 丢包</strong></td><td>延迟（ms）反映往返时间，抖动反映延迟波动幅度，丢包率反映传输可靠性；三者共同决定视频与交互流畅度。</td></tr>
+            <tr><td><strong>流量倍率 (1x / 2x)</strong></td><td>节点消耗 1GB 实际流量时按倍率扣除账户额度；1x 表示不额外扣费，高倍率专线会更快消耗套餐流量。</td></tr>
+            <tr><td><strong>TUN 模式</strong></td><td>在操作系统层面创建虚拟网卡，接管命令行、桌面应用与不支持系统代理的软件流量。</td></tr>
+            <tr><td><strong>规则分流 (Rule)</strong></td><td>依据域名/IP 规则库自动决定国内直连、海外走代理或广告拦截，兼顾访问速度与流量节省。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <TopicLinkStrip items={[
+        { href: '/knowledge/vless-trojan-hysteria2/', badge: '二级专题', title: 'VLESS与Hysteria2协议选型专题', desc: '深度对比 VLESS-Reality、Trojan 与 Hysteria 2 的抗探测与弱网表现。' },
+        { href: '/routes/iepl-iplc/', badge: '专线原理', title: 'IEPL与IPLC国际专线专题', desc: '理解底层物理传输层与上层加密协议的协同权重。' }
+      ]} />
+
+      <PillarProse title="VPN、机场服务、代理协议与网络工程知识深度百科" toc={toc}>
+        <KnowledgePillar />
+      </PillarProse>
+    </div>
+  </section>
+</BaseLayout>

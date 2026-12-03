@@ -1,0 +1,16 @@
+keyword,cluster,priority,target_url,search_volume_status,recorded_date
+VPN机场,homepage,P0,https://vpnjichang.biz/,Not Measured (No External API),2026-12-03
+机场推荐,recommend,P0,https://vpnjichang.biz/recommend/,Not Measured (No External API),2026-12-03
+机场品牌库,brands,P0,https://vpnjichang.biz/brands/,Not Measured (No External API),2026-12-03
+机场价格,pricing,P0,https://vpnjichang.biz/pricing/,Not Measured (No External API),2026-12-03
+光速云机场,brand-flagship,P0,https://vpnjichang.biz/brands/guangsuyun/,Not Measured (No External API),2026-12-03
+光速云优惠码,brand-flagship,P0,https://vpnjichang.biz/brands/guangsuyun/#pricing,Not Measured (No External API),2026-12-03
+IEPL机场,routes,P1,https://vpnjichang.biz/routes/iepl/,Not Measured (No External API),2026-12-03
+IPLC机场,routes,P1,https://vpnjichang.biz/routes/iplc/,Not Measured (No External API),2026-12-03
+Clash机场,clients,P1,https://vpnjichang.biz/clients/,Not Measured (No External API),2026-12-03
+Clash Verge Rev 教程,clients,P1,https://vpnjichang.biz/clients/clash-verge-rev/,Not Measured (No External API),2026-12-03
+VLESS 协议原理,knowledge,P1,https://vpnjichang.biz/knowledge/protocols/,Not Measured (No External API),2026-12-03
+传统VPN与机场区别,knowledge,P1,https://vpnjichang.biz/knowledge/,Not Measured (No External API),2026-12-03
+机场套餐计算器,tools,P1,https://vpnjichang.biz/tools/,Not Measured (No External API),2026-12-03
+ChatGPT 机场节点,ai-streaming,P1,https://vpnjichang.biz/ai-streaming/,Not Measured (No External API),2026-12-03
+机场订阅打不开怎么办,guides,P1,https://vpnjichang.biz/guides/troubleshooting/,Not Measured (No External API),2026-12-03

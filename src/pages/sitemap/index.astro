@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { brands, clients } from '../../utils/data';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'HTML 网站地图', url: '/sitemap/' }
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图 — 全站专题、33家品牌与22款客户端索引 | VPN机场"
+  description="VPN机场 (vpnjichang.biz) 完整 HTML 网站地图，包含全部一级专题、33 个机场品牌档案与 22 款代理客户端页面入口。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">HTML SITEMAP</span>
+      <h1>网站地图与全站页面索引</h1>
+
+      <div class="grid grid-3" style="margin-top:1.5rem;">
+        <div class="card">
+          <h3>核心专题中心</h3>
+          <ul>
+            <li><a href="/">首页 (VPN Airport Atlas)</a></li>
+            <li><a href="/recommend/">机场推荐中心</a></li>
+            <li><a href="/brands/">品牌数据库 (33家)</a></li>
+            <li><a href="/pricing/">套餐价格对比</a></li>
+            <li><a href="/routes/">线路与节点专题</a></li>
+            <li><a href="/clients/">客户端下载与教程</a></li>
+            <li><a href="/ai-streaming/">AI与流媒体专题</a></li>
+            <li><a href="/guides/">使用教程与故障诊断</a></li>
+            <li><a href="/knowledge/">VPN与网络知识百科</a></li>
+            <li><a href="/tools/">消费决策工具箱</a></li>
+            <li><a href="/reports/">网络观测数据报告</a></li>
+            <li><a href="/disclosure/">推广披露与冲突审计</a></li>
+          </ul>
+          <h3 style="margin-top:1.5rem;">二级专题中心 (8个)</h3>
+          <ul>
+            <li><a href="/recommend/clash-compatible/">支持Clash第三方订阅机场专题</a></li>
+            <li><a href="/pricing/annual-budget/">百元内年付轻量机场套餐专题</a></li>
+            <li><a href="/pricing/onetime-traffic/">一次性不限时流量包专题</a></li>
+            <li><a href="/routes/iepl-iplc/">IEPL与IPLC国际专线专题</a></li>
+            <li><a href="/clients/openwrt-router/">OpenWrt软路由透明代理专题</a></li>
+            <li><a href="/ai-streaming/chatgpt-claude-gemini/">AI专用节点与防风控专题</a></li>
+            <li><a href="/guides/subscription-errors/">订阅导入失败与断流排查专题</a></li>
+            <li><a href="/knowledge/vless-trojan-hysteria2/">VLESS与Hysteria2协议选型专题</a></li>
+          </ul>
+          <h3 style="margin-top:1.5rem;">三级长尾与品牌对比 (13篇)</h3>
+          <ul>
+            <li><a href="/compare/guangsuyun-vs-peers/">光速云 vs 同价位专线品牌横向对比</a></li>
+            <li><a href="/recommend/guangsuyun-clash-verge-guide/">光速云 Clash Verge Rev 实战教程</a></li>
+            <li><a href="/recommend/proprietary-vs-clash-clients/">专属客户端为何无法导入 Clash？</a></li>
+            <li><a href="/recommend/multi-airport-fallback-rules/">多机场订阅聚合与 Fallback 策略指南</a></li>
+            <li><a href="/pricing/guangsuyun-vs-xingdaomeng-annual/">光速云 ¥99/年 vs 星岛梦 ¥96/年对比</a></li>
+            <li><a href="/pricing/yearly-total-vs-monthly-reset/">365天总流量 vs 每月重置年付差异</a></li>
+            <li><a href="/pricing/guangsuyun-147-onetime-analysis/">光速云 147 永久套餐单价测算</a></li>
+            <li><a href="/pricing/monthly-vs-onetime-breakeven/">月付 vs 100GB不限时包盈亏平衡点</a></li>
+            <li><a href="/routes/cn2-gia-as9929-cmin2-transit/">CN2 GIA / AS9929 / CMIN2 中转影响</a></li>
+            <li><a href="/clients/openwrt-2410-nikki-guide/">OpenWrt 24.10+ Nikki 前置条件检查</a></li>
+            <li><a href="/ai-streaming/cursor-cli-tun-proxy/">Cursor 与终端 CLI TUN 分流设置</a></li>
+            <li><a href="/guides/system-time-sync-timeout/">系统时间偏差导致全节点超时修复</a></li>
+            <li><a href="/knowledge/hysteria2-udp-qos-mobile/">移动宽带与校园网 Hy2 UDP 限速指南</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>机场品牌档案 ({brands.length})</h3>
+          <ul style="columns:2;gap:1rem;">
+            {brands.map((b) => (
+              <li><a href={`/brands/${b.slug}/`}>{b.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>代理客户端档案 ({clients.length})</h3>
+          <ul>
+            {clients.map((c) => (
+              <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as L313Content } from '../../content/articles/cursor-cli-tun-proxy.md';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: 'AI与流媒体专题', url: '/ai-streaming/' },
+  { name: 'AI专用节点与防风控专题', url: '/ai-streaming/chatgpt-claude-gemini/' },
+  { name: 'Cursor与终端CLI TUN分流实战', url: '/ai-streaming/cursor-cli-tun-proxy/' }
+];
+
+const toc = [
+  { id: 'l3-13-core', label: '一、Cursor IDE 与终端 CLI 配置 TUN 固定节点核心结论' },
+  { id: 'l3-13-why-system-proxy-fails', label: '二、为什么只开系统代理救不了 Cursor 与终端？' },
+  { id: 'l3-13-stack-prep', label: '三、开发者 TUN 长连接机场与客户端选型准备' },
+  { id: 'l3-13-tun-setup', label: '四、Windows 与 macOS 开启 Clash Verge Rev TUN 完整步骤' },
+  { id: 'l3-13-ai-rules', label: '五、为 Cursor、Claude CLI 与 API 编写精准锁区规则' },
+  { id: 'l3-13-troubleshooting', label: '六、开发者五大最高频疑难杂症排错(HTTP/2、WSL2、Git)' },
+  { id: 'l3-13-budget', label: '七、开发者月度流量估算与套餐搭配推荐' },
+  { id: 'l3-13-verify', label: '八、TUN 分流配置最终验收五步测试' }
+];
+---
+
+<BaseLayout
+  title="Cursor IDE 与终端 CLI 走日本/新加坡/美国固定节点的 TUN 分流设置 | VPN机场"
+  description="彻底解决浏览器能用ChatGPT/Claude但Cursor编辑器、Claude Code CLI与终端脚本报错403或超时的问题，详解Clash Verge Rev TUN模式、WSL2镜像网络与HTTP/2禁用技巧。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">LEVEL-3 DEV GUIDE · L3-13 · TUN & AI CLI</span>
+      <h1>Cursor IDE 与终端 CLI 走日本/新加坡/美国固定节点的 TUN 分流设置</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">Answer-First 核心结论</div>
+        <p style="margin:0;">
+          Cursor 后台守护进程与多数命令行 CLI 默认无视系统 HTTP 代理。开发者需在 Clash Verge Rev / FlClash 中完成三步：<strong>① 安装 Service Mode 并开启 TUN 虚拟网卡模式</strong>；<strong>② 在全局扩展脚本中将 Cursor/OpenAI/Anthropic/Gemini 全套域名锁定到 <code>select</code> 手动策略组（日本/新加坡/美国，严禁香港与自动测速）</strong>；<strong>③ 清理终端残留旧 <code>HTTPS_PROXY</code> 变量，并在需要时禁用 Cursor HTTP/2 或开启 WSL2 镜像网络</strong>。
+        </p>
+      </div>
+
+      <PillarProse title="Cursor IDE 与终端 CLI 工程代理实战手册" toc={toc} marker="article">
+        <L313Content />
+      </PillarProse>
+
+      <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。相关页面：<a href="/ai-streaming/chatgpt-claude-gemini/">AI防风控专题</a> · <a href="/recommend/guangsuyun-clash-verge-guide/">光速云 Clash Verge Rev 教程</a> · <a href="/brands/guangsuyun/">光速云深度评测</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

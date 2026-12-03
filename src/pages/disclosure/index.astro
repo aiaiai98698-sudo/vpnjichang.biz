@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { conflicts } from '../../utils/data';
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '推广披露与数据冲突记录', url: '/disclosure/' }
+];
+---
+
+<BaseLayout
+  title="推广披露、独立性原则与数据冲突审计记录 | VPN机场"
+  description="VPN机场商业推广披露、Telegram 联系方式 @XXFF555333、以及 33 个品牌资料审计中发现的 10 项冲突与处理记录。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">DISCLOSURE &amp; CONFLICT AUDIT LOG</span>
+      <h1>推广披露与数据冲突审计记录</h1>
+
+      <div class="card" style="margin-bottom:2rem;">
+        <h2 style="margin-top:0;">商业推广与独立性披露</h2>
+        <ul>
+          <li><strong>推广关系：</strong>本站部分机场链接为推广返佣链接（已标注 <code>rel="nofollow sponsored noopener"</code>），通过链接注册可能为本站带来佣金。</li>
+          <li><strong>第一主推：</strong>光速云（优惠码 <code>AMM</code>）为本站第一商业主推品牌，但商业展示顺序（1–14）不等于独立实测排名第一。</li>
+          <li><strong>实体声明：</strong>本站不冒充任何机场品牌官方，不承诺未经核实的退款、绝对隐私或永久可用性。</li>
+          <li><strong>联系方式：</strong>Telegram <a href="https://t.me/XXFF555333" target="_blank" rel="noopener nofollow">@XXFF555333</a>。</li>
+        </ul>
+      </div>
+
+      <h2>资料冲突与边界审计清单（共 {conflicts.length} 项）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>品牌</th>
+              <th>冲突类型</th>
+              <th>状态</th>
+              <th>冲突详情与处理方式</th>
+            </tr>
+          </thead>
+          <tbody>
+            {conflicts.map((c) => (
+              <tr>
+                <td class="mono">{c.conflictId}</td>
+                <td><strong>{c.brandName}</strong></td>
+                <td>{c.category}</td>
+                <td>
+                  <span class:list={[
+                    'badge',
+                    c.status === 'Resolved' ? 'badge-ok' :
+                    c.status === 'Open' ? 'badge-err' : 'badge-warn'
+                  ]}>
+                    {c.status}
+                  </span>
+                </td>
+                <td style="white-space:normal;min-width:320px;">
+                  <div>{c.description}</div>
+                  <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:0.25rem;">处理：{c.resolution}</div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <section id="editorial-team" class="card" style="margin-top:2rem;">
+        <h2 style="margin-top:0;">编辑团队与评测方法论说明</h2>
+        <ul>
+          <li><strong>维护主体：</strong>VPN机场编辑与网络工程研究组（独立静态站点档案维护，不隶属任何一家商业机场运营方）。</li>
+          <li><strong>数据分级原则：</strong>严格区分 <code>Vendor Data</code>（商家公开套餐表与价格）、<code>User Supplied Record</code>（用户提供非晚高峰文字记录，不作为独立实测排名依据）与 <code>Historical</code>（2026-08-09 归档历史记录，不参与在售推荐）。</li>
+          <li><strong>安全与合规底线：</strong>所有外部商业链接均显式标注 <code>rel="nofollow sponsored noopener"</code>，不虚构 4.9/5 评分，不提供规避版权或非法用途指导。</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>

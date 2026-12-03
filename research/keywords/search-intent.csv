@@ -1,0 +1,8 @@
+query,intent_category,decision_stage,expected_answer_format,recorded_date
+机场推荐哪个稳定,Commercial Investigation,Consideration,条件化推荐列表+线路/预算/客户端匹配,2026-12-03
+光速云99元69GB是每月还是全年,Informational,Evaluation,明确说明99元/年对应每月重置69GB流量,2026-12-03
+光速云147元247GB会过期吗,Informational,Evaluation,明确说明147元为一次性247GB不限时总量,2026-12-03
+Clash Verge Rev 和 v2rayN 怎么选,Comparison,Setup,内核/协议/界面/适用人群对比表,2026-12-03
+传统VPN和机场订阅有什么区别,Informational,Awareness,实体边界对比：独立软件账号 vs 代理订阅+第三方客户端,2026-12-03
+IEPL和IPLC有什么区别,Informational,Consideration,二层以太网专线 vs 点对点物理电路对比与适用条件,2026-12-03
+机场订阅导入失败怎么排查,Troubleshooting,Usage,步骤化诊断：URL格式/UA/系统时间/TUN权限,2026-12-03

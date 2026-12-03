@@ -1,0 +1,395 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  brands,
+  plans,
+  clients,
+  getCommercialBrands,
+  getBrandBySlug,
+  getPlansByBrand
+} from '../utils/data';
+import { buildFAQSchema } from '../utils/seo';
+
+const gsy = getBrandBySlug('guangsuyun')!;
+const gsyPlans = getPlansByBrand('guangsuyun');
+const commercialBrands = getCommercialBrands();
+
+const faqs = [
+  {
+    question: 'VPN机场（机场订阅服务）和传统商业 VPN、代理客户端有什么区别？',
+    answer: '机场订阅服务提供跨境代理节点与订阅链接，需配合 Clash Verge Rev、Shadowrocket 等第三方客户端或品牌自研客户端使用；传统商业 VPN 提供封闭式一体客户端与账号；代理客户端本身只是本地工具，不包含任何节点或流量。'
+  },
+  {
+    question: '光速云的 99元轻量版和 147元永久套餐有什么区别？',
+    answer: '轻量版为年付 99 元，每月重置 69GB 流量（折合 8.25 元/月）；致敬斯诺克 147 永久套餐为 147 元一次性付费，包含 247GB 一次性不过期总量（非每月重置）。'
+  },
+  {
+    question: '商业展示顺序等于独立测速排名第一吗？',
+    answer: '不等于。本站明确区分商业展示顺序（1–14，第一主推为光速云）与独立评测状态；未获原始测试证据的文字记录均标注为 User Supplied Record 或 Not Tested，不作为独立实测排名依据。'
+  }
+];
+
+const faqSchema = buildFAQSchema(faqs);
+---
+
+<BaseLayout
+  title="VPN机场 (VPN Airport Atlas) — 机场推荐、品牌数据库、客户端教程与网络知识中心"
+  description="VPN机场导航与网络服务知识中心：覆盖33个机场品牌档案、光速云主推解析、套餐单GB成本对比、IEPL/IPLC线路百科与全平台代理客户端教程。"
+  schemas={faqSchema ? [faqSchema] : []}
+>
+  <!-- 1. 原创首屏：Route Atlas 路线图谱构图 -->
+  <section class="hero-atlas">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-kicker mono">VPN AIRPORT ATLAS · ROUTE NAVIGATION &amp; DIRECTORY</span>
+        <h1>VPN机场导航与网络服务知识中心</h1>
+        <p class="hero-sub">
+          从机场推荐、套餐价格到客户端配置，帮助用户清晰区分传统商业 VPN、机场订阅服务与代理客户端，基于真实档案数据比较不同方案并完成选择。
+        </p>
+
+        <!-- 2. 全站搜索 -->
+        <form action="/search/" method="get" class="hero-search" role="search">
+          <input type="search" name="q" placeholder="搜索品牌（光速云）、客户端（Clash Verge Rev）、协议（VLESS）或故障..." aria-label="全站搜索" />
+          <button type="submit" class="btn btn-primary">全站搜索</button>
+        </form>
+
+        <div class="hero-metrics mono">
+          <div><strong>{brands.length}</strong><span>品牌完整档案</span></div>
+          <div><strong>{plans.length}</strong><span>在档套餐记录</span></div>
+          <div><strong>{clients.length}</strong><span>全平台客户端</span></div>
+          <div><strong>14</strong><span>重点商业展示</span></div>
+        </div>
+      </div>
+
+      <div class="hero-map obs-panel">
+        <div class="map-head mono">
+          <span>ATLAS TOPOLOGY · ENTITY SEPARATION</span>
+          <span class="badge badge-ok"><span class="badge-dot"></span>3 Content Systems</span>
+        </div>
+        <svg viewBox="0 0 460 270" class="atlas-svg" role="img" aria-label="VPN Airport Atlas 网络服务体系图谱">
+          <defs>
+            <pattern id="gridPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.1)" stroke-width="1"/>
+            </pattern>
+            <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D63ED"/>
+            </marker>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+            </marker>
+            <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA580C"/>
+            </marker>
+          </defs>
+          <rect width="460" height="270" fill="url(#gridPattern)" rx="8"/>
+
+          <!-- 连接路径（均精确起止于节点边缘） -->
+          <!-- 用户设备 -> 代理客户端 -->
+          <path d="M 110 135 L 154 135" stroke="#1D63ED" stroke-width="2.5" marker-end="url(#arrowBlue)" fill="none"/>
+          <!-- 代理客户端 -> 机场订阅服务 -->
+          <path d="M 284 122 C 300 122, 298 52, 314 52" stroke="#10B981" stroke-width="2.5" marker-end="url(#arrowGreen)" fill="none"/>
+          <!-- 代理客户端 -> 协议与线路百科 -->
+          <path d="M 284 135 L 314 135" stroke="#1D63ED" stroke-width="2" marker-end="url(#arrowBlue)" fill="none"/>
+          <!-- 用户设备 -> 传统商业 VPN（独立虚线路径） -->
+          <path d="M 65 162 C 65 220, 180 220, 314 220" stroke="#EA580C" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrowOrange)" fill="none"/>
+          <text x="195" y="212" text-anchor="middle" fill="#FDBA74" font-size="9.5">独立封闭体系（不走第三方订阅）</text>
+
+          <!-- 左侧：用户设备 -->
+          <rect x="20" y="108" width="90" height="54" rx="8" fill="#162744" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="65" y="131" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">用户设备</text>
+          <text x="65" y="149" text-anchor="middle" fill="#94A3B8" font-size="9.5">PC / 手机 / 路由</text>
+
+          <!-- 中间：代理客户端 -->
+          <rect x="156" y="106" width="128" height="58" rx="8" fill="#162744" stroke="#1D63ED" stroke-width="1.8"/>
+          <text x="220" y="129" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">代理客户端</text>
+          <text x="220" y="148" text-anchor="middle" fill="#93C5FD" font-size="9.5">Clash / v2rayN / 小火箭</text>
+
+          <!-- 右上：机场订阅服务 -->
+          <rect x="316" y="24" width="128" height="54" rx="8" fill="#162744" stroke="#10B981" stroke-width="1.6"/>
+          <text x="380" y="47" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">机场订阅服务</text>
+          <text x="380" y="65" text-anchor="middle" fill="#34D399" font-size="9.5">IEPL / IPLC / 节点订阅</text>
+
+          <!-- 右中：网络协议与分流 -->
+          <rect x="316" y="108" width="128" height="54" rx="8" fill="#162744" stroke="#1D63ED" stroke-width="1.4"/>
+          <text x="380" y="131" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">协议与规则分流</text>
+          <text x="380" y="149" text-anchor="middle" fill="#94A3B8" font-size="9.5">VLESS / Trojan / TUN</text>
+
+          <!-- 右下：传统商业 VPN -->
+          <rect x="316" y="192" width="128" height="54" rx="8" fill="#162744" stroke="#EA580C" stroke-width="1.6"/>
+          <text x="380" y="215" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">传统商业 VPN</text>
+          <text x="380" y="233" text-anchor="middle" fill="#FDBA74" font-size="9.5">独立账号与封闭客户端</text>
+        </svg>
+        <div class="map-actions">
+          <a href="/tools/" class="btn btn-primary btn-sm">打开套餐匹配器</a>
+          <a href="/brands/" class="btn btn-outline btn-sm">浏览33家品牌库</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 快速场景选择 + 4. 机场推荐入口 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">SCENARIO NAVIGATION</span>
+          <h2 class="section-title">快速场景选择与机场推荐入口</h2>
+          <p class="section-desc">先确定您的设备平台、客户端偏好与流量结构，再进入对应专题筛选服务商。</p>
+        </div>
+        <a href="/recommend/" class="btn btn-outline">进入机场推荐中心 →</a>
+      </div>
+      <div class="grid grid-4">
+        <a href="/pricing/" class="card scene-card">
+          <span class="badge badge-blue">年付 / 轻量入门</span>
+          <h3>高性价比小流量</h3>
+          <p>比较光速云 ¥99/年 (69GB/月)、大佬云等低预算年付折算与真实总价。</p>
+        </a>
+        <a href="/brands/" class="card scene-card">
+          <span class="badge badge-ok">Clash / 小火箭</span>
+          <h3>第三方订阅兼容</h3>
+          <p>筛选明确支持 Clash Verge Rev、Shadowrocket 与 OpenClash 的服务商。</p>
+        </a>
+        <a href="/ai-streaming/" class="card scene-card">
+          <span class="badge badge-warn">AI / 4K 流媒体</span>
+          <h3>ChatGPT 与流媒体</h3>
+          <p>查看各品牌对 ChatGPT、Claude、Gemini 与 Netflix 的资料与限制说明。</p>
+        </a>
+        <a href="/clients/" class="card scene-card">
+          <span class="badge badge-neutral">零门槛 / 专属端</span>
+          <h3>客户端下载与配置</h3>
+          <p>覆盖 Windows、macOS、iOS、Android、Linux 与 OpenWrt 软路由指南。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 光速云主推品牌展示 -->
+  <section class="section section-obs">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">PRIMARY FEATURED BRAND · DISPLAY ORDER #1</span>
+          <h2 class="section-title">主推品牌档案：光速云（2020年运营 · 优惠码 AMM）</h2>
+          <p class="section-desc">
+            本站第一主推综合型机场：IEPL 专线 + 企业级内网专线、VLESS 协议、自研客户端与 Clash/Shadowrocket 第三方订阅双支持。商业主推不等于独立实测排名第一。
+          </p>
+        </div>
+        <a href={gsy.promoUrl} target="_blank" rel="nofollow sponsored noopener" class="btn btn-orange">
+          前往光速云官网注册 ↗
+        </a>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="obs-panel">
+          <h3>核心规格与七档套餐边界</h3>
+          <ul class="gsy-list">
+            <li><strong>入门年付：</strong>轻量版 ¥99/年，每月重置 69GB（折合 ¥8.25/月，非全年总流量）。</li>
+            <li><strong>主力月付：</strong>极速版 ¥25/月 168GB、流光版 ¥34/月 268GB、量子版 ¥68/月 568GB、无界版 ¥138/月 900GB。</li>
+            <li><strong>不限时包：</strong>致敬斯诺克147永久套餐 ¥147 一次性 247GB 总量（不过期）。</li>
+            <li><strong>企业定制：</strong>¥680/月 500GB（独享原生IP/独立带宽，不适用于普通套餐）。</li>
+            <li><strong>支付与优惠：</strong>支付宝 / 微信 / USDT · 新人优惠码 <code class="mono">AMM</code>。</li>
+          </ul>
+          <div class="gsy-cta-row">
+            <a href="/brands/guangsuyun/" class="btn btn-primary">阅读光速云完整档案 →</a>
+          </div>
+          <p class="disclosure-note">含推广链接，通过链接注册可能为本站带来佣金。</p>
+        </div>
+
+        <div class="obs-panel">
+          <h3>已记录套餐一览（共 {gsyPlans.length} 档）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐</th>
+                  <th>周期</th>
+                  <th>价格</th>
+                  <th>流量</th>
+                </tr>
+              </thead>
+              <tbody>
+                {gsyPlans.map((p) => (
+                  <tr>
+                    <td>{p.planName.replace('光速云·', '')}</td>
+                    <td>{p.billingCycleRaw}</td>
+                    <td class="mono">¥{p.priceCNY}</td>
+                    <td class="mono">{p.trafficRaw} ({p.resetCycle})</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 品牌数据库 & 7. 套餐价格比较 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">BRAND DIRECTORY &amp; PRICING</span>
+          <h2 class="section-title">商业重点展示名单（14家）与 33 家完整品牌库</h2>
+          <p class="section-desc">商业展示顺序（1–14）与资料核实状态、历史档案严格分离；宇宙云、灵动云、浪网、边缘节点标注为 Historical。</p>
+        </div>
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <a href="/brands/" class="btn btn-primary">全部 33 家品牌库</a>
+          <a href="/pricing/" class="btn btn-outline">套餐价格对比</a>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>展示序</th>
+              <th>品牌名称</th>
+              <th>档案状态</th>
+              <th>客户端模式</th>
+              <th>线路资料</th>
+              <th>优惠码</th>
+              <th>档案详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {commercialBrands.map((b) => (
+              <tr>
+                <td class="mono">#{b.displayOrder}</td>
+                <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                <td>
+                  <span class:list={['badge', b.status === 'Active' ? 'badge-ok' : 'badge-err']}>{b.status}</span>
+                </td>
+                <td>{b.clientMode === 'Both' ? '自研 + 第三方订阅' : b.clientMode === 'Proprietary Only' ? '仅专属客户端' : b.clientMode}</td>
+                <td>{b.routeTypes.slice(0, 2).join(' / ') || '待核实'}</td>
+                <td class="mono">{b.promoCode ?? '—'}</td>
+                <td><a href={`/brands/${b.slug}/`}>查看档案 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 线路专题 9. 客户端 10. AI流媒体 11. 知识百科 12. 故障诊断 13. 数据报告 -->
+  <section class="section section-mist">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">KNOWLEDGE &amp; OBSERVATORY HUBS</span>
+          <h2 class="section-title">技术知识、客户端教程、故障诊断与观测报告</h2>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge badge-blue">8 · 线路与节点</span>
+          <h3><a href="/routes/">IEPL / IPLC / BGP 线路百科</a></h3>
+          <p>解析二层以太网专线、点对点物理电路、BGP 三网入口与原生/独享 IP 的技术条件与宣传边界。</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">9 · 客户端中心</span>
+          <h3><a href="/clients/">6 大平台 22 款代理客户端</a></h3>
+          <p>涵盖 Clash Verge Rev、v2rayN、FlClash、Shadowrocket、OpenClash 与 Nikki（OpenWrt 24.10+）。</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-blue">10 · AI 与流媒体</span>
+          <h3><a href="/ai-streaming/">ChatGPT / Claude / Netflix 专题</a></h3>
+          <p>汇总各品牌 AI 与流媒体解锁资料状态，提示节点风控与地区动态变化风险。</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-neutral">11 · 网络知识百科</span>
+          <h3><a href="/knowledge/">实体区分与四大代理协议</a></h3>
+          <p>严格区分传统商业 VPN、机场订阅、客户端、VLESS/Trojan/SS/Hysteria 2 与游戏加速器。</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-warn">12 · 故障诊断</span>
+          <h3><a href="/guides/">订阅导入失败与断流排查</a></h3>
+          <p>覆盖订阅链接拉取失败、系统时钟偏移、TUN 模式权限与 DNS 泄漏排查流程。</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok">13 · 数据报告</span>
+          <h3><a href="/reports/">Dark Network Observatory</a></h3>
+          <p>集中呈现 33 家品牌的测速记录状态、2026-10-19 文字样本说明与 10 项数据冲突审计。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. 最新内容与更新日志 & 15. 运营与推广披露 -->
+  <section class="section">
+    <div class="container grid grid-2">
+      <div class="card">
+        <span class="section-kicker">14 · LATEST UPDATES</span>
+        <h3>最新档案整理与更新记录</h3>
+        <ul class="update-list">
+          <li><strong>2026-12-03：</strong>完成 33 个机场品牌原始档案审计，修正快狸注册链接重复前缀并保留冲突记录。</li>
+          <li><strong>2026-12-03：</strong>上线光速云（优惠码 <code>AMM</code>）7 档完整套餐及口径边界说明。</li>
+          <li><strong>2026-12-03：</strong>整理 Windows / Android / iOS / macOS / Linux / OpenWrt 共 22 款客户端安全与维护状态。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="section-kicker">15 · DISCLOSURE &amp; CONTACT</span>
+        <h3>运营原则与商业推广披露</h3>
+        <p>
+          本站部分链接为商业推广链接，通过链接注册可能为本站带来佣金。本站不冒充任何机场品牌官方，不承诺未经核实的退款、隐私或永久解锁表现。
+        </p>
+        <p>
+          数据纠错或商务联络 Telegram：<a href="https://t.me/XXFF555333" target="_blank" rel="noopener nofollow">@XXFF555333</a> · <a href="/disclosure/">查看完整数据冲突与披露说明 →</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top: 2rem;">
+      <h3>常见问题 (FAQ)</h3>
+      <div class="grid grid-3">
+        {faqs.map((f) => (
+          <div class="card">
+            <h4 style="margin-top:0;">{f.question}</h4>
+            <p style="margin-bottom:0;font-size:0.9rem;color:var(--ink-slate);">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-atlas {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    border-bottom: 1px solid var(--border-light);
+    padding: 2.75rem 0;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
+  .hero-kicker { font-size: 0.74rem; font-weight: 700; color: var(--accent-blue); letter-spacing: 0.08em; display: block; margin-bottom: 0.5rem; }
+  h1 { margin: 0 0 0.85rem; font-size: clamp(1.8rem, 3vw, 2.55rem); line-height: 1.2; font-weight: 900; }
+  .hero-sub { margin: 0 0 1.25rem; font-size: 1rem; color: var(--ink-slate); max-width: 58ch; }
+  .hero-search { display: flex; gap: 0.5rem; margin-bottom: 1.4rem; }
+  .hero-search input {
+    flex: 1; padding: 0.7rem 0.9rem; border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm); font-size: 0.95rem; background: #fff;
+  }
+  .hero-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+  .hero-metrics div {
+    background: #fff; border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 0.65rem 0.75rem;
+  }
+  .hero-metrics strong { display: block; font-size: 1.25rem; color: var(--ink-navy); }
+  .hero-metrics span { font-size: 0.74rem; color: var(--ink-muted); }
+
+  .map-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: #93C5FD; margin-bottom: 0.75rem; }
+  .atlas-svg { width: 100%; height: auto; display: block; margin-bottom: 0.85rem; }
+  .map-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+  .scene-card { text-decoration: none !important; color: inherit; display: flex; flex-direction: column; gap: 0.5rem; }
+  .scene-card h3 { margin: 0.2rem 0 0; font-size: 1.05rem; color: var(--ink-navy); }
+  .scene-card p { margin: 0; font-size: 0.86rem; color: var(--ink-slate); }
+
+  .gsy-list { margin: 0.75rem 0 1rem; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.92rem; color: #E2E8F0; }
+  .gsy-cta-row { margin-top: 1rem; }
+  .update-list { margin: 0.5rem 0 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.9rem; }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

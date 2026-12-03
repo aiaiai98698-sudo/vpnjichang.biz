@@ -1,0 +1,38 @@
+{
+  "updatedAt": "2026-12-03T17:32:00+08:00",
+  "stage": "Stage 4 - Internal Links, Cannibalization & Topical Authority V5.0",
+  "status": "verified",
+  "baseline": {
+    "totalHtmlPages": 91,
+    "indexableCandidates": 89,
+    "totalInternalEdges": 6413,
+    "brokenEdges": 0,
+    "unreachableFromHome": 0,
+    "zeroContentInbound": 0,
+    "depthGe4": 0,
+    "l2ToL3BidirectionalPairsPassed": "0/12"
+  },
+  "postUpgrade": {
+    "totalHtmlPages": 91,
+    "indexableCandidates": 89,
+    "totalInternalEdges": 6455,
+    "brokenEdges": 0,
+    "unreachableFromHome": 0,
+    "zeroContentInbound": 0,
+    "depthGe4": 0,
+    "l2ToL3BidirectionalPairsPassed": "12/12"
+  },
+  "modifiedFiles": [
+    "scripts/audit-site-content-links.mjs",
+    "package.json",
+    "src/pages/recommend/clash-compatible.astro",
+    "src/pages/pricing/annual-budget.astro",
+    "src/pages/pricing/onetime-traffic.astro",
+    "src/pages/routes/iepl-iplc.astro",
+    "src/pages/clients/openwrt-router.astro",
+    "src/pages/ai-streaming/chatgpt-claude-gemini.astro",
+    "src/pages/guides/subscription-errors.astro",
+    "src/pages/knowledge/vless-trojan-hysteria2.astro",
+    "src/pages/brands/[slug].astro"
+  ]
+}

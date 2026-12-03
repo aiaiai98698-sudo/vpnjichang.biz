@@ -1,0 +1,7 @@
+{
+  "blockers": [],
+  "notes": [
+    "No external live speed tests or live website scraping performed in this offline build; all speed/unlock records are strictly tagged with their true source status (User Supplied Record, Vendor Data, Historical, Not Tested, or Conflicting).",
+    "Deployment to live Apache server is pending user upload of dist/ artifacts."
+  ]
+}

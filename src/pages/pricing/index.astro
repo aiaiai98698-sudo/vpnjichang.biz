@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicLinkStrip from '../../components/TopicLinkStrip.astro';
+import PillarProse from '../../components/PillarProse.astro';
+import { Content as PricingPillar } from '../../content/pillars/pricing.md';
+import { brands, plans } from '../../utils/data';
+
+const brandMap = new Map(brands.map((b) => [b.slug, b]));
+
+// Active non-custom plans sorted by monthlyEquivalentCNY or priceCNY
+const activePlans = plans
+  .filter((p) => {
+    const b = brandMap.get(p.brandSlug);
+    return b && b.status !== 'Historical' && !p.isCustom;
+  })
+  .sort((a, b) => (a.monthlyEquivalentCNY ?? a.priceCNY) - (b.monthlyEquivalentCNY ?? b.priceCNY));
+
+const monthlyPlans = activePlans.filter((p) => p.billingCycle === 'monthly');
+const annualPlans = activePlans.filter((p) => p.billingCycle === 'annual');
+const onetimePlans = activePlans.filter((p) => p.isOnetime);
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '套餐价格比较', url: '/pricing/' }
+];
+
+const toc = [
+  { id: 'pricing-principles', label: '一、机场套餐价格与单 GB 成本的核心结论' },
+  { id: 'billing-models', label: '二、三大计费模型深度拆解与口径陷阱辨析' },
+  { id: 'cost-per-gb', label: '三、单 GB 成本计算方法论与隐藏成本因子' },
+  { id: 'budget-tiers', label: '四、各预算区间消费决策与盈亏平衡点测算' },
+  { id: 'historical-pricing', label: '五、历史价格档案与当前定价体系演变' },
+  { id: 'traffic-estimation', label: '六、真实流量消耗估算与防溢出指南' },
+  { id: 'cycle-decision', label: '七、年付 vs 月付 vs 一次性包的决策矩阵' },
+  { id: 'payment-renewal', label: '八、支付方式、续费预期与消费风控提示' },
+  { id: 'pricing-faq', label: '九、套餐价格对比高频问题解答' }
+];
+---
+
+<BaseLayout
+  title="机场套餐价格与单GB成本对比（月付/年付/一次性流量包深度指南）| VPN机场"
+  description="统一数据源驱动的机场套餐价格比较页与万字级消费指南：对比月付、年付折算与一次性不限时流量包的实际付款金额、重置周期与单GB成本。"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section">
+    <div class="container">
+      <span class="section-kicker">PILLAR PAGE · UNIFIED PRICING DATABASE · {activePlans.length} ACTIVE PLANS</span>
+      <h1>机场套餐价格与单 GB 成本比较</h1>
+
+      <div class="answer-first">
+        <div class="answer-first-label">计费口径说明</div>
+        <p style="margin:0;">
+          本页所有价格直接读取统一数据库 <code>plans.json</code>，已自动隔离历史档案品牌与企业定制套餐。阅读价格表时请务必核对<strong>“流量周期”</strong>：例如光速云轻量版（¥99/年）为每月重置 69GB，而小明 Cloud 365天套餐（¥20/600GB）为全年总流量，致敬斯诺克147（¥147/247GB）为一次性总量。
+        </p>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom:2rem;">
+        <div class="obs-panel">
+          <span class="mono" style="font-size:0.75rem;color:#60A5FA;">MONTHLY PLANS</span>
+          <h3 style="margin:0.3rem 0;">在档月付套餐</h3>
+          <strong class="mono" style="font-size:1.8rem;">{monthlyPlans.length} 档</strong>
+        </div>
+        <div class="obs-panel">
+          <span class="mono" style="font-size:0.75rem;color:#34D399;">ANNUAL PLANS</span>
+          <h3 style="margin:0.3rem 0;">在档年付套餐</h3>
+          <strong class="mono" style="font-size:1.8rem;">{annualPlans.length} 档</strong>
+        </div>
+        <div class="obs-panel">
+          <span class="mono" style="font-size:0.75rem;color:#FBBF24;">ONE-TIME PACKS</span>
+          <h3 style="margin:0.3rem 0;">一次性不限时流量</h3>
+          <strong class="mono" style="font-size:1.8rem;">{onetimePlans.length} 档</strong>
+        </div>
+      </div>
+
+      <h2>1. 年付入门与低月均套餐对比</h2>
+      <div class="table-wrap" style="margin-bottom:2.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>实际付款</th>
+              <th>折算月均</th>
+              <th>流量额度</th>
+              <th>流量周期</th>
+              <th>单GB参考</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {annualPlans.map((p) => (
+              <tr>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.planName}</td>
+                <td class="mono">¥{p.priceCNY}</td>
+                <td class="mono">{p.monthlyEquivalentCNY ? `¥${p.monthlyEquivalentCNY}` : '—'}</td>
+                <td class="mono">{p.trafficRaw}</td>
+                <td>{p.resetCycle}</td>
+                <td class="mono">{p.costPerGB ? `¥${p.costPerGB}` : '—'}</td>
+                <td><a href={`/brands/${p.brandSlug}/`}>查看 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>2. 月付套餐对比（按价格升序）</h2>
+      <div class="table-wrap" style="margin-bottom:2.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月付价格</th>
+              <th>流量额度</th>
+              <th>单GB参考</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlyPlans.map((p) => (
+              <tr>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.planName}</td>
+                <td class="mono">¥{p.priceCNY}</td>
+                <td class="mono">{p.trafficRaw}</td>
+                <td class="mono">{p.costPerGB ? `¥${p.costPerGB}` : '—'}</td>
+                <td><a href={`/brands/${p.brandSlug}/`}>查看 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>3. 一次性不过期流量包对比</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>一次性付款</th>
+              <th>总流量</th>
+              <th>单GB成本</th>
+              <th>档案</th>
+            </tr>
+          </thead>
+          <tbody>
+            {onetimePlans.map((p) => (
+              <tr>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.planName}</td>
+                <td class="mono">¥{p.priceCNY}</td>
+                <td class="mono">{p.trafficRaw}</td>
+                <td class="mono">{p.costPerGB ? `¥${p.costPerGB}` : '—'}</td>
+                <td><a href={`/brands/${p.brandSlug}/`}>查看 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <TopicLinkStrip items={[
+        { href: '/pricing/annual-budget/', badge: '二级专题', title: '百元内年付轻量机场套餐专题', desc: '区分每月重置与全年总流量口径，筛选百元内高性价比年付档。' },
+        { href: '/pricing/onetime-traffic/', badge: '二级专题', title: '一次性不限时流量包专题', desc: '精算 13 家在档不限时流量包的单 GB 成本与双活冷备架构。' },
+        { href: '/pricing/guangsuyun-vs-xingdaomeng-annual/', badge: '三级对比', title: '光速云 ¥99/年 vs 星岛梦 ¥96/年', desc: '拆解两款百元内月重置年付套餐的全年流量差额与单价账本。' },
+        { href: '/pricing/guangsuyun-147-onetime-analysis/', badge: '三级测算', title: '光速云 147 永久套餐单价测算', desc: '纠偏 247GB 一次性总量口径，精算与包年/包月的盈亏平衡点。' }
+      ]} />
+
+      <PillarProse title="机场套餐价格、计费模型与单GB成本深度分析" toc={toc}>
+        <PricingPillar />
+      </PillarProse>
+
+      <p style="margin-top:1.5rem;">需要按您的预算和流量需求自动匹配或计算优惠后成本？请使用 <a href="/tools/">交互式套餐匹配与计算工具 →</a></p>
+    </div>
+  </section>
+</BaseLayout>

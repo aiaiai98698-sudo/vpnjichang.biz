@@ -1,0 +1,6 @@
+[
+  { "subject": "guangsuyun", "predicate": "supportsClient", "object": "clash-verge-rev", "note": "支持第三方订阅导入（Clash/Shadowrocket）及自研客户端" },
+  { "subject": "guangsuyun", "predicate": "usesProtocol", "object": "vless", "note": "品牌资料记载采用 VLESS 协议" },
+  { "subject": "guangsuyun", "predicate": "usesRoute", "object": "iepl", "note": "品牌资料记载 IEPL 专线 + 企业级内网专线" },
+  { "subject": "clash-verge-rev", "predicate": "implementsProtocol", "object": "vless", "note": "通过 Mihomo 内核支持 VLESS/Trojan/SS/Hysteria 2" }
+]

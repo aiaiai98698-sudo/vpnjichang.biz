@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 页面未找到 | VPN机场"
+  description="您访问的页面不存在或已迁移，请返回首页、使用全站搜索或浏览品牌数据库。"
+  canonical="https://vpnjichang.biz/404.html"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="text-align:center;padding:3rem 0;">
+      <span class="mono badge badge-err">HTTP 404 · ROUTE NOT FOUND</span>
+      <h1 style="margin:0.75rem 0;">页面未找到</h1>
+      <p style="color:var(--ink-slate);max-width:48ch;margin:0 auto 1.5rem;">
+        您访问的 URL 路径不存在。可以通过全站搜索或下方导航继续浏览机场品牌档案与客户端教程。
+      </p>
+      <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/brands/" class="btn btn-outline">浏览品牌数据库</a>
+        <a href="/search/" class="btn btn-outline">全站搜索</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

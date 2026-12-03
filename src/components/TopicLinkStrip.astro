@@ -1,0 +1,51 @@
+---
+interface LinkItem {
+  href: string;
+  badge: string;
+  title: string;
+  desc: string;
+}
+interface Props {
+  heading?: string;
+  items: LinkItem[];
+}
+const { heading = '延伸二级专题与实战指南', items } = Astro.props;
+---
+
+<section class="topic-strip no-count" aria-label={heading}>
+  <div class="topic-strip-head">
+    <span class="mono" style="font-size:0.74rem;font-weight:700;color:var(--accent-blue);letter-spacing:0.06em;">DEEP TOPIC CLUSTERS</span>
+    <h2 style="margin:0.2rem 0 0;font-size:1.25rem;">{heading}</h2>
+  </div>
+  <div class="grid grid-3" style="margin-top:0.9rem;">
+    {items.map((item) => (
+      <a href={item.href} class="card topic-strip-card">
+        <span class="badge badge-info" style="align-self:flex-start;">{item.badge}</span>
+        <strong style="font-size:0.98rem;color:var(--ink-navy);margin-top:0.45rem;">{item.title}</strong>
+        <p class="muted" style="font-size:0.84rem;margin:0.35rem 0 0;line-height:1.5;">{item.desc}</p>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .topic-strip {
+    margin: 1.75rem 0 1.25rem;
+    padding: 1.25rem;
+    background: var(--bg-mist);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+  }
+  .topic-strip-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .topic-strip-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+  }
+</style>

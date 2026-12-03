@@ -1,0 +1,24 @@
+{
+  "lastUpdated": "2026-12-03T15:31:00+08:00",
+  "minThreshold": 10000,
+  "status": "ALL_CORE_PILLARS_ACCEPTED",
+  "auditScript": "node scripts/audit-pillar-content.mjs",
+  "topics": [
+    { "url": "/recommend/", "name": "机场推荐中心", "priority": "S", "status": "accepted", "hanzi": 10033 },
+    { "url": "/brands/", "name": "品牌数据库", "priority": "S", "status": "accepted", "hanzi": 10121 },
+    { "url": "/pricing/", "name": "套餐价格对比", "priority": "S", "status": "accepted", "hanzi": 10009 },
+    { "url": "/routes/", "name": "线路与节点专题", "priority": "A", "status": "accepted", "hanzi": 10020 },
+    { "url": "/clients/", "name": "客户端中心", "priority": "A", "status": "accepted", "hanzi": 10003 },
+    { "url": "/ai-streaming/", "name": "AI与流媒体专题", "priority": "A", "status": "accepted", "hanzi": 10019 },
+    { "url": "/guides/", "name": "教程与故障诊断", "priority": "A", "status": "accepted", "hanzi": 10009 },
+    { "url": "/knowledge/", "name": "VPN与网络知识百科", "priority": "A", "status": "accepted", "hanzi": 10012 },
+    { "url": "/reports/", "name": "网络观测数据报告", "priority": "B", "status": "accepted", "hanzi": 10000 }
+  ],
+  "exceptions": [
+    { "url": "/tools/", "reason": "Interactive decision & calculation workbench (pure tool page)" },
+    { "url": "/search/", "reason": "Pagefind search utility (noindex)" },
+    { "url": "/disclosure/", "reason": "Commercial disclosure & conflict audit log" },
+    { "url": "/sitemap/", "reason": "HTML sitemap index" },
+    { "url": "/404.html", "reason": "HTTP 404 error page" }
+  ]
+}

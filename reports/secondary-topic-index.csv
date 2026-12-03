@@ -1,0 +1,9 @@
+id,url,name,parentUrl,priority,targetDedupHanzi,actualHanzi,actualDedupHanzi,duplicateBlocks,status
+SEC-01,/recommend/clash-compatible/,支持Clash第三方订阅机场专题,/recommend/,S,10000,11100,10458,0,PASS
+SEC-02,/pricing/annual-budget/,百元内年付轻量机场套餐专题,/pricing/,S,10000,10795,10119,0,PASS
+SEC-03,/pricing/onetime-traffic/,一次性不限时流量包专题,/pricing/,A,10000,10622,10057,0,PASS
+SEC-04,/routes/iepl-iplc/,IEPL与IPLC国际专线专题,/routes/,S,10000,10555,10045,0,PASS
+SEC-05,/clients/openwrt-router/,OpenWrt软路由透明代理专题,/clients/,A,10000,10610,10022,0,PASS
+SEC-06,/ai-streaming/chatgpt-claude-gemini/,AI专用节点与防风控专题,/ai-streaming/,A,10000,10509,10022,0,PASS
+SEC-07,/guides/subscription-errors/,订阅导入失败与断流排查专题,/guides/,A,10000,10589,10048,0,PASS
+SEC-08,/knowledge/vless-trojan-hysteria2/,VLESS与Hysteria2协议选型专题,/knowledge/,A,10000,10520,10039,0,PASS

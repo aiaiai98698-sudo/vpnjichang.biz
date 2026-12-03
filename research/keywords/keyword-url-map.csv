@@ -1,0 +1,13 @@
+keyword,page_type,target_url,canonical_url,primary_intent
+VPN机场,Homepage,/,https://vpnjichang.biz/,Navigational / Informational
+机场推荐,Topic Hub,/recommend/,https://vpnjichang.biz/recommend/,Commercial Investigation
+机场品牌库,Directory,/brands/,https://vpnjichang.biz/brands/,Transactional / Research
+光速云,Brand Profile,/brands/guangsuyun/,https://vpnjichang.biz/brands/guangsuyun/,Commercial Investigation
+套餐价格比较,Pricing Hub,/pricing/,https://vpnjichang.biz/pricing/,Commercial Comparison
+IEPL与IPLC专线,Route Hub,/routes/,https://vpnjichang.biz/routes/,Informational
+代理客户端下载与教程,Client Hub,/clients/,https://vpnjichang.biz/clients/,Informational / How-To
+AI与流媒体解锁,AI Hub,/ai-streaming/,https://vpnjichang.biz/ai-streaming/,Informational / Commercial
+订阅故障诊断,Guide Hub,/guides/,https://vpnjichang.biz/guides/,Troubleshooting
+网络协议与VPN百科,Knowledge Hub,/knowledge/,https://vpnjichang.biz/knowledge/,Informational
+消费决策工具箱,Tools Hub,/tools/,https://vpnjichang.biz/tools/,Interactive Utility
+网络观测数据报告,Reports Hub,/reports/,https://vpnjichang.biz/reports/,Evidence / Data

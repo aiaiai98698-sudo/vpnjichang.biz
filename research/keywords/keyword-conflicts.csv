@@ -1,0 +1,4 @@
+keyword_pair,competing_urls,resolution,status
+机场推荐 vs 机场排行,/recommend/ vs /brands/,/recommend/ 聚焦场景化商业与条件推荐；/brands/ 聚焦33个品牌完整数据库检索与状态归档,Resolved
+光速云套餐 vs 机场价格,/brands/guangsuyun/ vs /pricing/,/brands/guangsuyun/ 聚焦单一品牌完整档案；/pricing/ 聚焦跨品牌月付/年付/单GB成本横向对比,Resolved
+客户端教程 vs 故障诊断,/clients/ vs /guides/,/clients/ 聚焦软件平台兼容性与下载安全；/guides/ 聚焦订阅导入步骤与报错排查,Resolved

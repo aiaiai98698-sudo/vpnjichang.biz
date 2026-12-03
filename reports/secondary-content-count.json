@@ -1,0 +1,90 @@
+[
+  {
+    "url": "/recommend/clash-compatible/",
+    "name": "支持Clash第三方订阅机场专题",
+    "priority": "S",
+    "hasMarker": true,
+    "hanzi": 11100,
+    "dedupHanzi": 10458,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/pricing/annual-budget/",
+    "name": "百元内年付轻量机场套餐专题",
+    "priority": "S",
+    "hasMarker": true,
+    "hanzi": 10795,
+    "dedupHanzi": 10119,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/pricing/onetime-traffic/",
+    "name": "一次性不限时流量包专题",
+    "priority": "A",
+    "hasMarker": true,
+    "hanzi": 10622,
+    "dedupHanzi": 10057,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/routes/iepl-iplc/",
+    "name": "IEPL与IPLC国际专线专题",
+    "priority": "S",
+    "hasMarker": true,
+    "hanzi": 10555,
+    "dedupHanzi": 10045,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/clients/openwrt-router/",
+    "name": "OpenWrt软路由透明代理专题",
+    "priority": "A",
+    "hasMarker": true,
+    "hanzi": 10610,
+    "dedupHanzi": 10022,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/ai-streaming/chatgpt-claude-gemini/",
+    "name": "AI专用节点与防风控专题",
+    "priority": "A",
+    "hasMarker": true,
+    "hanzi": 10509,
+    "dedupHanzi": 10022,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/guides/subscription-errors/",
+    "name": "订阅导入失败与断流排查专题",
+    "priority": "A",
+    "hasMarker": true,
+    "hanzi": 10589,
+    "dedupHanzi": 10048,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  },
+  {
+    "url": "/knowledge/vless-trojan-hysteria2/",
+    "name": "VLESS与Hysteria2协议选型专题",
+    "priority": "A",
+    "hasMarker": true,
+    "hanzi": 10520,
+    "dedupHanzi": 10039,
+    "duplicateBlocks": 0,
+    "deficit": 0,
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,5 @@
+topic,gap_description,target_url,priority,status
+专属客户端与第三方订阅兼容边界,部分品牌（飞猫云、隐形人、灵猫网络、SOGO云、闪跃、全球云）仅支持专属客户端，无忧链接存在描述冲突，需在筛选器与详情页明确标出,/brands/,P0,Addressed
+光速云套餐口径澄清,区分99元/年每月69GB与147元一次性247GB，禁止将680元定制版独享IP套用到普通套餐,/brands/guangsuyun/,P0,Addressed
+历史档案隔离,宇宙云、灵动云、浪网、边缘节点为2026-08-09历史记录，不可混入当前在售价格榜,/brands/,P0,Addressed
+OpenWrt 软路由版本门槛,明确 Nikki 要求 OpenWrt 24.10+，NekoBox 警告勿用第三方 Google Play 版本,/clients/,P1,Addressed
