@@ -18,13 +18,13 @@
     "build:test": "npm run build && npm run data:validate && npm run content:audit && npm run seo:audit && npm run links:audit && npm run search:test && npm run tools:test && npm run responsive:test"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.2",
-    "@astrojs/vue": "^5.1.5",
-    "@types/node": "^25.5.0",
-    "astro": "^5.18.1",
-    "pagefind": "^1.4.0",
-    "typescript": "^5.9.3",
-    "vue": "^3.5.32"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/vue": "^7.1.6",
+    "@types/node": "^26.6.11",
+    "astro": "^7.4.14",
+    "pagefind": "^1.6.0",
+    "typescript": "^7.0.2",
+    "vue": "^3.5.46"
   }
 }
